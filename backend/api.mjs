@@ -1,0 +1,413 @@
+// The backend contract's /api routes, served by worker.mjs. D1 (binding DB)
+// holds users, sessions, orders, usage counters, scan history and the
+// contact messages. Every secret is read lazily and treated as absent until
+// the owner adds it: Google sign-in answers sign_in_ready:false, payments
+// answer payment_not_connected, scans answer audd_not_connected — and each
+// feature turns itself on the moment its key lands on the Worker.
+import { evaluateAndRecord } from "./scan.mjs";
+
+const SESSION_COOKIE = "ycc_session";
+const STATE_COOKIE = "ycc_oauth_state";
+const SESSION_DAYS = 30;
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_WINDOW = "1 hour";
+const RAW_RETENTION_DAYS = 7;
+
+const MONTHLY_ALLOWANCE = { "starter-mo": 15, "studio-mo": 50, "starter-yr": 15, "studio-yr": 50 };
+const PACK_ALLOWANCE = { "pack-5": 5, "pack-25": 25 };
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders },
+  });
+}
+
+function browserRedirect(location, extraHeaders = {}) {
+  return new Response(null, { status: 302, headers: { Location: location, "cache-control": "no-store", ...extraHeaders } });
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function randomHex(bytes = 32) {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return [...buf].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function cookieHeader(name, value, maxAge) {
+  return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+function readCookie(request, name) {
+  const header = request.headers.get("cookie") || "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return rest.join("=");
+  }
+  return null;
+}
+
+/** The signed-in visitor, or null. Expired sessions are deleted on sight. */
+async function currentSession(request, db) {
+  if (!db) return null;
+  const sessionId = readCookie(request, SESSION_COOKIE);
+  if (!sessionId) return null;
+  const rows = await db
+    .prepare(
+      `SELECT s.id AS session_id, s.expires_at, u.id AS user_id, u.google_sub, u.email
+       FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?1`,
+    )
+    .bind(sessionId)
+    .all();
+  const row = rows.results?.[0];
+  if (!row) return null;
+  if (row.expires_at <= new Date().toISOString().replace("T", " ").slice(0, 19)) {
+    await db.prepare("DELETE FROM sessions WHERE id = ?1").bind(sessionId).run();
+    return null;
+  }
+  return row;
+}
+
+async function d1Ready(db) {
+  if (!db) return false;
+  try {
+    await db.prepare("SELECT 1").first();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function googleReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+function paymentsReady(env) {
+  return Boolean(env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY);
+}
+
+/** The visitor's plan and scan allowance, from the newest active order. */
+async function planFor(env, db, userId) {
+  const free = { plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null };
+  if (!userId || !(await d1Ready(db))) return free;
+  const order = (
+    await db
+      .prepare(`SELECT plan, status, period_end FROM orders WHERE user_id = ?1 AND status IN ('active','paid') ORDER BY id DESC LIMIT 1`)
+      .bind(userId)
+      .first()
+  ) || null;
+  if (!order) return free;
+  const allowance = MONTHLY_ALLOWANCE[order.plan] ?? PACK_ALLOWANCE[order.plan] ?? null;
+  const usedRow = allowance
+    ? await db
+        .prepare(
+          `SELECT COALESCE(SUM(scans_used), 0) AS used FROM usage_counters WHERE user_id = ?1 ${
+            MONTHLY_ALLOWANCE[order.plan] ? "AND period_start >= strftime('%Y-%m', 'now')" : ""
+          }`,
+        )
+        .bind(userId)
+        .first()
+    : { used: 0 };
+  const used = Number(usedRow?.used ?? 0);
+  return {
+    plan: order.plan,
+    scan_allowance: allowance,
+    scans_used: used,
+    scans_remaining: allowance === null ? null : Math.max(0, allowance - used),
+    renews_at: order.period_end || null,
+  };
+}
+
+async function createSession(db, userId) {
+  const id = randomHex(32);
+  const expires = new Date(Date.now() + SESSION_DAYS * 86400_000).toISOString().replace("T", " ").slice(0, 19);
+  await db.prepare("INSERT INTO sessions (id, user_id, expires_at) VALUES (?1, ?2, ?3)").bind(id, userId, expires).run();
+  await db.prepare("DELETE FROM sessions WHERE expires_at <= ?1").bind(expires).run();
+  return id;
+}
+
+/** Stripe signature check: HMAC-SHA256 over "{t}.{payload}" against v1. */
+async function stripeSignatureValid(request, payload, secret) {
+  const header = request.headers.get("stripe-signature");
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
+  const t = parts.t;
+  const signed = parts.v1;
+  if (!t || !signed) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${payload}`));
+  const expected = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return expected.length === signed.length && crypto.subtle.timingSafeEqual
+    ? crypto.subtle.timingSafeEqual(new TextEncoder().encode(expected), new TextEncoder().encode(signed))
+    : expected === signed;
+}
+
+export async function handleApi(request, env, ctx) {
+  const url = new URL(request.url);
+  const { pathname } = url;
+  const method = request.method;
+  const db = env.DB;
+  const origin = url.origin;
+
+  // --- Sign-in with Google -------------------------------------------------
+  if (pathname === "/api/auth/config" && method === "GET") {
+    return json({ sign_in_ready: googleReady(env) });
+  }
+
+  if (pathname === "/api/auth/google/start" && method === "GET") {
+    if (!googleReady(env)) return browserRedirect("/?sign_in=unavailable");
+    const state = randomHex(16);
+    const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+    authorize.searchParams.set("redirect_uri", `${origin}/api/auth/google/callback`);
+    authorize.searchParams.set("response_type", "code");
+    authorize.searchParams.set("scope", "openid email profile");
+    authorize.searchParams.set("state", state);
+    if (url.searchParams.get("next")) authorize.searchParams.set("next", url.searchParams.get("next"));
+    return browserRedirect(authorize.toString(), { "Set-Cookie": cookieHeader(STATE_COOKIE, state, 600) });
+  }
+
+  if (pathname === "/api/auth/google/callback" && method === "GET") {
+    if (!googleReady(env)) return browserRedirect("/?sign_in=unavailable");
+    const code = url.searchParams.get("code");
+    const state = url.searchParams.get("state");
+    const expectedState = readCookie(request, STATE_COOKIE);
+    if (!code || !state || state !== expectedState) return browserRedirect("/?sign_in=failed");
+    let email = null;
+    let sub = null;
+    try {
+      const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          code,
+          client_id: env.GOOGLE_CLIENT_ID,
+          client_secret: env.GOOGLE_CLIENT_SECRET,
+          redirect_uri: `${origin}/api/auth/google/callback`,
+          grant_type: "authorization_code",
+        }),
+      });
+      const tokens = await tokenResponse.json();
+      if (!tokens.access_token) return browserRedirect("/?sign_in=failed");
+      const userinfo = await (await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+        headers: { authorization: `Bearer ${tokens.access_token}` },
+      })).json();
+      email = userinfo.email || null;
+      sub = userinfo.sub || null;
+    } catch {
+      return browserRedirect("/?sign_in=failed");
+    }
+    if (!email || !sub || !(await d1Ready(db))) return browserRedirect("/?sign_in=failed");
+    await db
+      .prepare(
+        `INSERT INTO users (google_sub, email) VALUES (?1, ?2)
+         ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email`,
+      )
+      .bind(sub, email)
+      .run();
+    const user = await db.prepare("SELECT id FROM users WHERE google_sub = ?1").bind(sub).first();
+    const sessionId = await createSession(db, user.id);
+    const next = url.searchParams.get("next");
+    const target = next && next.startsWith("/") ? next : "/";
+    return browserRedirect(target, {
+      "Set-Cookie": `${cookieHeader(SESSION_COOKIE, sessionId, SESSION_DAYS * 86400)}, ${cookieHeader(STATE_COOKIE, "", 0)}`,
+    });
+  }
+
+  if (pathname === "/api/auth/me" && method === "GET") {
+    const session = await currentSession(request, db);
+    if (!session) return json({ signed_in: false, email: null });
+    const plan = await planFor(env, db, session.user_id);
+    return json({ signed_in: true, email: session.email, ...plan });
+  }
+
+  if (pathname === "/api/auth/logout" && method === "POST") {
+    const sessionId = readCookie(request, SESSION_COOKIE);
+    if (sessionId && (await d1Ready(db))) {
+      await db.prepare("DELETE FROM sessions WHERE id = ?1").bind(sessionId).run();
+    }
+    return json({ ok: true }, 200, { "Set-Cookie": cookieHeader(SESSION_COOKIE, "", 0) });
+  }
+
+  // --- Payments (Stripe) ---------------------------------------------------
+  if (pathname === "/api/pay/checkout" && method === "GET") {
+    if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
+    const session = await currentSession(request, db);
+    if (!session) {
+      const next = encodeURIComponent(`${pathname}${url.search}`);
+      return browserRedirect(`/api/auth/google/start?next=${next}`);
+    }
+    return json({ error: "price_not_configured" }, 503);
+  }
+
+  if (pathname === "/api/pay/return" && method === "GET") {
+    if (!paymentsReady(env)) return browserRedirect("/?payment=unavailable");
+    return browserRedirect("/?payment=return");
+  }
+
+  if (pathname === "/api/pay/webhook" && method === "POST") {
+    const secret = env.PAYMENT_WEBHOOK_SECRET;
+    const payload = await request.text();
+    if (!secret || !(await stripeSignatureValid(request, payload, secret))) {
+      return json({ error: "invalid_signature" }, 400);
+    }
+    let event;
+    try {
+      event = JSON.parse(payload);
+    } catch {
+      return json({ error: "invalid_payload" }, 400);
+    }
+    if (!(await d1Ready(db))) return json({ error: "database_unavailable" }, 503);
+    const type = event?.type || "";
+    const object = event?.data?.object || {};
+    if (type === "checkout.session.completed" || type === "customer.subscription.created" || type === "customer.subscription.updated") {
+      const tier = object?.metadata?.shipsite_tier_id || object?.metadata?.tier || null;
+      if (tier) {
+        const email = object?.customer_details?.email || object?.customer_email || null;
+        let userId = null;
+        if (email) {
+          await db.prepare("INSERT OR IGNORE INTO users (google_sub, email) VALUES (?1, ?2)").bind(`stripe:${object.customer || email}`, email).run();
+          const row = await db.prepare("SELECT id FROM users WHERE google_sub = ?1").bind(`stripe:${object.customer || email}`).first();
+          userId = row?.id ?? null;
+        }
+        await db
+          .prepare(
+            `INSERT INTO orders (user_id, stripe_event_id, plan, status, period_end) VALUES (?1, ?2, ?3, 'active', ?4)
+             ON CONFLICT(stripe_event_id) DO NOTHING`,
+          )
+          .bind(userId, event.id, tier, object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null)
+          .run();
+      }
+    }
+    if (type === "customer.subscription.deleted") {
+      await db.prepare(`UPDATE orders SET status = 'canceled' WHERE plan = ?1`).bind(object?.metadata?.shipsite_tier_id || "").run();
+    }
+    return json({ received: true });
+  }
+
+  // The tier catalog, straight from the pricing contract: what each tier
+  // gives, per tier, so a client (or QA) reads the entitlements directly.
+  // Sales are paused (publicSalesAllowed=false): the catalog is information,
+  // checkout refuses while the pause is on.
+  const PLAN_CATALOG = {
+    free: { plan: "free", price_usd: 0, scan_allowance: null, scan_window: null, entitlements: ["Full pre-flight checklist on your own device", "No sign-in, nothing leaves the browser"] },
+    starter: { plan: "starter", price_usd: 5, intro_price_usd: 2.5, annual_price_usd: 50, scan_allowance: 15, scan_window: "month", entitlements: ["15 cloud scans a month", "A verdict per track: cleared, replace, or the exact evidence to add"] },
+    "starter-annual": { plan: "starter-annual", price_usd: 50, monthly_equiv_usd: 4.17, scan_allowance: 15, scan_window: "month", entitlements: ["15 cloud scans a month, billed once a year", "Two months free against the monthly price"] },
+    studio: { plan: "studio", price_usd: 15, annual_price_usd: 150, scan_allowance: 50, scan_window: "month", entitlements: ["50 cloud scans a month", "For release pipelines: check a whole batch before upload day"] },
+    "studio-annual": { plan: "studio-annual", price_usd: 150, monthly_equiv_usd: 12.5, scan_allowance: 50, scan_window: "month", entitlements: ["50 cloud scans a month, billed once a year", "Two months free against the monthly price"] },
+    "pack-5": { plan: "pack-5", price_usd: 5, per_scan_usd: 1, scan_allowance: 5, scan_window: null, entitlements: ["5 cloud scans that never expire"] },
+    "pack-25": { plan: "pack-25", price_usd: 20, per_scan_usd: 0.8, scan_allowance: 25, scan_window: null, entitlements: ["25 cloud scans that never expire"] },
+  };
+  if (pathname === "/api/pay/plan" && method === "GET") {
+    const session = await currentSession(request, db);
+    if (!session) return json({ signed_in: false, plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null, plans: PLAN_CATALOG });
+    const plan = await planFor(env, db, session.user_id);
+    return json({ signed_in: true, email: session.email, ...plan, plans: PLAN_CATALOG });
+  }
+
+  if (pathname === "/api/pay/portal" && method === "GET") {
+    if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
+    const session = await currentSession(request, db);
+    if (!session) return browserRedirect(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
+    return json({ error: "portal_not_configured" }, 503);
+  }
+
+  // --- Paid cloud scan (AudD recognition) ----------------------------------
+  if (pathname === "/api/scan" && method === "POST") {
+    const session = await currentSession(request, db);
+    if (!session) return json({ error: "auth_required" }, 401);
+    if (!env.AUDD_API_TOKEN) return json({ error: "audd_not_connected" }, 503);
+    if (!(await d1Ready(db))) return json({ error: "database_unavailable" }, 503);
+    const plan = await planFor(env, db, session.user_id);
+    // Only signed-in buyers scan: a visitor with no paid order (or an over-the-limit
+    // one) has no scan quota — contract error quota_exceeded, 402.
+    if (plan.scan_allowance === null || (plan.scans_remaining !== null && plan.scans_remaining <= 0)) {
+      return json({ error: "quota_exceeded" }, 402);
+    }
+    return evaluateAndRecord(request, env, db, session.user_id, plan, ctx);
+  }
+
+  if (pathname === "/api/scan/history" && method === "GET") {
+    const session = await currentSession(request, db);
+    if (!session) return json({ error: "auth_required" }, 401);
+    if (!(await d1Ready(db))) return json({ scans: [] });
+    const rows = await db
+      .prepare(
+        `SELECT id, matched, title, artist, album, song_link, created_at FROM scan_history
+         WHERE user_id = ?1 ORDER BY id DESC LIMIT 100`,
+      )
+      .bind(session.user_id)
+      .all();
+    return json({ scans: rows.results ?? [] });
+  }
+
+  // --- The contact form ----------------------------------------------------
+  // The measurement kit's own record (lib/shipsite-events.ts posts here on
+  // every page view, tool step, export and selling-funnel mark). Flat props,
+  // no ids beyond the kit's own anonymous session id.
+  if (pathname === "/api/_site/events" && method === "POST") {
+    let body = null;
+    try { body = await request.json(); } catch { body = null; }
+    const name = typeof body?.name === "string" ? body.name : "";
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return new Response(null, { status: 204 });
+    if (!(await d1Ready(db))) return new Response(null, { status: 204 });
+    const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
+    const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+    let props = null;
+    if (body?.props && typeof body.props === "object") {
+      try { props = JSON.stringify(body.props).slice(0, 2000); } catch { props = null; }
+    }
+    await db
+      .prepare(`INSERT INTO site_events (name, path, sid, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+      .bind(name, path, sid, props, new Date().toISOString())
+      .run();
+    return new Response(null, { status: 204 });
+  }
+
+  if (pathname === "/api/_site/contact" && method === "POST") {
+    let email = null;
+    let message = null;
+    let name = null;
+    const type = request.headers.get("content-type") || "";
+    try {
+      if (type.includes("application/json")) {
+        const body = await request.json();
+        email = body.email ?? null;
+        message = body.message ?? null;
+        name = body.name ?? null;
+      } else {
+        const form = await request.formData();
+        email = form.get("email");
+        message = form.get("message");
+        name = form.get("name");
+      }
+    } catch {
+      return json({ error: "invalid_body" }, 400);
+    }
+    email = typeof email === "string" ? email.trim() : "";
+    message = typeof message === "string" ? message.trim() : "";
+    name = typeof name === "string" ? name.trim() : "";
+    if (!email.includes("@") || email.length > 200 || message.length < 2 || message.length > 5000) {
+      return json({ error: "invalid_fields" }, 400);
+    }
+    if (!(await d1Ready(db))) return json({ error: "database_unavailable" }, 503);
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    const ipHash = await sha256Hex(`${ip}:${env.SHSITE_PROJECT_ID || "ycc"}`);
+    const recent = await db
+      .prepare(`SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ?1 AND created_at > datetime('now', '-${CONTACT_RATE_WINDOW}')`)
+      .bind(ipHash)
+      .first();
+    if (Number(recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return json({ error: "rate_limited" }, 429);
+    await db
+      .prepare("INSERT INTO shipsite_contact_messages (email, message, ip_hash) VALUES (?1, ?2, ?3)")
+      .bind(email, name ? `${name}: ${message}` : message, ipHash)
+      .run();
+    return json({ ok: true });
+  }
+
+  return json({ error: "not_found" }, 404);
+}

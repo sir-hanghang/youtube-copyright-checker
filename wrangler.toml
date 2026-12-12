@@ -19,8 +19,18 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
+SHIPSITE_PROJECT_ID = "prj_1b03c52b-2e6"
 NEXT_PUBLIC_SITE_URL = "https://prj-1b03c52b-2e6-youtube-copyrig.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# The site's own D1: sign-in sessions, orders, scan usage and history, and
+# the contact form's messages. One database per environment, so QA's test
+# rows never reach visitors' data. Both are migrated from migrations/.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ycc-preview"
+database_id = "0f80997c-995c-44a4-82c5-31bc0ff8dcab"
+migrations_dir = "migrations"
 
 [env.preview]
 name = "youtube-copyright-checker-preview"
@@ -39,8 +49,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
+SHIPSITE_PROJECT_ID = "prj_1b03c52b-2e6"
 NEXT_PUBLIC_SITE_URL = "https://prj-1b03c52b-2e6-youtube-copyrig.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ycc-production"
+database_id = "fc83e590-9ef0-4f3e-8d70-5adfdf4528de"
+migrations_dir = "migrations"
 
 [env.production]
 name = "youtube-copyright-checker"
@@ -59,5 +76,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-1b03c52b-2e6-youtube-copyrig.shipsite-preview.dev"
+SHIPSITE_PROJECT_ID = "prj_1b03c52b-2e6"
+NEXT_PUBLIC_SITE_URL = "https://youtube-copyright-checker.lihanghanger.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"

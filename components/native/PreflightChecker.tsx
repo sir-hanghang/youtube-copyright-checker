@@ -1,0 +1,178 @@
+"use client";
+// The home tool: the pre-flight licence check. It asks five questions about
+// the track and its paperwork and answers with keep / evidence missing /
+// replace, entirely in the visitor's browser. The verdict rules live in
+// ./preflight-verdict; this component is only its controls and its result.
+import { useState, type FormEvent } from "react";
+import {
+  PREFLIGHT_DEFAULTS,
+  evaluatePreflight,
+  type PreflightAnswers,
+  type PreflightResult,
+  type SourceValue,
+  type YesNo,
+} from "./preflight-verdict";
+import { SiteEvents } from "../SiteEvents";
+import type { UiStrings } from "../../lib/ui-strings";
+
+export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
+  const [answers, setAnswers] = useState<PreflightAnswers>({ ...PREFLIGHT_DEFAULTS });
+  const [result, setResult] = useState<PreflightResult | null>(null);
+  const ready = Boolean(answers.source);
+
+  function set<K extends keyof PreflightAnswers>(key: K, value: PreflightAnswers[K]) {
+    setAnswers((was) => ({ ...was, [key]: value }));
+  }
+
+  function onCheck(event: FormEvent) {
+    event.preventDefault();
+    if (!ready) return;
+    setResult(evaluatePreflight(answers));
+  }
+
+  function onReset() {
+    setAnswers({ ...PREFLIGHT_DEFAULTS });
+    setResult(null);
+  }
+
+  const stamps = { keep: t.stampKeep, missing: t.stampMissing, replace: t.stampReplace } as const;
+
+  return (
+    <section
+      id="checker"
+      className="ss-tool"
+      aria-label={t.deskLabel}
+      data-capability="preflight-verdict"
+      data-operation=""
+      data-state={result ? "success" : "idle"}
+    >
+      <SiteEvents />
+      <div className="ss-tool-body" data-split>
+        <div className="ss-tool-part">
+          <form className="ycc-desk-form" onSubmit={onCheck} noValidate>
+            <p className="ycc-legend">{t.questionsLegend}</p>
+            <div className="ss-field">
+              <label className="ss-field-label" htmlFor="ycc-title">{t.titleLabel}</label>
+              <input
+                id="ycc-title"
+                type="text"
+                data-tool-input="title"
+                value={answers.title}
+                placeholder={t.titlePlaceholder}
+                onChange={(event) => set("title", event.target.value)}
+              />
+            </div>
+            <div className="ss-field">
+              <label className="ss-field-label" htmlFor="ycc-source">{t.sourceLabel}</label>
+              <select
+                id="ycc-source"
+                data-tool-input="source"
+                value={answers.source}
+                onChange={(event) => set("source", event.target.value as SourceValue)}
+              >
+                <option value="own">{t.sourceOwn}</option>
+                <option value="stock">{t.sourceStock}</option>
+                <option value="creative_commons">{t.sourceCreativeCommons}</option>
+                <option value="found_online">{t.sourceFoundOnline}</option>
+                <option value="unknown">{t.sourceUnknown}</option>
+              </select>
+            </div>
+            <div className="ss-field">
+              <label className="ss-field-label" htmlFor="ycc-terms">{t.writtenLabel}</label>
+              <select
+                id="ycc-terms"
+                data-tool-input="written-terms"
+                value={answers.writtenTerms}
+                onChange={(event) => set("writtenTerms", event.target.value as YesNo)}
+              >
+                <option value="no">{t.writtenNo}</option>
+                <option value="yes">{t.writtenYes}</option>
+              </select>
+            </div>
+            <div className="ss-field">
+              <label className="ss-field-label" htmlFor="ycc-monetize">{t.monetizeLabel}</label>
+              <select
+                id="ycc-monetize"
+                data-tool-input="monetize"
+                value={answers.monetize}
+                onChange={(event) => set("monetize", event.target.value as YesNo)}
+              >
+                <option value="yes">{t.answerYes}</option>
+                <option value="no">{t.answerNo}</option>
+              </select>
+            </div>
+            <div className="ss-field">
+              <label className="ss-field-label" htmlFor="ycc-public">{t.publicLabel}</label>
+              <select
+                id="ycc-public"
+                data-tool-input="public"
+                value={answers.public}
+                onChange={(event) => set("public", event.target.value as YesNo)}
+              >
+                <option value="yes">{t.answerYes}</option>
+                <option value="no">{t.answerNo}</option>
+              </select>
+            </div>
+            <div className="capability-actions">
+              <button
+                type="submit"
+                className="button ss-primary"
+                data-jtbd-action
+                aria-disabled={ready ? undefined : "true"}
+                onClick={ready ? undefined : () => document.getElementById("ycc-source")?.focus()}
+              >
+                {ready ? t.checkReady : t.checkNotReady}
+              </button>
+            </div>
+            <p className="ycc-tool-note">{t.privacyNote}</p>
+          </form>
+        </div>
+        <div className="ss-tool-part ycc-desk-result">
+          <div data-tool-output>
+            {result ? (
+              <div className="ycc-verdict">
+                <div className="ycc-verdict-head">
+                  <span className={`verdict-stamp${result.kind === "replace" ? " replace" : result.kind === "missing" ? " missing" : ""}`}>
+                    {stamps[result.kind]}
+                  </span>
+                </div>
+                <p className="ycc-why">{t[result.whyKey]}</p>
+                {result.onFileKeys.length ? (
+                  <div>
+                    <p className="ycc-list-title">{t.onFileLead}</p>
+                    <ul className="ycc-onfile">
+                      {result.onFileKeys.map((key) => (
+                        <li key={key}>{t[key]}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {result.lines.length ? (
+                  <div>
+                    <p className="ycc-list-title">{t.linesLead}</p>
+                    <ul className="ycc-lines">
+                      {result.lines.map((line, index) => (
+                        <li key={index}>
+                          {t[line.textKey]}
+                          {line.href && line.linkKey ? (
+                            <>
+                              {" "}
+                              <a href={line.href} target="_blank" rel="noreferrer">{t[line.linkKey]}</a>
+                            </>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                <button type="button" className="ycc-reset" onClick={onReset}>{t.reset}</button>
+              </div>
+            ) : (
+              <p className="ycc-result-empty">{t.resultPending}</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

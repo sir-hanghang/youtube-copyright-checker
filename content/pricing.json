@@ -78,33 +78,6 @@
         ],
         "lastCheckedAt": "2026-12-12"
       }
-    },
-    {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "A scan is replaced or refunded when it fails, subscriptions cancel anytime, pack scans never expire.",
-      "items": [
-        {
-          "title": "When does the intro price end?",
-          "body": "New customers pay the intro price for the first month of Starter. From the second month the regular monthly price applies automatically; you do not need to do anything to keep the plan."
-        },
-        {
-          "title": "How do I cancel a subscription?",
-          "body": "Cancel anytime from your account. Your plan and its scans stay active to the end of the period you have paid for, and nothing renews after that."
-        },
-        {
-          "title": "Do pack scans expire?",
-          "body": "No. A one-time pack keeps its scans until you use them, however long that takes. Monthly plan scans reset each billing period and do not roll over."
-        },
-        {
-          "title": "What counts as one scan?",
-          "body": "One cloud check of one track. The free checklist check on your own device is not a scan and uses none of your allowance."
-        },
-        {
-          "title": "What is your refund policy?",
-          "body": "If a scan fails on our side, we refund or replace it. The full terms are on the refund policy page."
-        }
-      ]
     }
   ],
   "faq": [

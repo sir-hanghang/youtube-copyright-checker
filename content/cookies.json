@@ -1,71 +1,25 @@
 {
-  "title": "Cookie Policy – Youtube Copyright Checker",
-  "description": "Youtube Copyright Checker sets only the cookies the site needs to run. No advertising cookies, no cross-site tracking, nothing sold to data brokers.",
+  "title": "Cookie Policy — Youtube Copyright Checker",
+  "description": "Cookie Policy for Youtube Copyright Checker: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "The site keeps cookies to a minimum: what it needs to work, and nothing for advertising or cross-site tracking.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "heroText": "This page states the cookie policy for Youtube Copyright Checker. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-set",
-      "title": "What is set",
-      "body": "Essential cookies keep the site working and remember a signed-in plan between visits. No advertising cookies, no analytics that follow you to other sites, and no cookies set by third parties except Stripe during checkout, under Stripe's own policy.",
-      "table": {
-        "caption": "Cookies on this site",
-        "columns": [
-          "Cookie",
-          "Purpose",
-          "Type"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Session",
-              "Keeps a signed-in plan working between pages",
-              "Essential"
-            ],
-            "status": "working",
-            "recordKey": "cookie-session",
-            "observedAt": "2026-12-12",
-            "sourceUrl": "https://site.example/cookies/"
-          },
-          {
-            "cells": [
-              "Stripe checkout",
-              "Processes payment securely on the pricing page",
-              "Essential, third party"
-            ],
-            "status": "working",
-            "recordKey": "cookie-stripe",
-            "observedAt": "2026-12-12",
-            "sourceUrl": "https://site.example/cookies/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-12"
-      }
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "your-control",
-      "title": "Your control",
-      "body": "Blocking cookies in your browser may stop sign-in and checkout from working; the free check needs none. Questions about cookies or a deletion request go through the contact form."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Youtube Copyright Checker"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Youtube Copyright Checker"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-12"
   }
 }
