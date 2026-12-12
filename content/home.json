@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Check a track now",
-      "href": "/",
+      "href": "#checker",
       "primary": true
     }
   ],
@@ -18,7 +18,7 @@
       "steps": [
         {
           "title": "Answer the source questions",
-          "body": "You answer a short set of questions about the track: where it came from, whether written license terms came with it, and how your video will be used. Monetized videos, sponsored work and client jobs are asked separately, because commercial use narrows what many licenses allow."
+          "body": "You answer a short set of questions about the track: where it came from, whether written license terms came with it, whether the video will be monetized, and whether it will be public on YouTube. Monetized use gets its own question, because commercial use narrows what many licenses allow."
         },
         {
           "title": "The tool matches your answers to the license terms",
@@ -33,7 +33,7 @@
     {
       "id": "what-it-checks",
       "title": "What the checker looks at",
-      "body": "Every track has two copyrights: the composition (the song) and the recording (that performance of it). The questions cover both, because a claim can come from either side. The table below shows what each common source needs on file before an upload.",
+      "body": "Every track has two copyrights: the composition (the song) and the recording (that performance of it). A claim can come from either side, so what you need on file depends on where the track came from. The table below shows what each common source requires before an upload.",
       "items": [
         {
           "title": "Sync license",
@@ -41,11 +41,11 @@
         },
         {
           "title": "Attribution requirement",
-          "body": "Some free tracks, including parts of the YouTube Audio Library and several Creative Commons licenses, ask for credit in a set form. Missing credit can turn a permitted use into a violation, so the checker asks whether you have written it down."
+          "body": "Some free tracks, including parts of the YouTube Audio Library and several Creative Commons licenses, ask for credit in a set form. Missing credit can turn a permitted use into a violation, so the checker asks whether the terms are in writing."
         },
         {
           "title": "Public domain recordings",
-          "body": "A song written in the 1800s can still be under copyright as a 2019 recording of it. Public domain music is safe only when the recording you downloaded is itself out of protection, so the checker treats the recording as its own question."
+          "body": "A song written in the 1800s can still be under copyright as a 2019 recording of it. Public domain music is safe only when the recording you downloaded is itself out of protection, so the proof you keep has to cover the recording, not only the song."
         },
         {
           "title": "The YouTube Audio Library",
@@ -126,24 +126,24 @@
     },
     {
       "id": "worked-example",
-      "title": "A worked example: the cover version",
-      "body": "A preflight is easiest to see on the case that trips people most. Here is a cover song checked before an upload.",
+      "title": "A worked example: the lost receipt",
+      "body": "A preflight is easiest to see on a case the checker resolves end to end. Here is a stock-library track checked before an upload.",
       "steps": [
         {
           "title": "The situation",
-          "body": "You recorded your own vocal and guitar over a well-known pop song, for a monetized channel video. You wrote the performance, but you did not write the song."
+          "body": "You bought a track from a royalty-free library last year for a video you are finishing now. The receipt sits in an inbox you can no longer reach, and the video will be monetized and public."
         },
         {
           "title": "The answers",
-          "body": "Source: your own recording of someone else's composition. Written permission: none. Use: monetized video on YouTube."
+          "body": "Where the track came from: a paid stock or royalty-free library. License terms in writing: no, not yet. Monetized: yes. Public: yes."
         },
         {
           "title": "The verdict",
-          "body": "Replace, or evidence missing if you are in touch with the rights holder. A cover needs permission on the composition side: a sync license for the video. Owning your recording does not clear the song underneath it, and a monetized use makes the gap decisive."
+          "body": "Evidence missing. The use is plausibly fine — that is what the license you bought says — but nothing is on file yet. The result names the two gaps: save the library license or receipt, and confirm its permitted uses cover monetized YouTube videos."
         },
         {
           "title": "The next step",
-          "body": "The result names what to seek: a sync license from the song's publisher, or a publisher that offers cover licenses at a set fee. Once the paper is on file, a re-check moves the verdict to keep."
+          "body": "Re-download the license from the library's order page, or dig the purchase email out of your archive. Once the terms are in writing, a re-check moves the verdict to keep, with both items listed as already on file."
         }
       ]
     },
@@ -162,7 +162,7 @@
         },
         {
           "title": "It is only as good as your answers",
-          "body": "The checker never hears your audio. A wrong answer about the source or the license terms produces a confident-looking but wrong verdict, which is why every result repeats the question it depends on."
+          "body": "The checker never hears your audio. A wrong answer about the source or the license terms produces a confident-looking but wrong verdict, which is why every result echoes the answers it was based on."
         },
         {
           "title": "Recording scans are the paid option",
@@ -191,7 +191,7 @@
     },
     {
       "question": "Is my audio uploaded when I use the free check?",
-      "answer": "No. The free preflight runs in your browser and your file never leaves your device. Only the paid cloud scan sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the [privacy policy](/privacy/)."
+      "answer": "No — and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the [privacy policy](/privacy/)."
     },
     {
       "question": "What does the paid scan do that the preflight cannot?",
@@ -260,7 +260,7 @@
             "name": "Is my audio uploaded when I use the free check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The free preflight runs in your browser and your file never leaves your device. Only the paid cloud scan sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the privacy policy."
+              "text": "No — and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the privacy policy."
             }
           },
           {

@@ -45,8 +45,9 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
               <a className="button ss-secondary" href={starterCta?.href ?? "#plans"}>{starterCta?.label}</a>
             </p>
           </header>
+        </div>
 
-          {plans ? (
+        {plans ? (
             <Section id="plans" title={plans.title} lead={plans.body}>
               <div className="ycc-rate-wrap">
                 <Plans periods={{ month: t.pricingMonthly, year: t.pricingYearly }} defaultPeriod="month">
@@ -124,7 +125,6 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
               <Faq items={content.faq} />
             </Section>
           ) : null}
-        </div>
       </main>
       <SiteFooter config={config} />
     </>

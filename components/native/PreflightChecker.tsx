@@ -18,6 +18,7 @@ import type { UiStrings } from "../../lib/ui-strings";
 export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
   const [answers, setAnswers] = useState<PreflightAnswers>({ ...PREFLIGHT_DEFAULTS });
   const [result, setResult] = useState<PreflightResult | null>(null);
+  const [checked, setChecked] = useState<PreflightAnswers | null>(null);
   const ready = Boolean(answers.source);
 
   function set<K extends keyof PreflightAnswers>(key: K, value: PreflightAnswers[K]) {
@@ -27,15 +28,25 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
   function onCheck(event: FormEvent) {
     event.preventDefault();
     if (!ready) return;
-    setResult(evaluatePreflight(answers));
+    const snapshot = { ...answers };
+    setChecked(snapshot);
+    setResult(evaluatePreflight(snapshot));
   }
 
   function onReset() {
     setAnswers({ ...PREFLIGHT_DEFAULTS });
+    setChecked(null);
     setResult(null);
   }
 
   const stamps = { keep: t.stampKeep, missing: t.stampMissing, replace: t.stampReplace } as const;
+  const sourceLabels = {
+    own: t.sourceOwn,
+    stock: t.sourceStock,
+    creative_commons: t.sourceCreativeCommons,
+    found_online: t.sourceFoundOnline,
+    unknown: t.sourceUnknown,
+  } as const;
 
   return (
     <section
@@ -136,6 +147,14 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
                     {stamps[result.kind]}
                   </span>
                 </div>
+                {checked ? (
+                  <p className="ycc-echo">
+                    {t.echoLabel} {sourceLabels[checked.source]}, {t.echoWritten}:{" "}
+                    {checked.writtenTerms === "yes" ? t.writtenYes : t.writtenNo}, {t.echoMonetize}:{" "}
+                    {checked.monetize === "yes" ? t.answerYes : t.answerNo}, {t.echoPublic}:{" "}
+                    {checked.public === "yes" ? t.answerYes : t.answerNo}
+                  </p>
+                ) : null}
                 <p className="ycc-why">{t[result.whyKey]}</p>
                 {result.onFileKeys.length ? (
                   <div>

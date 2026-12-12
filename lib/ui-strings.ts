@@ -83,6 +83,9 @@ const primary = {
   linkCc: "The Creative Commons licence versions",
   linkAudioLibrary: "Where cleared tracks come from",
   echoLabel: "Checked as:",
+  echoWritten: "license terms in writing",
+  echoMonetize: "monetized",
+  echoPublic: "public",
 
   // The contact form.
   contactFormLabel: "Write to the site's owner",
