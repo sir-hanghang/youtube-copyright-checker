@@ -31,7 +31,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
 
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <PriceViewReporter />
       <main id="main">
         <div className="ss-container">
@@ -128,7 +128,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
           ) : null}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

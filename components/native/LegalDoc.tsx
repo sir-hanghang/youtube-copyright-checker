@@ -12,10 +12,10 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
-export function LegalDoc({ route, content }: PageProps): ReactNode {
+export function LegalDoc({ route, content, config }: PageProps): ReactNode {
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-container">
           <header className="ycc-legal-head">
@@ -39,7 +39,7 @@ export function LegalDoc({ route, content }: PageProps): ReactNode {
           ) : null}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

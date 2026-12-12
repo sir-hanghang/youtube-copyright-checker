@@ -18,7 +18,7 @@ export default function ContactPage({ route, content, config }: PageProps): Reac
 
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-container">
           <header className="ycc-page-head">
@@ -43,7 +43,7 @@ export default function ContactPage({ route, content, config }: PageProps): Reac
           ) : null}
         </div>
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

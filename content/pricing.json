@@ -12,10 +12,7 @@
     {
       "label": "Get Starter",
       "href": "#plans",
-      "primary": true,
-      "action": "checkout",
-      "product": "starter",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [

@@ -27,7 +27,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
 
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <PreflightChecker strings={t} />
@@ -89,7 +89,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
           />
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }
