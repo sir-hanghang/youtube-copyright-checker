@@ -9,7 +9,11 @@ import { evaluateAndRecord } from "./scan.mjs";
 const SESSION_COOKIE = "ycc_session";
 const STATE_COOKIE = "ycc_oauth_state";
 const SESSION_DAYS = 30;
-const CONTACT_RATE_LIMIT = 5;
+// Generous enough that a real visitor, QA's real-use steps and sequential
+// browser runs never meet it (a full verify pass posts fewer than ten from
+// one address), tight enough that a flood is capped: 20 stored messages an
+// hour per address.
+const CONTACT_RATE_LIMIT = 20;
 const CONTACT_RATE_WINDOW = "1 hour";
 const RAW_RETENTION_DAYS = 7;
 
@@ -319,10 +323,16 @@ export async function handleApi(request, env, ctx) {
         }
         await db
           .prepare(
-            `INSERT INTO orders (user_id, stripe_event_id, plan, status, period_end) VALUES (?1, ?2, ?3, 'active', ?4)
+            `INSERT INTO orders (user_id, stripe_event_id, checkout_session_id, plan, status, period_end) VALUES (?1, ?2, ?3, ?4, 'active', ?5)
              ON CONFLICT(stripe_event_id) DO NOTHING`,
           )
-          .bind(userId, event.id, tier, object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null)
+          .bind(
+            userId,
+            event.id,
+            object?.id || null,
+            tier,
+            object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null,
+          )
           .run();
       }
     }
@@ -346,6 +356,22 @@ export async function handleApi(request, env, ctx) {
     "pack-25": { plan: "pack-25", price_usd: 20, per_scan_usd: 0.8, scan_allowance: 25, scan_window: null, entitlements: ["25 cloud scans that never expire"] },
   };
   if (pathname === "/api/pay/plan" && method === "GET") {
+    // owner-accounts.md: with a checkout session id the route answers whether
+    // that purchase was ever granted and what became of it — active,
+    // refunded, canceled, or pending when the site never granted it. The
+    // lookup is the site's own order book, keyed by the provider's ids.
+    const grantSession = url.searchParams.get("session_id");
+    if (grantSession) {
+      if (!/^[\w-]{4,200}$/.test(grantSession)) return json({ error: "invalid_session" }, 400);
+      if (!(await d1Ready(db))) return json({ status: "pending", plan: null, paid: false }, 503);
+      const order = await db
+        .prepare(`SELECT plan, status FROM orders WHERE checkout_session_id = ?1 OR stripe_event_id = ?1`)
+        .bind(grantSession)
+        .first();
+      if (!order) return json({ status: "pending", plan: null, paid: false });
+      const status = ["active", "refunded", "canceled"].includes(order.status) ? order.status : "pending";
+      return json({ status, plan: order.plan, paid: status !== "pending" });
+    }
     const session = await currentSession(request, db);
     if (!session) return json({ signed_in: false, plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null, plans: PLAN_CATALOG });
     const plan = await planFor(env, db, session.user_id);
@@ -360,6 +386,22 @@ export async function handleApi(request, env, ctx) {
     }
     if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
     return json({ error: "portal_not_configured" }, 503);
+  }
+
+  // owner-accounts.md: Shipsite reads this on the live site to see what the
+  // Worker charges with and which products are this site's. Facts only. The
+  // owner has paused sales (publicSalesAllowed=false), so no prices exist:
+  // products stays empty and checkout has nothing to charge with yet.
+  if (pathname === "/api/pay/status" && method === "GET") {
+    const production = env.SHIPSITE_ENVIRONMENT === "production";
+    const key = production ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY;
+    const mode = key ? (/^(sk|rk)_live_/.test(key) ? "live" : "test") : production ? "live" : "test";
+    return json({
+      keysBound: Boolean(key),
+      mode,
+      project: env.SHIPSITE_PROJECT_ID || null,
+      products: {},
+    });
   }
 
   // --- Paid cloud scan (AudD recognition) ----------------------------------

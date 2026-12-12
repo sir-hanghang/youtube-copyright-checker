@@ -72,6 +72,13 @@
     },
     {
       "method": "GET",
+      "path": "/api/pay/status",
+      "implementation": "handler",
+      "responseKeys": ["keysBound", "mode", "project", "products"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "GET",
       "path": "/api/pay/portal",
       "implementation": "handler",
       "responseKeys": ["error"],
