@@ -36,12 +36,12 @@ export default function ContactPage({ route, content, config }: PageProps): Reac
               </Section>
             ) : null}
           </div>
-          {limits ? (
-            <Section id={limits.id} title={limits.title} lead={limits.body}>
-              <Points items={(limits.items ?? []).map((item) => ({ title: item.title, text: item.body }))} />
-            </Section>
-          ) : null}
         </div>
+        {limits ? (
+          <Section id={limits.id} title={limits.title} lead={limits.body}>
+            <Points items={(limits.items ?? []).map((item) => ({ title: item.title, text: item.body }))} />
+          </Section>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

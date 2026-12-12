@@ -3,9 +3,9 @@
 // link groups and the smallprint. Words come from lib/ui-strings by key; links
 // come from the config prop — a client component never imports lib/site-config.
 // This site launches free first: no sign-in control renders here while Google
-// sign-in and checkout are not connected (free_first_entry_points). The day
-// accounts arrive, <AccountArea /> goes back in the header's actions slot and
-// the phone menu.
+// sign-in and checkout are not connected (free_first_entry_points). When the
+// owner connects accounts, the header's actions slot and the phone menu regain
+// the platform kit's account component (see components/).
 "use client";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";

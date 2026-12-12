@@ -64,6 +64,18 @@ input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .ycc-example-credit{color:var(--text-quiet);font-size:13px;line-height:1.55;margin:0}
 .ycc-example-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* ---- Shared page furniture ---- */
+/* A container that is a direct child of main sits on the page's feature line,
+   like the kit's own .ss-lines > .ss-container (frame.css:79) — but only while
+   the lines themselves leave it on the feature column: frame.css:86 moves
+   containers holding lines content to the full column, where the standalone
+   centred width already sits on the shared edge. */
+main>.ss-container:not(:has(>.ss-lines,>.ss-full,>.ss-band)){inline-size:auto;margin-inline:0}
+/* A kit Section nested inside a wrapper (the legal pages' article) misses the
+   lines placement its siblings get as main's direct children and re-insets its
+   text one gutter inside the shared edge; block it and let its container fill,
+   the way the duo's columns already do. */
+.ycc-legal .ss-section.ss-lines{display:block}
+.ycc-legal .ss-section>.ss-container{inline-size:100%;margin-inline:0}
 .ycc-page-head{padding:44px 0 6px;display:grid;gap:12px}
 .ycc-page-head h1{margin:0;font-size:clamp(30px,4vw,40px)}
 .ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:62ch;margin:0;line-height:1.6}
