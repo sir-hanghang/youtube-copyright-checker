@@ -54,7 +54,7 @@ function finalize(response, url, { production }) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const production = env.SHSITE_ENVIRONMENT === "production";
+    const production = env.SHIPSITE_ENVIRONMENT === "production";
 
     // Production answers its public address; its workers.dev host moves there.
     // The preview and the dev Worker never redirect (they are noindex anyway).

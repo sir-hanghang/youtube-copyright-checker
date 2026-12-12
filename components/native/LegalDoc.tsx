@@ -18,6 +18,7 @@ export function LegalDoc({ route, content, config }: PageProps): ReactNode {
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-container">
+          <article className="ycc-legal">
           <header className="ycc-legal-head">
             <h1>{content.h1}</h1>
             <p className="ycc-legal-lede">{inline(content.heroText)}</p>
@@ -37,6 +38,7 @@ export function LegalDoc({ route, content, config }: PageProps): ReactNode {
               ))}
             </p>
           ) : null}
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

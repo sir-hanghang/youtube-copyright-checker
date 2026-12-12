@@ -59,9 +59,8 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                   >
                     <p className="ycc-plan-body">{free?.body}</p>
                   </PlanCard>
-                  <article className="ycc-plan-col" aria-label={t.colSubscription}>
-                    <p className="ycc-plan-col-label">{t.colSubscription}</p>
-                    <div className="ycc-plan-row" data-featured data-billing="month" data-shipsite-plan-option data-product="starter">
+                  <article className="ycc-plan-col" data-featured aria-label={t.colSubscription}>
+                    <div className="ycc-plan-row" data-billing="month" data-shipsite-plan-option data-product="starter">
                       <h3>{starterMonth?.title}</h3>
                       <p className="ycc-price-line">
                         <span className="ycc-price-big">$2.50</span>
@@ -92,7 +91,6 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     </div>
                   </article>
                   <article className="ycc-plan-col" aria-label={t.colPacks}>
-                    <p className="ycc-plan-col-label">{t.colPacks}</p>
                     <div className="ycc-plan-row" data-shipsite-plan-option data-product="pack-5">
                       <h3>5 scans</h3>
                       <p className="ycc-price-line">

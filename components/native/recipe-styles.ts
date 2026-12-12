@@ -91,16 +91,20 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ss-plan-periods label:has(input:checked){background:var(--accent);color:var(--on-accent)}
 .ss-plan-periods label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 .ycc-rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
-.ycc-plan-col{background:var(--surface);border-radius:var(--radius);padding:24px;display:grid;gap:12px;align-content:start}
+.ycc-plan-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:12px;align-content:start}
+.ycc-plan-col[data-featured]{border:2px solid var(--accent)}
 .ycc-plan-col-label{font-size:13.5px;font-weight:700;color:var(--text-quiet);margin:0}
 .ycc-plan-row{display:grid;gap:7px;padding:16px 0}
-.ycc-plan-row[data-featured]{background:var(--surface-alt);border-radius:var(--radius);padding:18px}
+/* The billing switch shows only its period's rows: the kit's :has() rule names
+   .ss-plan cards, so the rate card's own rows carry the same switch. */
+.ss-plans-wrap:has(.ss-plan-periods input[value="month"]:checked) .ycc-plan-row[data-billing="year"],
+.ss-plans-wrap:has(.ss-plan-periods input[value="year"]:checked) .ycc-plan-row[data-billing="month"]{display:none}
 .ycc-plan-row h3{margin:0;font-size:16.5px}
 .ycc-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
 .ycc-price-was{text-decoration:line-through;color:var(--text-quiet);font-size:15px}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}
-.ycc-plan-body{margin:0;font-size:14px;color:var(--text-quiet);line-height:1.6}
+.ycc-plan-body{margin:0;font-size:16px;color:var(--text-quiet);line-height:1.6}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 @media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
 /* ---- Contact ---- */
@@ -142,4 +146,9 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 textarea{width:100%;background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-small);min-height:150px;padding:12px 14px;font:inherit;line-height:1.6;resize:vertical}
 textarea:hover{border-color:var(--accent)}
 .ycc-table-fig{margin:0}
+/* FAQ hairlines: this design separates with space, not lines. */
+.ss-faq{border-block-start:0;gap:var(--space-xs-s,14px)}
+:where(.ss-faq-item){border-block-end:0}
+/* In-text links read as links without relying on colour alone. */
+main a:not([class]){text-decoration:underline;text-underline-offset:3px}
 `;

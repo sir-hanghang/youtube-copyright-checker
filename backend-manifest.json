@@ -1,0 +1,112 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "authEnabled": true,
+  "backendMode": "WORKER_REQUIRED",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/auth/config",
+      "implementation": "handler",
+      "responseKeys": ["sign_in_ready"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/start",
+      "implementation": "handler",
+      "responseKeys": ["error"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/callback",
+      "implementation": "handler",
+      "responseKeys": ["error"],
+      "samples": [
+        { "request": { "params": {}, "query": { "code": "probe-code", "state": "probe-state" }, "body": {} } }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "implementation": "handler",
+      "responseKeys": ["signed_in", "email", "plan", "scan_allowance", "scans_used", "scans_remaining", "renews_at"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "implementation": "handler",
+      "responseKeys": ["ok"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "implementation": "handler",
+      "responseKeys": ["error"],
+      "samples": [{ "request": { "params": {}, "query": { "plan": "starter" }, "body": {} } }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "implementation": "handler",
+      "responseKeys": ["error"],
+      "samples": [{ "request": { "params": {}, "query": { "session_id": "cs_test_probe" }, "body": {} } }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "responseKeys": ["received", "error"],
+      "samples": [
+        { "request": { "params": {}, "query": {}, "body": { "id": "evt_probe_1", "type": "checkout.session.completed" } } }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "responseKeys": ["signed_in", "email", "plan", "scan_allowance", "scans_used", "scans_remaining", "renews_at", "plans"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/portal",
+      "implementation": "handler",
+      "responseKeys": ["error"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/scan",
+      "auth": true,
+      "implementation": "handler",
+      "responseKeys": ["matched", "title", "artist", "album", "song_link", "scans_remaining", "error"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": { "filename": "clip.mp3", "duration_seconds": 15 } } }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/scan/history",
+      "auth": true,
+      "implementation": "handler",
+      "responseKeys": ["scans", "error"],
+      "samples": [{ "request": { "params": {}, "query": {}, "body": {} } }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "responseKeys": ["ok", "error"],
+      "samples": [
+        {
+          "request": {
+            "params": {},
+            "query": {},
+            "body": { "message": "Verdict looks wrong for a stock track", "email": "creator@example.com" }
+          }
+        }
+      ]
+    }
+  ]
+}

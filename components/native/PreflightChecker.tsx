@@ -43,7 +43,7 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
       className="ss-tool"
       aria-label={t.deskLabel}
       data-capability="preflight-verdict"
-      data-operation=""
+      data-operation="evaluate"
       data-state={result ? "success" : "idle"}
     >
       <SiteEvents />

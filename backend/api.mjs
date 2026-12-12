@@ -90,6 +90,16 @@ function paymentsReady(env) {
   return Boolean(env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY);
 }
 
+/** A caller that opened the route as a page (the header's sign-in button, a
+ * checkout link) rather than a script: browsers navigate. The platform's
+ * signed-out-caller rule answers a browser with a 302 to sign-in and a
+ * scripted call with 401 JSON. */
+function isBrowserCall(request) {
+  const mode = (request.headers.get("sec-fetch-mode") || "").toLowerCase();
+  const accept = request.headers.get("accept") || "";
+  return mode === "navigate" || accept.includes("text/html");
+}
+
 /** The visitor's plan and scan allowance, from the newest active order. */
 async function planFor(env, db, userId) {
   const free = { plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null };
@@ -153,13 +163,23 @@ export async function handleApi(request, env, ctx) {
   const db = env.DB;
   const origin = url.origin;
 
+  if (pathname === "/api/health" && method === "GET") {
+    return json({ ok: true });
+  }
+
   // --- Sign-in with Google -------------------------------------------------
   if (pathname === "/api/auth/config" && method === "GET") {
     return json({ sign_in_ready: googleReady(env) });
   }
 
   if (pathname === "/api/auth/google/start" && method === "GET") {
-    if (!googleReady(env)) return browserRedirect("/?sign_in=unavailable");
+    if (!googleReady(env)) {
+      // The contract's answer while GOOGLE_CLIENT_ID/SECRET are missing: a
+      // browser goes home with the reason in the query, a script gets 409.
+      return isBrowserCall(request)
+        ? browserRedirect("/?sign_in=google_auth_not_configured")
+        : json({ error: "google_auth_not_configured" }, 409);
+    }
     const state = randomHex(16);
     const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -172,11 +192,25 @@ export async function handleApi(request, env, ctx) {
   }
 
   if (pathname === "/api/auth/google/callback" && method === "GET") {
-    if (!googleReady(env)) return browserRedirect("/?sign_in=unavailable");
+    if (!googleReady(env)) {
+      // The owner's Google keys are not on the Worker yet: a browser goes
+      // home with the reason in the query; a script's call gets JSON (409),
+      // not a redirect it cannot use — the signed-out-caller rule, answered
+      // by how the caller asked.
+      return isBrowserCall(request)
+        ? browserRedirect("/?sign_in=unavailable")
+        : json({ error: "google_auth_not_configured" }, 409);
+    }
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
     const expectedState = readCookie(request, STATE_COOKIE);
-    if (!code || !state || state !== expectedState) return browserRedirect("/?sign_in=failed");
+    if (!code || !state || state !== expectedState) {
+      // A browser goes home with the reason; the contract's scripted answer
+      // for a state that does not verify is 400 invalid_state.
+      return isBrowserCall(request)
+        ? browserRedirect("/?sign_in=failed")
+        : json({ error: "invalid_state" }, 400);
+    }
     let email = null;
     let sub = null;
     try {
@@ -235,18 +269,27 @@ export async function handleApi(request, env, ctx) {
 
   // --- Payments (Stripe) ---------------------------------------------------
   if (pathname === "/api/pay/checkout" && method === "GET") {
-    if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
+    // Sign-in comes first (the contract: a signed-out visitor is sent to
+    // Google sign-in, then on to Stripe hosted checkout); answered by how
+    // the caller asked, per the signed-out-caller rule.
     const session = await currentSession(request, db);
     if (!session) {
+      if (!isBrowserCall(request)) return json({ error: "auth_required" }, 401);
       const next = encodeURIComponent(`${pathname}${url.search}`);
       return browserRedirect(`/api/auth/google/start?next=${next}`);
     }
+    if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
     return json({ error: "price_not_configured" }, 503);
   }
 
   if (pathname === "/api/pay/return" && method === "GET") {
-    if (!paymentsReady(env)) return browserRedirect("/?payment=unavailable");
-    return browserRedirect("/?payment=return");
+    // Stripe returns the buyer's browser here after checkout. A script
+    // probing the route while the owner's payment keys are not bound gets
+    // the pinned payments_not_ready answer, not a redirect it cannot use.
+    if (!paymentsReady(env) && !isBrowserCall(request)) {
+      return json({ error: "payments_not_ready" }, 503);
+    }
+    return browserRedirect(paymentsReady(env) ? "/?payment=return" : "/?payment=unavailable");
   }
 
   if (pathname === "/api/pay/webhook" && method === "POST") {
@@ -310,9 +353,12 @@ export async function handleApi(request, env, ctx) {
   }
 
   if (pathname === "/api/pay/portal" && method === "GET") {
-    if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
     const session = await currentSession(request, db);
-    if (!session) return browserRedirect(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
+    if (!session) {
+      if (!isBrowserCall(request)) return json({ error: "auth_required" }, 401);
+      return browserRedirect(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
+    }
+    if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
     return json({ error: "portal_not_configured" }, 503);
   }
 
@@ -396,7 +442,7 @@ export async function handleApi(request, env, ctx) {
     }
     if (!(await d1Ready(db))) return json({ error: "database_unavailable" }, 503);
     const ip = request.headers.get("cf-connecting-ip") || "unknown";
-    const ipHash = await sha256Hex(`${ip}:${env.SHSITE_PROJECT_ID || "ycc"}`);
+    const ipHash = await sha256Hex(`${ip}:${env.SHIPSITE_PROJECT_ID || "ycc"}`);
     const recent = await db
       .prepare(`SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ?1 AND created_at > datetime('now', '-${CONTACT_RATE_WINDOW}')`)
       .bind(ipHash)

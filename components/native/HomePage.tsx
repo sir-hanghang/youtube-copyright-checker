@@ -78,7 +78,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
 
         {closing ? (
           <Closing
-            id="get-started"
+            id={closing.id}
             title={closing.title}
             line={inline(closing.body)}
             action={
