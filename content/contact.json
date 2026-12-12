@@ -1,0 +1,66 @@
+{
+  "title": "Contact Youtube Copyright Checker",
+  "description": "Write to Youtube Copyright Checker about a verdict that looks wrong, a missing licence source, billing, or a privacy request. Every message reaches the site's owner.",
+  "h1": "Contact",
+  "heroText": "The message form below reaches the site's owner directly. Most replies go out within two working days.",
+  "ctas": [
+    {
+      "label": "Check a track free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the kind of message closest to yours, and include what it asks for so the answer can be specific.",
+      "items": [
+        {
+          "title": "A verdict that looks wrong",
+          "body": "Tell us the track, its source and licence as you entered them, the verdict you got, and the verdict you expected. We check the case and correct the checklist if it is at fault."
+        },
+        {
+          "title": "A missing licence source or feature",
+          "body": "Say what you were trying to confirm — a creative commons license, a royalty-free music deal, a stock music license — and what the checker could not find. Requests shape what gets built next."
+        },
+        {
+          "title": "Billing or a plan question",
+          "body": "Include the email you paid with and roughly when. Questions about plans, renewals and refunds all come here."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask what data is held or have it deleted. See the privacy policy for what is collected before you write."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "One thing, said once: the checker is an information tool, not a law firm.",
+      "items": [
+        {
+          "title": "No legal advice",
+          "body": "We cannot tell you whether your specific use of a track is fair use or settle a licensing dispute. For a decision that carries legal weight, talk to a lawyer."
+        },
+        {
+          "title": "No YouTube appeals",
+          "body": "A copyright claim or Content ID dispute on your channel goes through YouTube's own tools. We cannot file, reverse or negotiate one for you."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact",
+    "author": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    }
+  }
+}

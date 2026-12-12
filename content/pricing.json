@@ -1,0 +1,235 @@
+{
+  "title": "Pricing – Youtube Copyright Checker",
+  "description": "Simple prices for Youtube Copyright Checker: a free on-device check, Starter and Studio scan plans, and scan packs that never expire. Cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Youtube Copyright Checker pricing is simple: the licence checklist runs free on your own device, and a cloud scan that checks your track against music rights holders' sources is sold on the plans below.",
+  "ctas": [
+    {
+      "label": "Check a track free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Get Starter",
+      "href": "#plans",
+      "primary": true,
+      "action": "checkout",
+      "product": "starter",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Choose by how often you upload. Monthly plans reset on the same date each month; one-time scan packs never expire.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The checklist check runs in your browser, nothing is uploaded, no sign-up. You answer where the track came from and what you will use it for, and get a keep / evidence missing / replace verdict."
+        },
+        {
+          "title": "Starter",
+          "body": "$2.50 for your first month, then $5/mo. New customers only. 15 cloud scans a month for creators who upload regularly."
+        },
+        {
+          "title": "Starter yearly",
+          "body": "$4.17/mo, billed $50 yearly, save 17% against monthly. 15 cloud scans a month, same features as Starter monthly."
+        },
+        {
+          "title": "Studio",
+          "body": "$15/mo. 50 cloud scans a month for channels and editors handling many tracks every week."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$12.50/mo, billed $150 yearly, save 17% against monthly. 50 cloud scans a month."
+        },
+        {
+          "title": "Scan packs",
+          "body": "One-time purchases that never expire: 5 scans for $5, or 25 scans for $20. For occasional uploads when you do not want a subscription."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "One row per difference, so you can pick in a glance.",
+      "table": {
+        "caption": "Free check, Starter, Studio and scan packs compared",
+        "columns": [
+          "Free check",
+          "Starter",
+          "Studio",
+          "Scan packs"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checks included",
+              "No cap on checklist runs",
+              "15 a month",
+              "50 a month"
+            ],
+            "status": "working",
+            "recordKey": "cmp-count",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://site.example/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "A scan is replaced or refunded when it fails, subscriptions cancel anytime, pack scans never expire.",
+      "items": [
+        {
+          "title": "When does the intro price end?",
+          "body": "New customers pay the intro price for the first month of Starter. From the second month the regular monthly price applies automatically; you do not need to do anything to keep the plan."
+        },
+        {
+          "title": "How do I cancel a subscription?",
+          "body": "Cancel anytime from your account. Your plan and its scans stay active to the end of the period you have paid for, and nothing renews after that."
+        },
+        {
+          "title": "Do pack scans expire?",
+          "body": "No. A one-time pack keeps its scans until you use them, however long that takes. Monthly plan scans reset each billing period and do not roll over."
+        },
+        {
+          "title": "What counts as one scan?",
+          "body": "One cloud check of one track. The free checklist check on your own device is not a scan and uses none of your allowance."
+        },
+        {
+          "title": "What is your refund policy?",
+          "body": "If a scan fails on our side, we refund or replace it. The full terms are on the refund policy page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does the intro price end?",
+      "answer": "New customers pay the intro price for the first month of Starter. From the second month the regular monthly price applies automatically; you do not need to do anything to keep the plan."
+    },
+    {
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel anytime from your account. Your plan and its scans stay active to the end of the period you have paid for, and nothing renews after that."
+    },
+    {
+      "question": "Do pack scans expire?",
+      "answer": "No. A one-time pack keeps its scans until you use them, however long that takes. Monthly plan scans reset each billing period and do not roll over."
+    },
+    {
+      "question": "What counts as one scan?",
+      "answer": "One cloud check of one track. The free checklist check on your own device is not a scan and uses none of your allowance."
+    },
+    {
+      "question": "What is your refund policy?",
+      "answer": "If a scan fails on our side, we refund or replace it. The full terms are on the refund policy page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Youtube Copyright Checker scan plans",
+        "brand": {
+          "@type": "Brand",
+          "name": "Youtube Copyright Checker"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "description": "15 cloud scans a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter yearly",
+            "price": "50.00",
+            "priceCurrency": "USD",
+            "description": "15 cloud scans a month, billed yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "15.00",
+            "priceCurrency": "USD",
+            "description": "50 cloud scans a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "150.00",
+            "priceCurrency": "USD",
+            "description": "50 cloud scans a month, billed yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "5 scans pack",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "description": "5 cloud scans, one-time, never expire"
+          },
+          {
+            "@type": "Offer",
+            "name": "25 scans pack",
+            "price": "20.00",
+            "priceCurrency": "USD",
+            "description": "25 cloud scans, one-time, never expire"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does the intro price end?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New customers pay the intro price for the first month of Starter. From the second month the regular monthly price applies automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime from your account. Your plan stays active to the end of the period you have paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do pack scans expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A one-time pack keeps its scans until you use them."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

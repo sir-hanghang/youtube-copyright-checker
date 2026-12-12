@@ -1,0 +1,48 @@
+{
+  "title": "Refund Policy – Youtube Copyright Checker",
+  "description": "Refund terms for Youtube Copyright Checker: cancel a plan anytime and keep it to the end of the paid period; pack scans never expire; failed scans are refunded or replaced.",
+  "h1": "Refund Policy",
+  "heroText": "Subscriptions cancel anytime and run to the end of what you paid for. Scans that fail on our side are refunded or replaced.",
+  "ctas": [
+    {
+      "label": "Write to us about a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Cancel anytime from your account before the next renewal. The plan stays active, with its full scan allowance, to the end of the period you have already paid for, and nothing is charged after that. A partial period is not refunded, because the scans stayed available to you the whole time. The first-month intro price applies only to new customers' first month; month two bills at the regular price unless you cancel before it renews."
+    },
+    {
+      "id": "packs",
+      "title": "One-time packs",
+      "body": "Pack scans never expire, so there is nothing to run out or lose. A pack can be refunded within 14 days if none of its scans have been used."
+    },
+    {
+      "id": "failed-scans",
+      "title": "When a scan fails",
+      "body": "A scan that errors out on our side and produces no verdict does not use your allowance: it is replaced or refunded. Write through the contact form with the track and roughly when it happened."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Refund requests go through the contact form, with the email you paid with and the date of the charge. Billing questions and the plan comparison live on the pricing page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    }
+  }
+}

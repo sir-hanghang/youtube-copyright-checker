@@ -1,0 +1,108 @@
+{
+  "title": "Privacy Policy – Youtube Copyright Checker",
+  "description": "What Youtube Copyright Checker collects: your contact-form messages, the track details a cloud scan sends, and payment handling by Stripe. No data sales, no ad tracking.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers the three kinds of data the site touches. Short version: the free check never leaves your device, and nothing here is sold or used for advertising.",
+  "ctas": [
+    {
+      "label": "Ask for deletion",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "free-check",
+      "title": "The free check",
+      "body": "The licence checklist runs entirely in your browser. The track details you enter and the file you are checking are never uploaded, and no record of your answers is kept once you close the page."
+    },
+    {
+      "id": "cloud-scans",
+      "title": "Cloud scans",
+      "body": "A paid cloud scan sends the track details you enter to the site's server so it can check licence sources. Scans are kept only as long as needed to produce your verdict and are not used to build profiles. Because scans are tied to a paid plan, the account that bought the plan holds the scan history."
+    },
+    {
+      "id": "contact-payments",
+      "title": "Contact messages and payments",
+      "body": "Messages sent through the contact form are kept so they can be answered. Payments are handled by Stripe; the site never sees or stores your card details. Nothing is sold, shared or used for advertising, and no advertising cookies are set."
+    },
+    {
+      "id": "requests",
+      "title": "Your requests",
+      "body": "Write through the contact form to ask what is held about you or to have it deleted, and it is done. This policy may be updated as the product changes; the date below is the current version.",
+      "table": {
+        "caption": "Data the site touches",
+        "columns": [
+          "Data",
+          "When",
+          "Kept"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Checklist answers",
+              "Free check",
+              "Not kept"
+            ],
+            "status": "working",
+            "recordKey": "priv-checklist",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://site.example/privacy/"
+          },
+          {
+            "cells": [
+              "Track details",
+              "Cloud scan",
+              "Only for the scan"
+            ],
+            "status": "working",
+            "recordKey": "priv-scan",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://site.example/privacy/"
+          },
+          {
+            "cells": [
+              "Contact message",
+              "You write to us",
+              "Until answered, then deleted on request"
+            ],
+            "status": "working",
+            "recordKey": "priv-message",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://site.example/privacy/"
+          },
+          {
+            "cells": [
+              "Payment details",
+              "Checkout",
+              "Handled by Stripe, not stored here"
+            ],
+            "status": "working",
+            "recordKey": "priv-payment",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://site.example/privacy/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "privacy-links",
+      "title": "Related",
+      "body": "The terms of use describe what the checker does and does not promise, and the contact page is the fastest way to reach the owner about any of this."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    }
+  }
+}

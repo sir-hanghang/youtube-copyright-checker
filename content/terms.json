@@ -1,0 +1,53 @@
+{
+  "title": "Terms of Use – Youtube Copyright Checker",
+  "description": "The terms of use for Youtube Copyright Checker: what the checker gives you, what it is not, and the rules for using the site. Independent, not affiliated with YouTube.",
+  "h1": "Terms of Use",
+  "heroText": "These terms set out what the checker provides and what it does not. Using the site means you accept them.",
+  "ctas": [
+    {
+      "label": "Run the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-gives",
+      "title": "What the checker gives you",
+      "body": "The tool turns your answers about a track's source, licence and intended use into an evidence-based verdict: keep, evidence missing, or replace, with each missing licence item listed. A verdict is an information reference to help you check music licensing before a copyright claim happens. It is not legal advice, and it does not decide whether a use is fair use — that is a legal judgement only a court or a rights holder makes."
+    },
+    {
+      "id": "what-it-is-not",
+      "title": "What it is not",
+      "body": "The site is an independent project run by its owner, with no affiliation to YouTube or Google. A verdict does not clear a track, prevent a claim, or substitute for a licence from the music rights holders. If the checker says evidence is missing, the fix is the missing document, not this site."
+    },
+    {
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Use the tool for your own uploads and decisions. Do not scrape, resell or present the checker's output as your own service. Plans and scans are sold as described on the pricing page; cancelling and refunds follow the refund policy."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty",
+      "body": "The checker works from the information you give it and from public licence sources, and sources can change without notice. The site provides the tool as is and is not liable for a claim, strike or loss that follows from an upload you decided to make."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "These terms may change as the product changes; the version on this page is the one in force. Questions about the terms go through the contact form. See also the privacy policy and the cookie policy."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Youtube Copyright Checker"
+    }
+  }
+}

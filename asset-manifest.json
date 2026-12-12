@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/entities/src-yt-audio-library.svg",
+    "/images/entities/src-public-domain.svg",
+    "/images/entities/src-cc.svg",
+    "/images/entities/src-stock.svg",
+    "/images/entities/src-direct.svg",
+    "/images/entities/src-own.svg",
+    "/images/entities/cmp-count.svg",
+    "/images/entities/priv-checklist.svg",
+    "/images/entities/priv-scan.svg",
+    "/images/entities/priv-message.svg",
+    "/images/entities/priv-payment.svg"
+  ],
+  "missing": []
+}

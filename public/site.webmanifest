@@ -1,0 +1,16 @@
+{
+  "name": "Youtube Copyright Checker",
+  "short_name": "Youtube Copyright Checke",
+  "description": "Run a free browser-based copyright preflight on your video music before you upload: keep the track, see which licence evidence is missing, or know when to replace it. Paid audio scans identify the actual recording.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#122a24",
+  "theme_color": "#122a24",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
