@@ -141,3 +141,21 @@ export const PREFLIGHT_DEFAULTS: PreflightAnswers = {
   monetize: "yes",
   public: "yes",
 };
+
+/** The tool's worked example: a real track whose paperwork is complete.
+ * "Monkeys Spinning Monkeys" — Kevin MacLeod (incompetech.com), CC BY 4.0
+ * (ISRC USUAN1400011); the composer's licence allows monetized YouTube videos
+ * with this credit, so the check lands on Keep with the licence page on file. */
+export const WORKED_EXAMPLE = {
+  title: "Monkeys Spinning Monkeys",
+  trackHref: "https://incompetech.com/music/royalty-free/music.html",
+  creditHref: "https://creativecommons.org/licenses/by/4.0/",
+  answers: {
+    ...PREFLIGHT_DEFAULTS,
+    title: "Monkeys Spinning Monkeys",
+    source: "creative_commons",
+    writtenTerms: "yes",
+    monetize: "yes",
+    public: "yes",
+  } as PreflightAnswers,
+};

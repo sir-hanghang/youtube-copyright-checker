@@ -100,6 +100,20 @@ async function driveTool(page, tag) {
   const emptyVisible = await page.locator(".ycc-result-empty").isVisible();
   record(`${tag} reset clears the verdict`, state === "idle" && emptyVisible, `state=${state} empty=${emptyVisible}`);
 
+  // The worked example fills every input and lands its verdict in one press,
+  // and its credit names the real track it uses.
+  await page.locator("[data-shipsite-example]").click();
+  const exampleTitle = await page.locator("#ycc-title").inputValue();
+  const exampleStamp = (await page.locator("[data-tool-output] .verdict-stamp").textContent())?.trim();
+  const credit = ((await page.locator("[data-shipsite-example-credit]").textContent()) ?? "").trim();
+  const exampleOk =
+    exampleTitle.includes("Monkeys Spinning Monkeys") &&
+    exampleStamp === "Keep" &&
+    credit.includes("Kevin MacLeod") &&
+    credit.includes("CC BY 4.0");
+  record(`${tag} worked example fills every input`, exampleOk, `title="${exampleTitle}" stamp="${exampleStamp}"`);
+  await page.locator(".ycc-reset").click();
+
   // Submit with Enter as well as with the click.
   await page.selectOption("#ycc-source", "stock");
   await page.locator("#ycc-title").press("Enter");
@@ -138,15 +152,15 @@ async function driveChrome(page, tag) {
 
 async function drivePhoneMenu(page, tag) {
   await page.goto(`${base}/`, { waitUntil: "load" });
-  const toggles = page.locator("header button[aria-expanded]");
-  const count = await toggles.count();
+  const toggle = page.locator("header details.ss-header-menu > summary");
+  const count = await toggle.count();
   record(`${tag} phone menu exists`, count >= 1, `toggles=${count}`);
   if (count >= 1) {
-    const toggle = toggles.first();
-    await toggle.click();
-    const expanded = (await toggle.getAttribute("aria-expanded")) === "true";
-    record(`${tag} phone menu opens`, expanded, `aria-expanded=${expanded}`);
-    const link = page.locator("header a[href='/pricing/']").first();
+    await toggle.first().click();
+    const drawer = page.locator("header details.ss-header-menu").first();
+    const open = await drawer.getAttribute("open");
+    record(`${tag} phone menu opens`, open !== null, `open=${open}`);
+    const link = page.locator("header details.ss-header-menu a[href='/pricing/']").first();
     if ((await link.count()) >= 1 && (await link.isVisible())) {
       await link.click();
       await page.waitForLoadState("load");
@@ -203,6 +217,8 @@ try {
   await driveChrome(page, "desktop");
   await driveContact(page, "desktop");
   await checkOverflow(page, "desktop");
+  // Let in-flight beacons (the events POST) finish so a close never cancels one.
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   await desktop.close();
 
   // Phone pass: 390x844, touch, mobile, no WebGPU — the core job once more.
@@ -221,9 +237,14 @@ try {
   await mobilePage.locator("button[data-jtbd-action]").click();
   const phoneStamp = await mobilePage.locator("[data-tool-output] .verdict-stamp").textContent();
   record("phone tool returns its verdict", phoneStamp?.trim() === "Replace", `stamp="${phoneStamp?.trim()}"`);
+  await mobilePage.locator("[data-shipsite-example]").click();
+  const phoneExampleTitle = await mobilePage.locator("#ycc-title").inputValue();
+  record("phone example fills every input", phoneExampleTitle.includes("Monkeys Spinning Monkeys"), `title="${phoneExampleTitle}"`);
   await drivePhoneMenu(mobilePage, "phone");
   await checkOverflow(mobilePage, "phone");
   await driveContact(mobilePage, "phone");
+  // Let in-flight beacons (the events POST) finish so a close never cancels one.
+  await mobilePage.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   await phone.close();
 } finally {
   await browser.close();

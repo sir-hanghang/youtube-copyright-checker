@@ -86,6 +86,10 @@ const primary = {
   echoWritten: "license terms in writing",
   echoMonetize: "monetized",
   echoPublic: "public",
+  exampleAction: "Load a worked example",
+  examplePrefix: "Worked example:",
+  exampleCreator: "Kevin MacLeod (incompetech.com)",
+  exampleLicence: "CC BY 4.0",
 
   // The contact form.
   contactFormLabel: "Write to the site's owner",

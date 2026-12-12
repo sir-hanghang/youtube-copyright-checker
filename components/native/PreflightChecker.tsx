@@ -7,6 +7,7 @@ import { useState, type FormEvent } from "react";
 import {
   PREFLIGHT_DEFAULTS,
   evaluatePreflight,
+  WORKED_EXAMPLE,
   type PreflightAnswers,
   type PreflightResult,
   type SourceValue,
@@ -37,6 +38,16 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
     setAnswers({ ...PREFLIGHT_DEFAULTS });
     setChecked(null);
     setResult(null);
+  }
+
+  // The worked example: one control that fills every input with a real track's
+  // paperwork (a Creative Commons track, licence in writing, monetized) and
+  // lands its verdict at once, so a visitor sees what a finished check reads like.
+  function onExample() {
+    const snapshot: PreflightAnswers = { ...WORKED_EXAMPLE.answers };
+    setAnswers(snapshot);
+    setChecked(snapshot);
+    setResult(evaluatePreflight(snapshot));
   }
 
   const stamps = { keep: t.stampKeep, missing: t.stampMissing, replace: t.stampReplace } as const;
@@ -134,6 +145,17 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
               >
                 {ready ? t.checkReady : t.checkNotReady}
               </button>
+            </div>
+            <div className="ycc-example-row">
+              <button type="button" className="ycc-example" data-shipsite-example onClick={onExample}>
+                {t.exampleAction}
+              </button>
+              <p className="ycc-example-credit" data-shipsite-example-credit>
+                {t.examplePrefix}{" "}
+                <a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a>{" "}
+                {t.exampleCreator},{" "}
+                <a href={WORKED_EXAMPLE.creditHref} target="_blank" rel="noreferrer">{t.exampleLicence}</a>
+              </p>
             </div>
             <p className="ycc-tool-note">{t.privacyNote}</p>
           </form>
