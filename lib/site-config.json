@@ -6,578 +6,307 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "YouTube Copyright Checker – Check Your Music Before Upload",
-    "description": "Answer a few questions about your track's licence and get a keep, replace or evidence-missing verdict before you upload. Free, runs in your browser, nothing is uploaded.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Checker",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "615e726e938e0f2ba337e695331b681243f19fc9b5a28d66a1b498918a8f2658",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:07ce896d415459a97e42768d03d6117fbf44bd152c9aeef086fe422e11c9b6dc",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – Youtube Copyright Checker",
-    "description": "Simple prices for Youtube Copyright Checker: a free on-device check, Starter and Studio scan plans, and scan packs that never expire. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "cb32a90a835d02b7054b8eb33a1570740753d60eff8b18c583f70138b80d02e7",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:097935fc0f1da161f4c78f2de167a487aeb47c9f710d6f6aab2aa8cd8a649a65",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Youtube Copyright Checker",
-    "description": "Write to Youtube Copyright Checker about a verdict that looks wrong, a missing licence source, billing, or a privacy request. Every message reaches the site's owner.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "edb23d997e43c74c768617905412f5f5f7b2d7cee0f553061e9643ea63d3c119",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:86ea6d4e3bb87cb3c1915935a9b4c8368a884f22d60bc256ef238c4cde3d9173",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – Youtube Copyright Checker",
-    "description": "What Youtube Copyright Checker collects: your contact-form messages, the track details a cloud scan sends, and payment handling by Stripe. No data sales, no ad tracking.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e9bfc3ab85803d01438e7277752fab32304774c3c852f4ed831bea4a7143b450",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:217cb8b5f387229b045ef1a0cf76f2f2170d4dc959a1c330121d18db507c7624",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use – Youtube Copyright Checker",
-    "description": "The terms of use for Youtube Copyright Checker: what the checker gives you, what it is not, and the rules for using the site. Independent, not affiliated with YouTube.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e3aa7880c36f7ba35bcd43352d8d8b37ddf4d980798e307adc6c07b026f0b94c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:8c9248de91104149253118cd4b97c196ec99ca11be5179e32abca3ff4b8b07ba",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – Youtube Copyright Checker",
-    "description": "Youtube Copyright Checker sets only the cookies the site needs to run. No advertising cookies, no cross-site tracking, nothing sold to data brokers.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – Youtube Copyright Checker",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3622b9bd3c9d44a3c0a4d1acbeecd65db8eaf8047472c7b368d1fcdcdd8689a6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:80417728d5c2b488e7f4b1364cfc2e429701435765d1e1e25c8d3f9b159dc11b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – Youtube Copyright Checker",
-    "description": "Refund terms for Youtube Copyright Checker: cancel a plan anytime and keep it to the end of the paid period; pack scans never expire; failed scans are refunded or replaced.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – Youtube Copyright Checker",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "3c0555a25487c9db2c4b8a144c5bd908c065d744c72d283a4c0349d5e12a4784",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3cf88bbee9287077851ffa1bbaab82796431b96ba1e16a0c8cb4a1eb717683ef",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "YouTube Copyright Checker – Check Your Music Before Upload",
+      "description": "Answer a few questions about your track's licence and get a keep, replace or evidence-missing verdict before you upload. Free, runs in your browser, nothing is uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Checker",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "615e726e938e0f2ba337e695331b681243f19fc9b5a28d66a1b498918a8f2658",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:07ce896d415459a97e42768d03d6117fbf44bd152c9aeef086fe422e11c9b6dc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – Youtube Copyright Checker",
+      "description": "Simple prices for Youtube Copyright Checker: a free on-device check, Starter and Studio scan plans, and scan packs that never expire. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "cb32a90a835d02b7054b8eb33a1570740753d60eff8b18c583f70138b80d02e7",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:097935fc0f1da161f4c78f2de167a487aeb47c9f710d6f6aab2aa8cd8a649a65",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Youtube Copyright Checker",
+      "description": "Write to Youtube Copyright Checker about a verdict that looks wrong, a missing licence source, billing, or a privacy request. Every message reaches the site's owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "edb23d997e43c74c768617905412f5f5f7b2d7cee0f553061e9643ea63d3c119",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:86ea6d4e3bb87cb3c1915935a9b4c8368a884f22d60bc256ef238c4cde3d9173",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – Youtube Copyright Checker",
+      "description": "What Youtube Copyright Checker collects: your contact-form messages, the track details a cloud scan sends, and payment handling by Stripe. No data sales, no ad tracking.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e9bfc3ab85803d01438e7277752fab32304774c3c852f4ed831bea4a7143b450",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:217cb8b5f387229b045ef1a0cf76f2f2170d4dc959a1c330121d18db507c7624",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – Youtube Copyright Checker",
+      "description": "The terms of use for Youtube Copyright Checker: what the checker gives you, what it is not, and the rules for using the site. Independent, not affiliated with YouTube.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e3aa7880c36f7ba35bcd43352d8d8b37ddf4d980798e307adc6c07b026f0b94c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:8c9248de91104149253118cd4b97c196ec99ca11be5179e32abca3ff4b8b07ba",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – Youtube Copyright Checker",
+      "description": "Youtube Copyright Checker sets only the cookies the site needs to run. No advertising cookies, no cross-site tracking, nothing sold to data brokers.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – Youtube Copyright Checker",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3622b9bd3c9d44a3c0a4d1acbeecd65db8eaf8047472c7b368d1fcdcdd8689a6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:80417728d5c2b488e7f4b1364cfc2e429701435765d1e1e25c8d3f9b159dc11b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – Youtube Copyright Checker",
+      "description": "Refund terms for Youtube Copyright Checker: cancel a plan anytime and keep it to the end of the paid period; pack scans never expire; failed scans are refunded or replaced.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – Youtube Copyright Checker",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3c0555a25487c9db2c4b8a144c5bd908c065d744c72d283a4c0349d5e12a4784",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3cf88bbee9287077851ffa1bbaab82796431b96ba1e16a0c8cb4a1eb717683ef",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    }
+  ],
   "nav": [
-  {
-    "label": "Checker",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Contact",
-    "href": "/contact/"
-  }
-],
+    {
+      "label": "Checker",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#122a24",
-  "surface": "#1b3a32",
-  "text": "#eff4ef",
-  "accent": "#f2b33d",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A single clearance desk: every page is one committed pine fi",
-  "navigationModel": "Header keeps Checker, Pricing, Contact grouped at the left n",
-  "heroComposition": "Tool-first: one compact h1 line, then the tool card fills th",
-  "radiusFamily": "One soft family: 14px cards, 9px controls, stamp chips at 9p",
-  "buttonGeometry": "Flat fills only, 48px min height, 9px radius; the amber prim",
-  "surfaceTreatment": "Cards are one tone step up from the pine field, edges from f",
-  "backgroundTexture": "None: the pine field stays flat; the verdict card's stamped",
-  "dataDisplay": "Comparison data as labelled row cards on phones and plain ti",
-  "iconLanguage": "No icon set: words, the checklist line and the stamp carry m",
-  "sectionSequence": [
-    "tool-first-screen",
-    "how-it-works",
-    "what-it-checks",
-    "worked-example",
-    "limits",
-    "back-to-the-checker"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "verdict card settles in with an 8px rise, once",
-    "stamp chip marks its class on arrival then rests",
-    "buttons answer hover by deepening, never lifting"
-  ],
-  "typeScale": 1.6,
-  "headingWeight": 800,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#122a24",
     "surface": "#1b3a32",
     "text": "#eff4ef",
     "accent": "#f2b33d",
-    "secondary": "#a9c3b7",
-    "gradient": {
-      "angle": 180,
-      "from": "#2d3a27",
-      "to": "#55532c"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A single clearance desk: every page is one committed pine fi",
+    "navigationModel": "Header keeps Checker, Pricing, Contact grouped at the left n",
+    "heroComposition": "Tool-first: one compact h1 line, then the tool card fills th",
+    "radiusFamily": "One soft family: 14px cards, 9px controls, stamp chips at 9p",
+    "buttonGeometry": "Flat fills only, 48px min height, 9px radius; the amber prim",
+    "surfaceTreatment": "Cards are one tone step up from the pine field, edges from f",
+    "backgroundTexture": "None: the pine field stays flat; the verdict card's stamped",
+    "dataDisplay": "Comparison data as labelled row cards on phones and plain ti",
+    "iconLanguage": "No icon set: words, the checklist line and the stamp carry m",
+    "sectionSequence": [
+      "tool-first-screen",
+      "how-it-works",
+      "what-it-checks",
+      "worked-example",
+      "limits",
+      "back-to-the-checker"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "verdict card settles in with an 8px rise, once",
+      "stamp chip marks its class on arrival then rests",
+      "buttons answer hover by deepening, never lifting"
+    ],
+    "typeScale": 1.6,
+    "headingWeight": 800,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#122a24",
+      "surface": "#1b3a32",
+      "text": "#eff4ef",
+      "accent": "#f2b33d",
+      "secondary": "#a9c3b7",
+      "gradient": {
+        "angle": 180,
+        "from": "#2d3a27",
+        "to": "#55532c"
+      },
+      "font": "'Hanken Grotesk', system-ui, sans-serif",
+      "headingFont": "'Hanken Grotesk', system-ui, sans-serif"
     },
-    "font": "'Hanken Grotesk', system-ui, sans-serif",
-    "headingFont": "'Hanken Grotesk', system-ui, sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "One compact line that reads as the tool's title; nothing sit",
-    "tool": "One bounded clearance-desk card; the empty result side shows"
-  },
-  "aestheticDirection": "clearance desk — deep pine field, amber ink stamp, ledger-cl",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "One compact line that reads as the tool's title; nothing sit",
+      "tool": "One bounded clearance-desk card; the empty result side shows"
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Clear the track before the claim.",
-    "lede": "Answer a few questions about your track and get a keep, replace or evidence-missing verdict — free, right in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "clearance desk — deep pine field, amber ink stamp, ledger-cl",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.2
       },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "one compact line naming the tool, nothing above the tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "one large clearance-desk card: answers on the left, empty re",
-            "capability": "preflight-verdict",
-            "motion": "verdict card enters with a short settle transform; the stamp"
-          },
-          {
-            "type": "prose",
-            "variant": "short answer under the tool, one action back to the checker",
-            "source": "closing",
-            "emphasis": "quiet"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "three numbered steps at reading measure",
-                "source": "how_it_works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "sticky": true,
-            "children": [
-              {
-                "type": "dataGrid",
-                "variant": "source-to-paperwork table as labelled rows, mobilePresentati",
-                "source": "what_it_checks",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "stack",
-        "children": [
-          {
-            "type": "steps",
-            "variant": "the cover-song worked example as a four-beat timeline",
-            "source": "worked_example"
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "four candid limit cards, quiet surfaces",
-        "source": "limitations"
-      },
-      {
-        "type": "actions",
-        "variant": "one closing action using the tool's own verb, linking back t",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one-line pricing headline with the billing toggle beside it",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "three plan columns side by side: Free quiet, Starter feature",
-          "source": "plans"
-        },
-        {
-          "type": "dataGrid",
-          "variant": "grouped comparison rows, recommended column tinted",
-          "source": "comparison",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed billing and refund questions",
-          "source": "faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Clear the track before the claim.",
+      "lede": "Answer a few questions about your track and get a keep, replace or evidence-missing verdict — free, right in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "headline naming the form, the working contact form directly",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "variant": "what to include and when to expect a reply, at reading measu",
-          "source": "limits"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "free-check"
-        },
-        {
-          "type": "prose",
-          "source": "cloud-scans"
-        },
-        {
-          "type": "prose",
-          "source": "contact-payments"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "dataGrid",
-          "variant": "the data-the-site-touches table",
-          "source": "requests",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "privacy-links"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-gives"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-is-not"
-        },
-        {
-          "type": "prose",
-          "source": "using-the-site"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "prose",
-          "source": "changes"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-set"
-        },
-        {
-          "type": "dataGrid",
-          "variant": "the cookies table",
-          "source": "what-is-set",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "your-control"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "subscriptions"
-        },
-        {
-          "type": "prose",
-          "source": "packs"
-        },
-        {
-          "type": "prose",
-          "source": "failed-scans"
-        },
-        {
-          "type": "prose",
-          "source": "how-to-ask"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -660,406 +389,696 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line pricing headline with the billing toggle beside it",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "three plan columns side by side: Free quiet, Starter feature",
+            "source": "plans"
+          },
+          {
+            "type": "dataGrid",
+            "variant": "grouped comparison rows, recommended column tinted",
+            "source": "comparison",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed billing and refund questions",
+            "source": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "headline naming the form, the working contact form directly",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "variant": "what to include and when to expect a reply, at reading measu",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "free-check"
+          },
+          {
+            "type": "prose",
+            "source": "cloud-scans"
+          },
+          {
+            "type": "prose",
+            "source": "contact-payments"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "dataGrid",
+            "variant": "the data-the-site-touches table",
+            "source": "requests",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "privacy-links"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-gives"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-is-not"
+          },
+          {
+            "type": "prose",
+            "source": "using-the-site"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-set"
+          },
+          {
+            "type": "dataGrid",
+            "variant": "the cookies table",
+            "source": "what-is-set",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "your-control"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions"
+          },
+          {
+            "type": "prose",
+            "source": "packs"
+          },
+          {
+            "type": "prose",
+            "source": "failed-scans"
+          },
+          {
+            "type": "prose",
+            "source": "how-to-ask"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact line naming the tool, nothing above the tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one large clearance-desk card: answers on the left, empty re",
+                "capability": "preflight-verdict",
+                "motion": "verdict card enters with a short settle transform; the stamp"
+              },
+              {
+                "type": "prose",
+                "variant": "short answer under the tool, one action back to the checker",
+                "source": "closing",
+                "emphasis": "quiet"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "three numbered steps at reading measure",
+                    "source": "how_it_works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "source-to-paperwork table as labelled rows, mobilePresentati",
+                    "source": "what_it_checks",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "steps",
+                "variant": "the cover-song worked example as a four-beat timeline",
+                "source": "worked_example"
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "four candid limit cards, quiet surfaces",
+            "source": "limitations"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action using the tool's own verb, linking back t",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "preflight-verdict",
-    "title": "Pre-upload licence preflight",
-    "jtbd": "Preflight verdict: from the visitor's answers about a track's source, licence and intended use, compute an evidence-based verdict classed as keep / evidence missing / replace, listing each missing licence item with a clickable source link.",
-    "inputs": [
-      {
-        "id": "title",
-        "kind": "text",
-        "label": "Track title (optional)",
-        "placeholder": "e.g. Sunset Drive"
+    {
+      "id": "preflight-verdict",
+      "title": "Pre-upload licence preflight",
+      "jtbd": "Preflight verdict: from the visitor's answers about a track's source, licence and intended use, compute an evidence-based verdict classed as keep / evidence missing / replace, listing each missing licence item with a clickable source link.",
+      "inputs": [
+        {
+          "id": "title",
+          "kind": "text",
+          "label": "Track title (optional)",
+          "placeholder": "e.g. Sunset Drive"
+        },
+        {
+          "id": "source",
+          "kind": "select",
+          "label": "Where the track came from",
+          "required": true,
+          "options": [
+            {
+              "value": "own",
+              "label": "I composed / recorded it myself"
+            },
+            {
+              "value": "stock",
+              "label": "Paid stock library (Epidemic, Artlist, etc.)"
+            },
+            {
+              "value": "creative_commons",
+              "label": "Creative Commons / free licence site"
+            },
+            {
+              "value": "found_online",
+              "label": "Found online, unclear licence"
+            },
+            {
+              "value": "unknown",
+              "label": "Unknown / not sure"
+            }
+          ]
+        },
+        {
+          "id": "written-terms",
+          "kind": "select",
+          "label": "Do you have the licence terms in writing (receipt, licence text or permission)?",
+          "options": [
+            {
+              "value": "no",
+              "label": "Not yet"
+            },
+            {
+              "value": "yes",
+              "label": "Yes, in writing"
+            }
+          ]
+        },
+        {
+          "id": "monetize",
+          "kind": "select",
+          "label": "Is the video monetized?",
+          "options": [
+            {
+              "value": "no",
+              "label": "No"
+            },
+            {
+              "value": "yes",
+              "label": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "public",
+          "kind": "select",
+          "label": "Will the video be public?",
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes"
+            },
+            {
+              "value": "no",
+              "label": "No"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Preflight verdict",
+        "description": "A clearance card: the verdict class (keep / evidence missing / replace), why, and each missing licence item as a checklist line with a clickable source link"
       },
-      {
-        "id": "source",
-        "kind": "select",
-        "label": "Where the track came from",
-        "required": true,
-        "options": [
-          {
-            "value": "own",
-            "label": "I composed / recorded it myself"
+      "acceptance": [
+        {
+          "id": "keep-stock",
+          "given": {
+            "monetize": "yes",
+            "source": "stock",
+            "written-terms": "yes"
           },
-          {
-            "value": "stock",
-            "label": "Paid stock library (Epidemic, Artlist, etc.)"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Keep"
+            }
+          ]
+        },
+        {
+          "id": "missing-cc",
+          "given": {
+            "source": "creative_commons",
+            "written-terms": "no"
           },
-          {
-            "value": "creative_commons",
-            "label": "Creative Commons / free licence site"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Evidence missing"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Keep"
+            }
+          ]
+        },
+        {
+          "id": "replace-unknown",
+          "given": {
+            "source": "unknown"
           },
-          {
-            "value": "found_online",
-            "label": "Found online, unclear licence"
-          },
-          {
-            "value": "unknown",
-            "label": "Unknown / not sure"
-          }
-        ]
-      },
-      {
-        "id": "written-terms",
-        "kind": "select",
-        "label": "Do you have the licence terms in writing (receipt, licence text or permission)?",
-        "options": [
-          {
-            "value": "no",
-            "label": "Not yet"
-          },
-          {
-            "value": "yes",
-            "label": "Yes, in writing"
-          }
-        ]
-      },
-      {
-        "id": "monetize",
-        "kind": "select",
-        "label": "Is the video monetized?",
-        "options": [
-          {
-            "value": "no",
-            "label": "No"
-          },
-          {
-            "value": "yes",
-            "label": "Yes"
-          }
-        ]
-      },
-      {
-        "id": "public",
-        "kind": "select",
-        "label": "Will the video be public?",
-        "options": [
-          {
-            "value": "yes",
-            "label": "Yes"
-          },
-          {
-            "value": "no",
-            "label": "No"
-          }
-        ]
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Replace"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The free preflight never sends the track or the answers anywhere; only the paid cloud scan touches the server"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Preflight verdict: from the visitor's answers about a track's source, licence and intended use, compute an evidence-based verdict classed as keep / evidence missing / replace, listing each missing licence item with a clickable source link."
     ],
-    "output": {
-      "label": "Preflight verdict",
-      "description": "A clearance card: the verdict class (keep / evidence missing / replace), why, and each missing licence item as a checklist line with a clickable source link"
-    },
-    "acceptance": [
-      {
-        "id": "keep-stock",
-        "given": {
-          "monetize": "yes",
-          "source": "stock",
-          "written-terms": "yes"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Keep"
-          }
-        ]
-      },
-      {
-        "id": "missing-cc",
-        "given": {
-          "source": "creative_commons",
-          "written-terms": "no"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Evidence missing"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Keep"
-          }
-        ]
-      },
-      {
-        "id": "replace-unknown",
-        "given": {
-          "source": "unknown"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Replace"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The free preflight never sends the track or the answers anywhere; only the paid cloud scan touches the server"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Preflight verdict: from the visitor's answers about a track's source, licence and intended use, compute an evidence-based verdict classed as keep / evidence missing / replace, listing each missing licence item with a clickable source link."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "71f883fccb27de40b38f922cef013694f708fc8266a3e272b83a78245a2ef3c1",
   "assetPlan": [
-  {
-    "path": "/images/entities/src-yt-audio-library.svg",
-    "subject": "YouTube Audio Library",
-    "purpose": "",
-    "alt": "YouTube Audio Library",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "src-yt-audio-library",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/src-public-domain.svg",
-    "subject": "Public domain music",
-    "purpose": "",
-    "alt": "Public domain music",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "src-public-domain",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/src-cc.svg",
-    "subject": "Creative Commons track",
-    "purpose": "",
-    "alt": "Creative Commons track",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "src-cc",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/src-stock.svg",
-    "subject": "Royalty-free stock library",
-    "purpose": "",
-    "alt": "Royalty-free stock library",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "src-stock",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/src-direct.svg",
-    "subject": "Directly licensed track",
-    "purpose": "",
-    "alt": "Directly licensed track",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "src-direct",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/src-own.svg",
-    "subject": "Your own recording",
-    "purpose": "",
-    "alt": "Your own recording",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "src-own",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cmp-count.svg",
-    "subject": "Checks included",
-    "purpose": "",
-    "alt": "Checks included",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "cmp-count",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/priv-checklist.svg",
-    "subject": "Checklist answers",
-    "purpose": "",
-    "alt": "Checklist answers",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "priv-checklist",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/priv-scan.svg",
-    "subject": "Track details",
-    "purpose": "",
-    "alt": "Track details",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "priv-scan",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/priv-message.svg",
-    "subject": "Contact message",
-    "purpose": "",
-    "alt": "Contact message",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "priv-message",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/priv-payment.svg",
-    "subject": "Payment details",
-    "purpose": "",
-    "alt": "Payment details",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "priv-payment",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/src-yt-audio-library.svg",
+      "subject": "YouTube Audio Library",
+      "purpose": "",
+      "alt": "YouTube Audio Library",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "src-yt-audio-library",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/src-public-domain.svg",
+      "subject": "Public domain music",
+      "purpose": "",
+      "alt": "Public domain music",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "src-public-domain",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/src-cc.svg",
+      "subject": "Creative Commons track",
+      "purpose": "",
+      "alt": "Creative Commons track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "src-cc",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/src-stock.svg",
+      "subject": "Royalty-free stock library",
+      "purpose": "",
+      "alt": "Royalty-free stock library",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "src-stock",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/src-direct.svg",
+      "subject": "Directly licensed track",
+      "purpose": "",
+      "alt": "Directly licensed track",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "src-direct",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/src-own.svg",
+      "subject": "Your own recording",
+      "purpose": "",
+      "alt": "Your own recording",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "src-own",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cmp-count.svg",
+      "subject": "Checks included",
+      "purpose": "",
+      "alt": "Checks included",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cmp-count",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/priv-checklist.svg",
+      "subject": "Checklist answers",
+      "purpose": "",
+      "alt": "Checklist answers",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "priv-checklist",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/priv-scan.svg",
+      "subject": "Track details",
+      "purpose": "",
+      "alt": "Track details",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "priv-scan",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/priv-message.svg",
+      "subject": "Contact message",
+      "purpose": "",
+      "alt": "Contact message",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "priv-message",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/priv-payment.svg",
+      "subject": "Payment details",
+      "purpose": "",
+      "alt": "Payment details",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "priv-payment",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#122A24;--surface:#1B3A32;--surface-alt:#16332B;--text:#EFF4EF;--text-quiet:#A9C3B7;--accent:#F2B33D;--on-accent:#241A05;--danger:#E8836B;--line:#2C4A40;--radius:14px;--radius-small:9px;--font-display:'Hanken Grotesk',system-ui,sans-serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;color-scheme:dark}\nbody{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}\nh1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-0.015em;line-height:1.15}\na{color:var(--accent)}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-small);font-weight:700;min-height:48px;padding:0 28px}\nbutton.ss-primary:hover{background:#F6C25C}\nbutton.ss-primary:active{background:#DFA22C}\nbutton.ss-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}\nbutton.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--line);border-radius:var(--radius-small);min-height:48px}\nbutton.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}\nbutton:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\nselect,input[type=text]{background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-small);min-height:48px;padding:0 14px}\nselect:hover{border-color:var(--accent)}\ninput[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}\n.verdict-card{background:var(--surface);border-radius:var(--radius);padding:28px}\n.verdict-stamp{font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--on-accent);background:var(--accent);border-radius:var(--radius-small);padding:6px 16px;display:inline-block}\n.verdict-stamp.replace{background:var(--danger);color:#2A130C}\n.checkline a{text-decoration:underline;text-underline-offset:3px}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}\n@keyframes verdict-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "preflight-verdict"
+    "executableCapabilityIds": [
+      "preflight-verdict"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Checker",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund Policy",
-        "href": "/refund/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Checker",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Youtube Copyright Checker is an independent site run by its owner, with no affiliation to YouTube or Google. Verdicts are a document preflight, not legal advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "Youtube Copyright Checker is an independent site run by its owner, with no affiliation to YouTube or Google. Verdicts are a document preflight, not legal advice."
 }

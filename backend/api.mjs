@@ -258,7 +258,7 @@ export async function handleApi(request, env, ctx) {
 
   if (pathname === "/api/auth/me" && method === "GET") {
     const session = await currentSession(request, db);
-    if (!session) return json({ signed_in: false, email: null });
+    if (!session) return json({ signed_in: false, email: null }, 401);
     const plan = await planFor(env, db, session.user_id);
     return json({ signed_in: true, email: session.email, ...plan });
   }
