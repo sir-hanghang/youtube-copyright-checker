@@ -8,6 +8,10 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
+function offerId(product: string) {
+  return product === "starter" ? "starter-intro" : product;
+}
+
 export type LadderRow = {
   product: string;
   title: string;
@@ -45,7 +49,8 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
   }, [rows, tier]);
   return (
     <article className="ycc-plan-col" aria-label={label} data-featured={featured || undefined}>
-      <div role="radiogroup" aria-label={label}>
+      {/* Expose selection changes so the platform watcher rescans CSS-switched prices. */}
+      <div role="radiogroup" aria-label={label} data-state={tier}>
         {rows.map((row) => {
           const selected = row.product === tier;
           return (
@@ -57,6 +62,9 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
               className="ycc-plan-row"
               data-billing={row.billing}
               data-shipsite-plan-option
+              data-shipsite-paywall=""
+              data-shipsite-moment="page"
+              data-shipsite-offer={offerId(row.product)}
               data-product={row.product}
               data-selected={selected || undefined}
               onClick={() => setTier(row.product)}
@@ -86,7 +94,15 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
         })}
       </div>
       {tail}
-      <a className="button ss-primary ycc-checkout-cta" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}>
+      <a
+        className="button ss-primary ycc-checkout-cta"
+        href={`/api/pay/checkout?plan=${tier}`}
+        data-shipsite-checkout
+        data-product={tier}
+        data-shipsite-cta=""
+        data-shipsite-moment="page"
+        data-shipsite-offer={offerId(tier)}
+      >
         {ctaLabel}
       </a>
     </article>
