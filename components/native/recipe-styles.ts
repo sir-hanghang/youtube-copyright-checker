@@ -3,7 +3,7 @@
 // The page's geometry is the platform's layout kit (app/frame.css); the site's
 // look is this recipe and the styles its engineer writes. Rules that fetch,
 // execute or cover the page are not allowed in it.
-export const recipeStyles: string = `:root{--background:#122A24;--surface:#1B3A32;--surface-alt:#16332B;--text:#EFF4EF;--text-quiet:#A9C3B7;--accent:#F2B33D;--on-accent:#241A05;--danger:#E8836B;--ok:#8FD6A0;--line:#2C4A40;--radius:14px;--radius-small:9px;--font-display:'Hanken Grotesk',system-ui,sans-serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;color-scheme:dark}
+export const recipeStyles: string = `:root{--background:#122A24;--surface:#1B3A32;--surface-alt:#16332B;--text:#EFF4EF;--text-quiet:#A9C3B7;--accent:#F2B33D;--on-accent:#241A05;--danger:#E8836B;--ok:#8FD6A0;--line:#6A8E77;--radius:14px;--radius-small:9px;--font-display:'Hanken Grotesk',system-ui,sans-serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;color-scheme:dark}
 body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}
 h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-0.015em;line-height:1.15}
 a{color:var(--accent)}
