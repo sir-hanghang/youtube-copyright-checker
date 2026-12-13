@@ -566,7 +566,7 @@ export async function handleApi(request, env, ctx) {
       try { props = JSON.stringify(body.props).slice(0, 2000); } catch { props = null; }
     }
     await db
-      .prepare(`INSERT INTO site_events (name, path, sid, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
+      .prepare(`INSERT INTO shipsite_e (name, path, sid, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
       .bind(name, path, sid, props, new Date().toISOString())
       .run();
     return new Response(null, { status: 204 });

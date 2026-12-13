@@ -43,6 +43,7 @@ const primary = {
   answerYes: "Yes",
   answerNo: "No",
   publicLabel: "Will the video be public on YouTube?",
+  moreOptions: "More options",
   checkReady: "Check this track",
   checkNotReady: "Choose where the track came from",
   privacyNote: "Runs in your browser on your own device — nothing about your track or your answers is sent anywhere.",

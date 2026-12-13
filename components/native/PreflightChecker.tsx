@@ -20,6 +20,7 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
   const [answers, setAnswers] = useState<PreflightAnswers>({ ...PREFLIGHT_DEFAULTS });
   const [result, setResult] = useState<PreflightResult | null>(null);
   const [checked, setChecked] = useState<PreflightAnswers | null>(null);
+  const [more, setMore] = useState(false);
   const ready = Boolean(answers.source);
 
   function set<K extends keyof PreflightAnswers>(key: K, value: PreflightAnswers[K]) {
@@ -123,18 +124,31 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
                 <option value="no">{t.answerNo}</option>
               </select>
             </div>
-            <div className="ss-field">
-              <label className="ss-field-label" htmlFor="ycc-public">{t.publicLabel}</label>
-              <select
-                id="ycc-public"
-                data-tool-input="public"
-                value={answers.public}
-                onChange={(event) => set("public", event.target.value as YesNo)}
-              >
-                <option value="yes">{t.answerYes}</option>
-                <option value="no">{t.answerNo}</option>
-              </select>
-            </div>
+            {/* The one softener (a never-public video faces no public claim)
+                is the setting fewer visitors decide with: it folds behind the
+                single "More options" toggle, on its sensible default (public). */}
+            <button
+              type="button"
+              className="ycc-more-toggle"
+              aria-expanded={more}
+              onClick={() => setMore((was) => !was)}
+            >
+              {t.moreOptions}
+            </button>
+            {more ? (
+              <div className="ss-field">
+                <label className="ss-field-label" htmlFor="ycc-public">{t.publicLabel}</label>
+                <select
+                  id="ycc-public"
+                  data-tool-input="public"
+                  value={answers.public}
+                  onChange={(event) => set("public", event.target.value as YesNo)}
+                >
+                  <option value="yes">{t.answerYes}</option>
+                  <option value="no">{t.answerNo}</option>
+                </select>
+              </div>
+            ) : null}
             <div className="capability-actions">
               <button
                 type="submit"
@@ -146,18 +160,6 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
                 {ready ? t.checkReady : t.checkNotReady}
               </button>
             </div>
-            <div className="ycc-example-row">
-              <button type="button" className="ycc-example" data-shipsite-example onClick={onExample}>
-                {t.exampleAction}
-              </button>
-              <p className="ycc-example-credit" data-shipsite-example-credit>
-                {t.examplePrefix}{" "}
-                <a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a>{" "}
-                {t.exampleCreator},{" "}
-                <a href={WORKED_EXAMPLE.creditHref} target="_blank" rel="noreferrer">{t.exampleLicence}</a>
-              </p>
-            </div>
-            <p className="ycc-tool-note">{t.privacyNote}</p>
           </form>
         </div>
         <div className="ss-tool-part ycc-desk-result">
@@ -213,6 +215,22 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
             )}
           </div>
         </div>
+      </div>
+      {/* The demo, its licence credit and the privacy line sit below the tool:
+          the first screen is the questions and the start, nothing else. */}
+      <div className="ycc-tool-foot">
+        <div className="ycc-example-row">
+          <button type="button" className="ycc-example" data-shipsite-example onClick={onExample}>
+            {t.exampleAction}
+          </button>
+          <p className="ycc-example-credit" data-shipsite-example-credit>
+            {t.examplePrefix}{" "}
+            <a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a>{" "}
+            {t.exampleCreator},{" "}
+            <a href={WORKED_EXAMPLE.creditHref} target="_blank" rel="noreferrer">{t.exampleLicence}</a>
+          </p>
+        </div>
+        <p className="ycc-tool-note">{t.privacyNote}</p>
       </div>
     </section>
   );

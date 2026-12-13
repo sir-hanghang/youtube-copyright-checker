@@ -67,10 +67,10 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     ctaLabel={t.checkoutPlanCta}
                     defaultTier="starter"
                     rows={[
-                      { product: "starter", billing: "month", title: starterMonth?.title ?? "Starter", priceBig: "$2.50", priceNote: "for your first month, then $5/mo", body: starterMonth?.body },
-                      { product: "starter-annual", billing: "year", title: starterYear?.title ?? "Starter yearly", priceBig: "$4.17/mo", body: starterYear?.body },
-                      { product: "studio", billing: "month", title: studioMonth?.title ?? "Studio", priceBig: "$15/mo", body: studioMonth?.body },
-                      { product: "studio-annual", billing: "year", title: studioYear?.title ?? "Studio yearly", priceBig: "$12.50/mo", body: studioYear?.body },
+                      { product: "starter", billing: "month", title: starterMonth?.title ?? "Starter", priceBig: "$2.50", priceNote: `for your first month, then $5/mo — $0.33 ${t.perScanNote}`, body: starterMonth?.body },
+                      { product: "starter-annual", billing: "year", title: starterYear?.title ?? "Starter yearly", priceBig: "$4.17/mo", priceNote: `$0.28 ${t.perScanNote}`, body: starterYear?.body },
+                      { product: "studio", billing: "month", title: studioMonth?.title ?? "Studio", priceBig: "$15/mo", priceNote: `$0.30 ${t.perScanNote}`, body: studioMonth?.body },
+                      { product: "studio-annual", billing: "year", title: studioYear?.title ?? "Studio yearly", priceBig: "$12.50/mo", priceNote: `$0.25 ${t.perScanNote}`, body: studioYear?.body },
                     ]}
                   />
                   <LadderColumn
@@ -78,7 +78,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     ctaLabel={t.checkoutPackCta}
                     defaultTier="pack-5"
                     rows={[
-                      { product: "pack-5", title: "5 scans", priceBig: "$5", priceNote: `$1.00 ${t.perScanNote}` },
+                      { product: "pack-5", title: "5 scans", priceBig: "$5", priceNote: `one-time — $1.00 ${t.perScanNote}` },
                       { product: "pack-25", title: "25 scans", priceBig: "$20", priceNote: `$0.80 ${t.perScanNote}` },
                     ]}
                     tail={<p className="ycc-plan-body">{packs?.body}</p>}
