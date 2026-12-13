@@ -88,9 +88,10 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                 </Plans>
               </div>
               <p className="ycc-manage">
-                Cancel any time from your account and keep the plan to the end of what you paid for; a scan that
-                fails on our side is replaced or refunded. The full{" "}
-                <a href="/refund/">refund and cancellation terms</a> spell it out.
+                Cancel any time from your account and keep the plan to the end of what you paid for. If a scan
+                ever fails, you claim it through the{" "}
+                <a href="/contact/">contact form</a> with the track and roughly when it happened; the full{" "}
+                <a href="/refund/">refund and cancellation terms</a> spell out the rest.
               </p>
               <p className="ycc-manage">
                 Already have a subscription?{" "}
