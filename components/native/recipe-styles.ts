@@ -78,6 +78,7 @@ main>.ss-container:not(:has(>.ss-lines,>.ss-full,>.ss-band)){inline-size:auto;ma
 .ycc-legal .ss-section>.ss-container{inline-size:100%;margin-inline:0}
 .ycc-page-head{padding:44px 0 6px;display:grid;gap:12px}
 .ycc-page-head h1{margin:0;font-size:clamp(30px,4vw,40px)}
+.ycc-page-head h1.text-display{font-size:var(--text-display);line-height:1.15}
 .ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:62ch;margin:0;line-height:1.6}
 .ycc-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0}
 a.button.ss-primary{display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);font-weight:700;min-height:48px;padding:0 24px;text-decoration:none}
@@ -113,8 +114,13 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ss-plan-periods input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
 .ss-plan-periods label:has(input:checked){background:var(--accent);color:var(--on-accent)}
 .ss-plan-periods label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.ycc-rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.15fr);gap:20px;align-items:stretch}
-.ycc-plan-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:12px;align-content:start}
+/* The rate card's three columns share the kit's .ss-plans grid; its text
+   needs a measure of 45+ characters a line, so the cards' padding and the
+   column gap stay tight (pricing page prose-measure, 2026-12). */
+.ycc-rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.15fr);gap:14px;align-items:stretch}
+.ycc-rate-wrap .ss-plans{gap:14px}
+.ycc-rate-wrap .ss-plan{padding:14px}
+.ycc-plan-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:12px;align-content:start}
 .ycc-plan-col[data-featured]{border:2px solid var(--accent)}
 .ycc-plan-col-label{font-size:13.5px;font-weight:700;color:var(--text-quiet);margin:0}
 .ycc-plan-row{display:grid;gap:7px;padding:16px 0}
@@ -125,7 +131,6 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-plan-row h3{margin:0;font-size:16.5px}
 .ycc-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
-.ycc-price-was{text-decoration:line-through;color:var(--text-quiet);font-size:15px}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}
 .ycc-plan-body{margin:0;font-size:16px;color:var(--text-quiet);line-height:1.6}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}

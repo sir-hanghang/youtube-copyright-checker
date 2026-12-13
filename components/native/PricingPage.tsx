@@ -36,7 +36,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
       <main id="main">
         <div className="ss-container">
           <header className="ycc-page-head">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             <p className="lead">{inline(content.heroText)}</p>
             <p className="ycc-ctas">
               {/* Sales paused: the free check is the primary action; the
@@ -65,7 +65,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                       <h3>{starterMonth?.title}</h3>
                       <p className="ycc-price-line">
                         <span className="ycc-price-big">$2.50</span>
-                        <s className="ycc-price-was">$5/mo</s>
+                        <span className="ycc-price-note">for your first month, then $5/mo</span>
                       </p>
                       <p className="ycc-plan-body">{starterMonth?.body}</p>
                     </div>

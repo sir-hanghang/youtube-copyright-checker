@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose by how often you upload. Monthly plans reset on the same date each month; one-time scan packs never expire.",
+      "body": "Choose by how often you upload. Monthly plans reset on the same date each month; yearly plans cost 17% less than paying monthly; one-time scan packs never expire.",
       "items": [
         {
           "title": "Free",
@@ -27,11 +27,11 @@
         },
         {
           "title": "Starter",
-          "body": "$2.50 for your first month, then $5/mo. New customers only. 15 cloud scans a month for creators who upload regularly."
+          "body": "Intro price for new customers only. 15 cloud scans a month for creators who upload regularly."
         },
         {
           "title": "Starter yearly",
-          "body": "$4.17/mo, billed $50 yearly, save 17% against monthly. 15 cloud scans a month, same features as Starter monthly."
+          "body": "Billed as one payment of $50 a year. 15 cloud scans a month, same features as Starter monthly."
         },
         {
           "title": "Studio",
@@ -39,11 +39,11 @@
         },
         {
           "title": "Studio yearly",
-          "body": "$12.50/mo, billed $150 yearly, save 17% against monthly. 50 cloud scans a month."
+          "body": "Billed as one payment of $150 a year. 50 cloud scans a month."
         },
         {
           "title": "Scan packs",
-          "body": "One-time purchases that never expire: 5 scans for $5, or 25 scans for $20. For occasional uploads when you do not want a subscription."
+          "body": "One-time purchases that never expire — scan credits for occasional uploads, when you do not want a subscription."
         }
       ]
     },
@@ -72,8 +72,7 @@
             "observedAt": "2026-12-12",
             "sourceUrl": "https://site.example/pricing/"
           }
-        ],
-        "lastCheckedAt": "2026-12-12"
+        ]
       }
     }
   ],
