@@ -78,8 +78,19 @@ main>.ss-container:not(:has(>.ss-lines,>.ss-full,>.ss-band)){inline-size:auto;ma
 .ycc-legal .ss-section>.ss-container{inline-size:100%;margin-inline:0}
 .ycc-page-head{padding:44px 0 6px;display:grid;gap:12px}
 .ycc-page-head h1{margin:0;font-size:clamp(30px,4vw,40px)}
-.ycc-page-head h1.text-display{font-size:var(--text-display);line-height:1.15}
+.ycc-page-head h1.text-display{font-size:var(--step-5);line-height:1.15}
 .ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:62ch;margin:0;line-height:1.6}
+/* Pricing prose measure (design-floor prose-measure, 2026-12): the page-head lead's 62ch,
+   the content line's 36em and the section leads' 880px cap set CJK text 34-44 characters
+   a line; 54em (content line — the Faq answers carry their frame's 32px padding,
+   so the column must clear it to leave the text itself 52em) and 1040px (section leads, at their
+   22.5px step-2 size) keep every reading block in the 45-75 range. */
+/* frame.css declares --ss-lines at :root, so var(--ss-measure) inside it is substituted
+   there and a page-level --ss-measure alone never widens the grid's content track
+   (it stayed the root 80ch). Re-declaring --ss-lines on main lets the page's 54em in. */
+main[data-ycc-pricing]{--ss-measure:54em;--ss-lines:[full-start] minmax(var(--ss-gutter),1fr) [feature-start content-start] min(var(--ss-measure),100% - 2*var(--ss-gutter)) [content-end] minmax(0,calc(var(--ss-feature) - var(--ss-measure))) [feature-end] minmax(var(--ss-gutter),1fr) [full-end]}
+main[data-ycc-pricing] .ycc-page-head .lead{max-width:min(100%,52em)}
+main[data-ycc-pricing] .ss-head{max-inline-size:min(100%,1040px)}
 .ycc-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0}
 a.button.ss-primary{display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);font-weight:700;min-height:48px;padding:0 24px;text-decoration:none}
 a.button.ss-primary:hover{background:#F6C25C}

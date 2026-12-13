@@ -33,7 +33,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <PriceViewReporter />
-      <main id="main">
+      <main id="main" data-ycc-pricing="">
         <div className="ss-container">
           <header className="ycc-page-head">
             <h1 className="text-display">{content.h1}</h1>
