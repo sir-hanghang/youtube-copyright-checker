@@ -69,7 +69,8 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
   } as const;
 
   return (
-    <section
+    <>
+      <section
       id="checker"
       className="ss-tool"
       aria-label={t.deskLabel}
@@ -224,22 +225,24 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
           </div>
         </div>
       </div>
-      {/* The demo, its licence credit and the privacy line sit below the tool:
-          the first screen is the questions and the start, nothing else. */}
+      {/* The privacy line stays as the tool's one hint. The demo and its
+          licence credit sit below the tool section: the first screen is the
+          six decisions and the start, nothing else. */}
       <div className="ycc-tool-foot">
-        <div className="ycc-example-row">
-          <button type="button" className="ycc-example" data-shipsite-example onClick={onExample}>
-            {t.exampleAction}
-          </button>
-          <p className="ycc-example-credit" data-shipsite-example-credit>
-            {t.examplePrefix}{" "}
-            <a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a>{" "}
-            {t.exampleCreator},{" "}
-            <a href={WORKED_EXAMPLE.creditHref} target="_blank" rel="noreferrer">{t.exampleLicence}</a>
-          </p>
-        </div>
         <p className="ycc-tool-note">{t.privacyNote}</p>
       </div>
     </section>
+    <div className="ycc-example-row">
+      <button type="button" className="ycc-example" data-shipsite-example onClick={onExample}>
+        {t.exampleAction}
+      </button>
+      <p className="ycc-example-credit" data-shipsite-example-credit>
+        {t.examplePrefix}{" "}
+        <a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a>{" "}
+        {t.exampleCreator},{" "}
+        <a href={WORKED_EXAMPLE.creditHref} target="_blank" rel="noreferrer">{t.exampleLicence}</a>
+      </p>
+    </div>
+    </>
   );
 }
