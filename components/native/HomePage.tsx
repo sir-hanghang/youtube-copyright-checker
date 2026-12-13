@@ -4,7 +4,7 @@
 // first — then the page ends back at the check. Copy is content/home.json,
 // rendered in its own order.
 import type { ReactNode } from "react";
-import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
+import { Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PreflightChecker } from "./PreflightChecker";
 import { DataTable } from "./DataTable";
@@ -38,15 +38,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
             <Section id={how.id} title={how.title}>
               <Points ordered items={(how.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
             </Section>
-            <Section id={checks.id} title={checks.title}>
-              <Cards>
-                {(checks.items ?? []).map((item) => (
-                  <article key={item.title} className="ycc-card">
-                    <h3>{item.title}</h3>
-                    <p>{inline(item.body)}</p>
-                  </article>
-                ))}
-              </Cards>
+            <Section id={checks.id} title={checks.title} lead={inline(checks.body)}>
               <div className="ycc-sticky">{checks.table ? <DataTable table={checks.table} /> : null}</div>
             </Section>
           </div>
@@ -88,14 +80,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
 
         {limits ? (
           <Section id={limits.id} title={limits.title} lead={inline(limits.body)}>
-            <Cards>
-              {(limits.items ?? []).map((item) => (
-                <article key={item.title} className="ycc-card">
-                  <h3>{item.title}</h3>
-                  <p>{inline(item.body)}</p>
-                </article>
-              ))}
-            </Cards>
+            <Points items={(limits.items ?? []).map((item) => ({ title: item.title, text: inline(item.body) }))} />
           </Section>
         ) : null}
 
