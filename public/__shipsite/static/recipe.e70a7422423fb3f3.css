@@ -143,6 +143,12 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}
 .ycc-plan-body{margin:0;font-size:16px;color:var(--text-quiet);line-height:1.6}
+.ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet)}
+.ycc-manage a{font-weight:700}
+.ycc-example-figure{margin:0;display:grid;gap:8px}
+.ycc-example-figure img{width:100%;height:auto;border-radius:var(--radius,10px);border:1px solid var(--line)}
+.ycc-example-figure figcaption{font-size:13px;color:var(--text-quiet);line-height:1.5}
+.ycc-example-note{margin:12px 0 0;font-size:15px;line-height:1.6}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 @media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
 /* ---- Contact ---- */

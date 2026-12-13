@@ -39,13 +39,42 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
               <Points ordered items={(how.steps ?? []).map((step) => ({ title: step.title, text: step.body }))} />
             </Section>
             <Section id={checks.id} title={checks.title}>
+              <Cards>
+                {(checks.items ?? []).map((item) => (
+                  <article key={item.title} className="ycc-card">
+                    <h3>{item.title}</h3>
+                    <p>{inline(item.body)}</p>
+                  </article>
+                ))}
+              </Cards>
               <div className="ycc-sticky">{checks.table ? <DataTable table={checks.table} /> : null}</div>
             </Section>
           </div>
         ) : null}
 
         {example ? (
-          <Section id={example.id} title={example.title} lead={inline(example.body)}>
+          <Section
+            id={example.id}
+            title={example.title}
+            lead={inline(example.body)}
+            aside={
+              <>
+                <figure className="ycc-example-figure">
+                  <img
+                    src="/images/editing-desk.png"
+                    alt="A video editor's desk: the project timeline on the screen with the track's licence saved as a printed page beside it"
+                    width={960}
+                    height={640}
+                    loading="lazy"
+                  />
+                  <figcaption>The whole job on one desk: the video project, the track, and the licence document on file.</figcaption>
+                </figure>
+                <p className="ycc-example-note">
+                  The verdict names the one missing item — here, the receipt — so the fix is a single errand, not a research project.
+                </p>
+              </>
+            }
+          >
             <ol className="ycc-beats">
               {(example.steps ?? []).map((step) => (
                 <li key={step.title}>

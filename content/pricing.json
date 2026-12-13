@@ -83,7 +83,7 @@
     },
     {
       "question": "How do I cancel a subscription?",
-      "answer": "Cancel anytime from your account. Your plan and its scans stay active to the end of the period you have paid for, and nothing renews after that."
+      "answer": "Cancel any time in the billing portal: use the “Manage your subscription” link on this page (it is also in your account menu after sign in). Your plan and its scans stay active to the end of the period you have paid for, and nothing renews after that."
     },
     {
       "question": "Do pack scans expire?",
@@ -169,7 +169,7 @@
             "name": "How do I cancel a subscription?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel anytime from your account. Your plan stays active to the end of the period you have paid for."
+              "text": "Cancel any time in the billing portal: use the “Manage your subscription” link on the pricing page (it is also in your account menu after sign in). Your plan stays active to the end of the period you have paid for."
             }
           },
           {

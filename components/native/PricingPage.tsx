@@ -85,6 +85,11 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                   />
                 </Plans>
               </div>
+              <p className="ycc-manage">
+                Already have a subscription?{" "}
+                <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage your subscription</a>
+                {" "}— cancel or change your plan any time in the billing portal.
+              </p>
             </Section>
           ) : null}
 

@@ -41,11 +41,11 @@
         },
         {
           "title": "Attribution requirement",
-          "body": "Some free tracks, including parts of the YouTube Audio Library and several Creative Commons licenses, ask for credit in a set form; missing credit can turn a permitted use into a violation."
+          "body": "Some free tracks, including parts of the [YouTube Audio Library](https://support.google.com/youtube/answer/3376882) and several [Creative Commons licenses](https://creativecommons.org/licenses/), ask for credit in a set form; missing credit can turn a permitted use into a violation."
         },
         {
           "title": "Public domain recordings",
-          "body": "A song from the 1800s can still be under copyright as a 2019 recording of it, so your proof has to cover the recording you keep, not only the song."
+          "body": "A song from the 1800s can still be under copyright as a 2019 recording of it, so your proof has to cover the recording you keep, not only the song. One way a recording enters the public domain is a [CC0 dedication](https://creativecommons.org/publicdomain/) by its rights holder."
         },
         {
           "title": "The YouTube Audio Library",
@@ -126,7 +126,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: the lost receipt",
-      "body": "Here is a stock-library track checked end to end before an upload.",
+      "body": "Here is a stock-library track run through YouTube Copyright Checker end to end before an upload.",
       "steps": [
         {
           "title": "The situation",
@@ -149,7 +149,7 @@
     {
       "id": "limitations",
       "title": "What this checker does not do",
-      "body": "The preflight is a document check, not a prediction, and it says so on every result.",
+      "body": "The YouTube Copyright Checker preflight is a document check, not a prediction, and it says so on every result.",
       "items": [
         {
           "title": "It cannot see YouTube's decision",
@@ -172,7 +172,7 @@
     {
       "id": "closing",
       "title": "Check your next track before it goes live",
-      "body": "Three minutes of questions now beats a claim after upload. Check a track now."
+      "body": "Three minutes of questions now beats a claim after upload. YouTube Copyright Checker gives you the verdict before your video goes live. Check a track now."
     }
   ],
   "faq": [
