@@ -14,14 +14,40 @@
 //     own address (NEXT_PUBLIC_SITE_URL, recorded in [env.production.vars]
 //     only; the preview and dev Workers never redirect).
 import { handleApi } from "./backend/api.mjs";
+import { cspScriptSrcHosts } from "./scripts/csp-script-hosts.mjs";
+import siteConfig from "./lib/site-config.json";
+
+// The tags lib/site-config.json may load (components/Analytics.tsx) and the
+// reporting endpoints they post measurements to. The script hosts come from
+// the shared allowlist (cspScriptSrcHosts), so a tag Shipsite adds to the
+// config is allowed here without a second list to keep in sync; the connect
+// hosts are GA4's collect endpoints, Plausible's event API (its own origin,
+// read from the config) and Cloudflare Web Analytics' ingest.
+const REPORT_HOSTS = (() => {
+  const hosts = new Set([
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://cloudflareinsights.com",
+  ]);
+  const plausible = siteConfig?.analyticsTags?.plausible?.src;
+  if (typeof plausible === "string" && plausible) {
+    try {
+      const origin = new URL(plausible).origin;
+      if (origin.startsWith("https://")) hosts.add(origin);
+    } catch {
+      // An unparseable address contributes no host.
+    }
+  }
+  return [...hosts].sort((left, right) => left.localeCompare(right, "en")).join(" ");
+})();
 
 const CSP = [
   "default-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "script-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "connect-src 'self'",
+  `script-src 'self' 'unsafe-inline' ${cspScriptSrcHosts(siteConfig).join(" ")}`,
+  `img-src 'self' data: ${REPORT_HOSTS} https://static.cloudflareinsights.com`,
+  `connect-src 'self' ${REPORT_HOSTS}`,
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
