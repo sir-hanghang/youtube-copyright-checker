@@ -72,7 +72,10 @@ CREATE INDEX IF NOT EXISTS idx_contact_ip_created ON shipsite_contact_messages(i
 -- (page_view, task_start/complete/error, export, paywall_shown, cta_click,
 -- price_view). Anonymous counts; the kit strips linking ids outside
 -- consented "session" mode, so sid is empty for most visitors.
-CREATE TABLE IF NOT EXISTS site_events (
+-- Table name `shipsite_e`: the platform reads its events from this table.
+-- (0004 created it as site_events; migration 0006 carried rows over and
+-- dropped that name — this idempotent schema reflects the same end state.)
+CREATE TABLE IF NOT EXISTS `shipsite_e` (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
   path TEXT NOT NULL,
@@ -80,4 +83,4 @@ CREATE TABLE IF NOT EXISTS site_events (
   props TEXT,
   created_at TEXT NOT NULL
 );
-CREATE INDEX IF NOT EXISTS idx_site_events_name_time ON site_events (name, created_at);
+CREATE INDEX IF NOT EXISTS idx_shipsite_e_name_time ON `shipsite_e` (name, created_at);
