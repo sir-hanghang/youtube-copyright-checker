@@ -12,11 +12,36 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Brand, Footer, Header } from "../Layout";
-import { AccountArea } from "../AccountArea";
+import { AccountAreaView, useAccount } from "../AccountArea";
 
 function norm(path: string): string {
   const trimmed = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
   return trimmed === "" ? "/" : trimmed;
+}
+
+// The header's account slot. While the account is still being read — and if
+// the read never answers — this is a real, same-origin link to the site's own
+// sign-in start (/api/auth/google/start with this page as the returnTo): it
+// is server-rendered, so it works from first paint, before any script runs,
+// and a slow or failed /api/auth/config never leaves a disabled "Sign in"
+// that ignores clicks (the owner's finding, 2026-12-13). Once the account is
+// read, the kit's area takes over: its sign-in link on a configured
+// deployment, its avatar and account menu when signed in, and its explicit
+// "Sign-in coming soon" notice where Google keys are absent — never an
+// indefinite silent disable.
+function HeaderAccount({ fallbackPath }: { fallbackPath: string }): ReactNode {
+  const account = useAccount();
+  if (account.status !== "loading") return <AccountAreaView account={account} />;
+  const returnTo = fallbackPath === "" ? "/" : fallbackPath;
+  return (
+    <a
+      className="button ss-primary"
+      href={`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`}
+      data-shipsite-google-login="true"
+    >
+      Sign in
+    </a>
+  );
 }
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }): ReactNode {
@@ -39,7 +64,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </a>
         ))}
         menuLabel={t.menuLabel}
-        actions={<AccountArea />}
+        actions={<HeaderAccount fallbackPath={current} />}
       />
     </>
   );

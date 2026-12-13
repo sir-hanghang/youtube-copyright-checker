@@ -16,6 +16,7 @@ import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { PriceViewReporter } from "./PriceViewReporter";
+import { WeeklyResults } from "./WeeklyResults";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -50,6 +51,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
 
         {plans ? (
             <Section id="plans" title={plans.title} lead={plans.body}>
+              <WeeklyResults />
               <div className="ycc-rate-wrap">
                 <Plans periods={{ month: t.pricingMonthly, year: t.pricingYearly }} defaultPeriod="month">
                   <PlanCard
@@ -85,6 +87,11 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                   />
                 </Plans>
               </div>
+              <p className="ycc-manage">
+                Cancel any time from your account and keep the plan to the end of what you paid for; a scan that
+                fails on our side is replaced or refunded. The full{" "}
+                <a href="/refund/">refund and cancellation terms</a> spell it out.
+              </p>
               <p className="ycc-manage">
                 Already have a subscription?{" "}
                 <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage your subscription</a>

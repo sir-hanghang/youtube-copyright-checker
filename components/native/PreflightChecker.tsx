@@ -19,6 +19,7 @@ import type { UiStrings } from "../../lib/ui-strings";
 export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
   const [answers, setAnswers] = useState<PreflightAnswers>({ ...PREFLIGHT_DEFAULTS });
   const [result, setResult] = useState<PreflightResult | null>(null);
+  const [pending, setPending] = useState(false);
   const [checked, setChecked] = useState<PreflightAnswers | null>(null);
   const [more, setMore] = useState(false);
   const ready = Boolean(answers.source);
@@ -27,12 +28,19 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
     setAnswers((was) => ({ ...was, [key]: value }));
   }
 
-  function onCheck(event: FormEvent) {
+  async function onCheck(event: FormEvent) {
     event.preventDefault();
     if (!ready) return;
     const snapshot = { ...answers };
     setChecked(snapshot);
+    setResult(null);
+    // A visible working state for the run, so the site counts it: the kit
+    // records task_start on "working" and task_complete on "success", and an
+    // idle→success jump with no working frame is reported as no run at all.
+    setPending(true);
+    await new Promise((resolve) => setTimeout(resolve, 0));
     setResult(evaluatePreflight(snapshot));
+    setPending(false);
   }
 
   function onReset() {
@@ -67,7 +75,7 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
       aria-label={t.deskLabel}
       data-capability="preflight-verdict"
       data-operation="evaluate"
-      data-state={result ? "success" : "idle"}
+      data-state={pending ? "working" : result ? "success" : "idle"}
     >
       <SiteEvents />
       <div className="ss-tool-body" data-split>

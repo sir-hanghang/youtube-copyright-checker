@@ -2,7 +2,7 @@
   "title": "YouTube Copyright Checker – Check Your Music Before Upload",
   "description": "Answer a few questions about your track's licence and get a keep, replace or evidence-missing verdict before you upload. Free, runs in your browser, nothing is uploaded.",
   "h1": "YouTube Copyright Checker",
-  "heroText": "Answer a few questions about where your track came from and what its license terms allow. The check runs in your browser on your own device — no upload, no sign-up — and you get a verdict: keep, evidence missing or replace, with a link to any source you still need.",
+  "heroText": "Answer a few questions about where your track came from, what its license terms allow, and how your video will be used. The checker runs in your browser on your own device, so your audio is never uploaded, and no sign-up is needed. You get a verdict — keep, evidence missing or replace — and for anything missing, a link to the source you still need.",
   "ctas": [
     {
       "label": "Check a track now",
@@ -33,7 +33,25 @@
     {
       "id": "what-it-checks",
       "title": "What the checker looks at",
-      "body": "Every track has two copyrights: the composition (the song) and the recording (that performance of it). A claim can come from either side, so what you need on file depends on where the track came from — the table below is the whole checklist.",
+      "body": "Every track has two copyrights: the composition (the song) and the recording (that performance of it). A claim can come from either side, so what you need on file depends on where the track came from.",
+      "items": [
+        {
+          "title": "Sync license",
+          "body": "Permission to pair a song with moving pictures. Streaming online needs it from the composition's rights holder; a specific recording also needs the master's side cleared."
+        },
+        {
+          "title": "Attribution requirement",
+          "body": "Some free tracks, including parts of the [YouTube Audio Library](https://support.google.com/youtube/answer/3376882) and several [Creative Commons licenses](https://creativecommons.org/licenses/), ask for credit in a set form; missing credit can turn a permitted use into a violation."
+        },
+        {
+          "title": "Public domain recordings",
+          "body": "A song from the 1800s can still be under copyright as a 2019 recording of it, so your proof has to cover the recording you keep, not only the song. One way a recording enters the public domain is a [CC0 dedication](https://creativecommons.org/publicdomain/) by its rights holder."
+        },
+        {
+          "title": "The YouTube Audio Library",
+          "body": "Tracks inside YouTube Studio are pre-cleared for YouTube videos, but each carries its own license terms, and a few add an attribution requirement. Saving the terms when you download is the whole job."
+        }
+      ],
       "table": {
         "caption": "What each track source requires before you upload",
         "columns": [
@@ -131,23 +149,23 @@
     {
       "id": "limitations",
       "title": "What this checker does not do",
-      "body": "The YouTube Copyright Checker preflight is a document check, not a prediction, and it says so on every result. The [terms of use](/terms/) set out the full boundary.",
+      "body": "The YouTube Copyright Checker preflight is a document check, not a prediction, and it says so on every result.",
       "items": [
         {
           "title": "It cannot see YouTube's decision",
-          "body": "Content ID matches recordings against a reference database no preflight tool sees."
+          "body": "The checker cannot predict whether an upload earns a claim or a strike: Content ID matches recordings against a reference database no preflight tool sees."
         },
         {
           "title": "It is not permission",
-          "body": "A keep verdict is not a license or legal advice; permission lives in the license document itself."
+          "body": "A keep verdict is not a license or legal advice; permission exists only in the license document itself. For commercial uses, a media lawyer reads the actual contract."
         },
         {
           "title": "It is only as good as your answers",
-          "body": "The tool cannot hear your track or verify license terms — check your answers before you start."
+          "body": "Each result shows your answers. Check them carefully: the tool cannot hear your track or verify the license terms."
         },
         {
           "title": "Recording scans are the paid option",
-          "body": "A scan sends your clip to a server for catalogue matching — see [pricing](/pricing/)."
+          "body": "A recording scan sends your clip to a server for catalogue matching. See [pricing](/pricing/) for upcoming scan packs."
         }
       ]
     },
@@ -160,19 +178,19 @@
   "faq": [
     {
       "question": "Does a keep verdict guarantee no copyright claim?",
-      "answer": "No. The verdict says your documented evidence covers the use you described. YouTube's own systems make the final call, and a claim can still arrive. The verdict is a preflight, not a ruling."
+      "answer": "No. The verdict says your documented evidence covers the use you described. YouTube's own systems make the final call, and a claim can still arrive, for example where a rights holder has registered a recording the checker never heard. The verdict is a preflight, not a ruling."
     },
     {
       "question": "I got my track from the YouTube Audio Library. What should I keep on file?",
-      "answer": "Save the license terms shown on the track's download page before you publish, and note whether that track adds an attribution requirement. If credit is required, keep the exact wording with your project."
+      "answer": "Save the license terms shown on the track's download page before you publish, and note whether that track adds an attribution requirement. If credit is required, keep the exact wording with your project, so you can show it without re-downloading anything."
     },
     {
       "question": "Do I need a sync license to upload a cover song?",
-      "answer": "Yes, in almost every case. Recording the performance yourself clears the master you made, but the composition underneath still belongs to its writer or publisher. A video pairing that song with pictures needs a sync license."
+      "answer": "Yes, in almost every case. Recording the performance yourself clears the master you made, but the composition underneath still belongs to its writer or publisher. A video pairing that song with pictures needs a sync license, and monetized videos make publishers far likelier to notice."
     },
     {
       "question": "Is my audio uploaded when I use the free check?",
-      "answer": "No — the free check never asks for your audio. It works from your answers, in your browser, so nothing about your track or your answers is sent anywhere. Only the paid cloud scan sends anything to the server, because identifying a recording needs a catalogue lookup. Details are in the [privacy policy](/privacy/)."
+      "answer": "No — and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the [privacy policy](/privacy/)."
     },
     {
       "question": "What does the paid scan do that the preflight cannot?",
@@ -181,6 +199,10 @@
     {
       "question": "Who runs Youtube Copyright Checker?",
       "answer": "It is an independent site run by its owner, with no affiliation to YouTube or Google. If a result looks wrong, a source link is dead, or you want a source type added, write through the form on the [contact page](/contact/)."
+    },
+    {
+      "question": "Can I treat the verdict as permission to use a track?",
+      "answer": "No. Permission lives only in the license document itself, signed or accepted by the rights holder. The verdict organizes your evidence and names the gaps. The [terms of use](/terms/) state the same boundary in full."
     }
   ],
   "schema": {
@@ -213,7 +235,7 @@
             "name": "Does a keep verdict guarantee no copyright claim?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The verdict says your documented evidence covers the use you described. YouTube's own systems make the final call, and a claim can still arrive. The verdict is a preflight, not a ruling."
+              "text": "No. The verdict says your documented evidence covers the use you described. YouTube's own systems make the final call, and a claim can still arrive, for example where a rights holder has registered a recording the checker never heard. The verdict is a preflight, not a ruling."
             }
           },
           {
@@ -221,7 +243,7 @@
             "name": "I got my track from the YouTube Audio Library. What should I keep on file?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Save the license terms shown on the track's download page before you publish, and note whether that track adds an attribution requirement. If credit is required, keep the exact wording with your project."
+              "text": "Save the license terms shown on the track's download page before you publish, and note whether that track adds an attribution requirement. If credit is required, keep the exact wording with your project, so you can show it without re-downloading anything."
             }
           },
           {
@@ -229,7 +251,7 @@
             "name": "Do I need a sync license to upload a cover song?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, in almost every case. Recording the performance yourself clears the master you made, but the composition underneath still belongs to its writer or publisher. A video pairing that song with pictures needs a sync license."
+              "text": "Yes, in almost every case. Recording the performance yourself clears the master you made, but the composition underneath still belongs to its writer or publisher. A video pairing that song with pictures needs a sync license, and monetized videos make publishers far likelier to notice."
             }
           },
           {
@@ -237,7 +259,7 @@
             "name": "Is my audio uploaded when I use the free check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No — the free check never asks for your audio. It works from your answers, in your browser, so nothing about your track or your answers is sent anywhere. Only the paid cloud scan sends anything to the server, because identifying a recording needs a catalogue lookup. Details are in the privacy policy."
+              "text": "No — and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the privacy policy."
             }
           },
           {
@@ -254,6 +276,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "It is an independent site run by its owner, with no affiliation to YouTube or Google. If a result looks wrong, a source link is dead, or you want a source type added, write through the form on the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I treat the verdict as permission to use a track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Permission lives only in the license document itself, signed or accepted by the rights holder. The verdict organizes your evidence and names the gaps. The terms of use state the same boundary in full."
             }
           }
         ]

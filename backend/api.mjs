@@ -171,6 +171,20 @@ export async function handleApi(request, env, ctx) {
     return json({ ok: true });
   }
 
+  // Real proof beside the offer: how many checks were completed here in the
+  // last 7 days, counted from the site's own event record. Nothing is
+  // invented — a deployment with no completed checks answers 0, and the page
+  // shows no line at all (a zero is never displayed as social proof).
+  if (pathname === "/api/_site/proof" && method === "GET") {
+    if (!(await d1Ready(db))) return json({ results7d: 0 });
+    const since = new Date(Date.now() - 7 * 86400000).toISOString();
+    const row = await db
+      .prepare(`SELECT COUNT(*) AS n FROM shipsite_e WHERE name = 'task_complete' AND created_at >= ?1`)
+      .bind(since)
+      .first();
+    return json({ results7d: row?.n ?? 0 });
+  }
+
   // --- Sign-in with Google -------------------------------------------------
   if (pathname === "/api/auth/config" && method === "GET") {
     return json({ sign_in_ready: googleReady(env) });
