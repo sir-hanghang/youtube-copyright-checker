@@ -77,5 +77,5 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_1b03c52b-2e6"
-NEXT_PUBLIC_SITE_URL = "https://youtube-copyright-checker.lihanghanger.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://youtubecopyrightchecker.com"
 SHIPSITE_ENVIRONMENT = "production"
