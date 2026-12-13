@@ -52,6 +52,15 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_1b03c52b-2e6"
 NEXT_PUBLIC_SITE_URL = "https://prj-1b03c52b-2e6-youtube-copyrig.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# Stripe TEST prices — what the preview's checkout charges (PAYMENT_TEST_SECRET_KEY).
+PRICE_STARTER = "price_1Um9YVR6sy70qZNu9cr5Dhbx"
+PRICE_STARTER_ANNUAL = "price_1Um9YWR6sy70qZNudpF2Gd3t"
+PRICE_STUDIO = "price_1Um9YWR6sy70qZNuRJaDziz8"
+PRICE_STUDIO_ANNUAL = "price_1Um9YXR6sy70qZNuP6jlOaWO"
+PRICE_PACK_5 = "price_1Um9YYR6sy70qZNu18WTxauy"
+PRICE_PACK_25 = "price_1Um9YYR6sy70qZNuzPJNNJtu"
+# Starter's first month at the page's intro price ($2.50): first-time buyers only.
+PAYMENT_INTRO_COUPON_ID = "dcclhfoI"
 
 [[env.production.d1_databases]]
 binding = "DB"
@@ -79,3 +88,11 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_1b03c52b-2e6"
 NEXT_PUBLIC_SITE_URL = "https://youtubecopyrightchecker.com"
 SHIPSITE_ENVIRONMENT = "production"
+# Stripe LIVE prices — production always charges with the live keys and these ids.
+PRICE_STARTER = "price_1Um9YZR6sy70qZNuwavWQFHx"
+PRICE_STARTER_ANNUAL = "price_1Um9YaR6sy70qZNuhmQo7bgA"
+PRICE_STUDIO = "price_1Um9YaR6sy70qZNuQXSoblLB"
+PRICE_STUDIO_ANNUAL = "price_1Um9YbR6sy70qZNuMqaO5v0K"
+PRICE_PACK_5 = "price_1Um9YcR6sy70qZNuOHt50pjb"
+PRICE_PACK_25 = "price_1Um9YcR6sy70qZNuYQZCnUjd"
+PAYMENT_INTRO_COUPON_ID = "XkrMCJVN"

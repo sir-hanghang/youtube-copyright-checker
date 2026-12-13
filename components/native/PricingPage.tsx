@@ -2,15 +2,16 @@
 // subscription plans (monthly / yearly toggle), the one-time scan packs —
 // then the comparison table and the billing questions.
 //
-// Sales are paused for this site's free-first launch (runtimeRequirements
-// publicSalesAllowed is false, checkout keys deferred), so the card carries
-// prices and quotas, not checkout buttons. The day sales open, each row's
-// data-product names the tier its checkout link charges (data-shipsite-
-// checkout on the column's one call to action, per the credit-ladder rule).
+// Selling is live: per the credit-ladder rule each paid column has ONE
+// checkout link (data-shipsite-checkout) and the selected row
+// (data-shipsite-plan-option) names the tier it charges; the monthly/yearly
+// toggle only moves the selection between the two sets of rows, both of
+// which stay in the page's HTML.
 import type { ReactNode } from "react";
 import { Faq, Plans, PlanCard, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DataTable } from "./DataTable";
+import { LadderColumn } from "./PlanLadder";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -39,8 +40,8 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
             <h1 className="text-display">{content.h1}</h1>
             <p className="lead">{inline(content.heroText)}</p>
             <p className="ycc-ctas">
-              {/* Sales paused: the free check is the primary action; the
-                  paid CTA anchors down to the rate card, not to a checkout. */}
+              {/* The free check stays the primary action; the paid CTA
+                  anchors down to the rate card, whose column links check out. */}
               <a className="button ss-primary" href={freeCta?.href ?? "/"}>{freeCta?.label}</a>
               <a className="button ss-secondary" href={starterCta?.href ?? "#plans"}>{starterCta?.label}</a>
             </p>
@@ -60,57 +61,30 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                   >
                     <p className="ycc-plan-body">{free?.body}</p>
                   </PlanCard>
-                  <article className="ycc-plan-col" data-featured aria-label={t.colSubscription}>
-                    <div className="ycc-plan-row" data-billing="month" data-shipsite-plan-option data-product="starter">
-                      <h3>{starterMonth?.title}</h3>
-                      <p className="ycc-price-line">
-                        <span className="ycc-price-big">$2.50</span>
-                        <span className="ycc-price-note">for your first month, then $5/mo</span>
-                      </p>
-                      <p className="ycc-plan-body">{starterMonth?.body}</p>
-                    </div>
-                    <div className="ycc-plan-row" data-billing="year" data-shipsite-plan-option data-product="starter-annual">
-                      <h3>{starterYear?.title}</h3>
-                      <p className="ycc-price-line">
-                        <span className="ycc-price-big">$4.17/mo</span>
-                      </p>
-                      <p className="ycc-plan-body">{starterYear?.body}</p>
-                    </div>
-                    <div className="ycc-plan-row" data-billing="month" data-shipsite-plan-option data-product="studio">
-                      <h3>{studioMonth?.title}</h3>
-                      <p className="ycc-price-line">
-                        <span className="ycc-price-big">$15/mo</span>
-                      </p>
-                      <p className="ycc-plan-body">{studioMonth?.body}</p>
-                    </div>
-                    <div className="ycc-plan-row" data-billing="year" data-shipsite-plan-option data-product="studio-annual">
-                      <h3>{studioYear?.title}</h3>
-                      <p className="ycc-price-line">
-                        <span className="ycc-price-big">$12.50/mo</span>
-                      </p>
-                      <p className="ycc-plan-body">{studioYear?.body}</p>
-                    </div>
-                  </article>
-                  <article className="ycc-plan-col" aria-label={t.colPacks}>
-                    <div className="ycc-plan-row" data-shipsite-plan-option data-product="pack-5">
-                      <h3>5 scans</h3>
-                      <p className="ycc-price-line">
-                        <span className="ycc-price-big">$5</span>
-                      </p>
-                      <p className="ycc-price-note">$1.00 {t.perScanNote}</p>
-                    </div>
-                    <div className="ycc-plan-row" data-shipsite-plan-option data-product="pack-25">
-                      <h3>25 scans</h3>
-                      <p className="ycc-price-line">
-                        <span className="ycc-price-big">$20</span>
-                      </p>
-                      <p className="ycc-price-note">$0.80 {t.perScanNote}</p>
-                    </div>
-                    <p className="ycc-plan-body">{packs?.body}</p>
-                  </article>
+                  <LadderColumn
+                    label={t.colSubscription}
+                    featured
+                    ctaLabel={t.checkoutPlanCta}
+                    defaultTier="starter"
+                    rows={[
+                      { product: "starter", billing: "month", title: starterMonth?.title ?? "Starter", priceBig: "$2.50", priceNote: "for your first month, then $5/mo", body: starterMonth?.body },
+                      { product: "starter-annual", billing: "year", title: starterYear?.title ?? "Starter yearly", priceBig: "$4.17/mo", body: starterYear?.body },
+                      { product: "studio", billing: "month", title: studioMonth?.title ?? "Studio", priceBig: "$15/mo", body: studioMonth?.body },
+                      { product: "studio-annual", billing: "year", title: studioYear?.title ?? "Studio yearly", priceBig: "$12.50/mo", body: studioYear?.body },
+                    ]}
+                  />
+                  <LadderColumn
+                    label={t.colPacks}
+                    ctaLabel={t.checkoutPackCta}
+                    defaultTier="pack-5"
+                    rows={[
+                      { product: "pack-5", title: "5 scans", priceBig: "$5", priceNote: `$1.00 ${t.perScanNote}` },
+                      { product: "pack-25", title: "25 scans", priceBig: "$20", priceNote: `$0.80 ${t.perScanNote}` },
+                    ]}
+                    tail={<p className="ycc-plan-body">{packs?.body}</p>}
+                  />
                 </Plans>
               </div>
-              <p className="ycc-paused">{t.salesPausedNote}</p>
             </Section>
           ) : null}
 

@@ -1,0 +1,94 @@
+"use client";
+// The rate card's paid columns, per the credit-ladder rule: each column has
+// ONE checkout link, and it buys the row the visitor picked. Every row is a
+// real radio (roving tab stop, arrow keys, Enter/Space), the column's link
+// moves onto the selected row, and the monthly/yearly toggle moves the
+// subscription column's selection between the two sets of rows — both sets
+// stay in the page's HTML, so every tier for sale is reachable.
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
+
+export type LadderRow = {
+  product: string;
+  title: string;
+  priceBig: string;
+  priceNote?: string;
+  body?: string;
+  /** On the subscription ladder: which period-toggle set the row belongs to. */
+  billing?: "month" | "year";
+};
+
+export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tail }: {
+  label?: string;
+  featured?: boolean;
+  rows: LadderRow[];
+  defaultTier: string;
+  /** The column's one call to action; its tier follows the selected row. */
+  ctaLabel: string;
+  tail?: ReactNode;
+}) {
+  const [tier, setTier] = useState(defaultTier);
+  useEffect(() => {
+    // The Plans kit's monthly/yearly radios live outside this column; follow
+    // them so the selection always sits in the set that is showing.
+    const onPeriod = (event: Event) => {
+      const input = event.target as HTMLInputElement | null;
+      if (!input || input.name !== "ss-billing" || !input.value) return;
+      const current = rows.find((row) => row.product === tier);
+      if (current?.billing && current.billing !== input.value) {
+        const next = rows.find((row) => row.billing === input.value);
+        if (next) setTier(next.product);
+      }
+    };
+    document.addEventListener("change", onPeriod);
+    return () => document.removeEventListener("change", onPeriod);
+  }, [rows, tier]);
+  return (
+    <article className="ycc-plan-col" aria-label={label} data-featured={featured || undefined}>
+      <div role="radiogroup" aria-label={label}>
+        {rows.map((row) => {
+          const selected = row.product === tier;
+          return (
+            <div
+              key={row.product}
+              role="radio"
+              aria-checked={selected}
+              tabIndex={selected ? 0 : -1}
+              className="ycc-plan-row"
+              data-billing={row.billing}
+              data-shipsite-plan-option
+              data-product={row.product}
+              data-selected={selected || undefined}
+              onClick={() => setTier(row.product)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  setTier(row.product);
+                  return;
+                }
+                const direction = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+                if (!direction) return;
+                event.preventDefault();
+                const index = rows.findIndex((candidate) => candidate.product === row.product);
+                const next = rows[(index + direction + rows.length) % rows.length];
+                setTier(next.product);
+                (event.currentTarget.parentElement?.querySelector(`[data-product="${next.product}"]`) as HTMLElement | null)?.focus();
+              }}
+            >
+              <h3>{row.title}</h3>
+              <p className="ycc-price-line">
+                <span className="ycc-price-big">{row.priceBig}</span>
+                {row.priceNote ? <span className="ycc-price-note">{row.priceNote}</span> : null}
+              </p>
+              {row.body ? <p className="ycc-plan-body">{row.body}</p> : null}
+            </div>
+          );
+        })}
+      </div>
+      {tail}
+      <a className="button ss-primary ycc-checkout-cta" href={`/api/pay/checkout?plan=${tier}`} data-shipsite-checkout data-product={tier}>
+        {ctaLabel}
+      </a>
+    </article>
+  );
+}

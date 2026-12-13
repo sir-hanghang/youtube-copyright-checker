@@ -140,6 +140,10 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ss-plans-wrap:has(.ss-plan-periods input[value="month"]:checked) .ycc-plan-row[data-billing="year"],
 .ss-plans-wrap:has(.ss-plan-periods input[value="year"]:checked) .ycc-plan-row[data-billing="month"]{display:none}
 .ycc-plan-row h3{margin:0;font-size:16.5px}
+.ycc-plan-col [role="radio"]{cursor:pointer;border-radius:8px}
+.ycc-plan-col [role="radio"][data-selected]{background:color-mix(in srgb,var(--accent) 7%,transparent);box-shadow:inset 0 0 0 1px var(--accent);padding-inline:10px;margin-inline:-10px}
+.ycc-plan-col [role="radio"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ycc-checkout-cta{margin-top:4px}
 .ycc-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}

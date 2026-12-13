@@ -810,9 +810,9 @@
       "Preflight verdict: from the visitor's answers about a track's source, licence and intended use, compute an evidence-based verdict classed as keep / evidence missing / replace, listing each missing licence item with a clickable source link."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1074,13 +1074,6 @@
     }
   ],
   "footerNote": "Youtube Copyright Checker is an independent site run by its owner, with no affiliation to YouTube or Google. Verdicts are a document preflight, not legal advice.",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-XL3HTPJJB9",
     "plausible": {

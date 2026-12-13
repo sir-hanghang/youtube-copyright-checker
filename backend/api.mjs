@@ -272,6 +272,35 @@ export async function handleApi(request, env, ctx) {
   }
 
   // --- Payments (Stripe) ---------------------------------------------------
+  // Selling is live: the checkout charges with the price ids pinned in
+  // wrangler.toml per environment (test ids on the preview, live ids on
+  // production), one price per tier at exactly the amount and period the
+  // pricing page shows.
+  const paymentKey = () =>
+    env.SHIPSITE_ENVIRONMENT === "production"
+      ? env.PAYMENT_SECRET_KEY
+      : env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY;
+  const RECURRING_TIERS = new Set(["starter", "starter-annual", "studio", "studio-annual"]);
+  const PRICE_FOR_TIER = {
+    starter: env.PRICE_STARTER,
+    "starter-annual": env.PRICE_STARTER_ANNUAL,
+    studio: env.PRICE_STUDIO,
+    "studio-annual": env.PRICE_STUDIO_ANNUAL,
+    "pack-5": env.PRICE_PACK_5,
+    "pack-25": env.PRICE_PACK_25,
+  };
+  const stripeGet = async (key, path) => {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, { headers: { Authorization: `Bearer ${key}` } });
+    return response.ok ? response.json() : null;
+  };
+  const stripePost = async (key, path, params) => {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded" },
+      body: params,
+    });
+    return response.ok ? response.json() : null;
+  };
   if (pathname === "/api/pay/checkout" && method === "GET") {
     // Sign-in comes first (the contract: a signed-out visitor is sent to
     // Google sign-in, then on to Stripe hosted checkout); answered by how
@@ -283,7 +312,56 @@ export async function handleApi(request, env, ctx) {
       return browserRedirect(`/api/auth/google/start?next=${next}`);
     }
     if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
-    return json({ error: "price_not_configured" }, 503);
+    const tier = url.searchParams.get("plan") || "";
+    const priceId = PRICE_FOR_TIER[tier];
+    if (!priceId) return json({ error: "price_not_configured" }, 503);
+    const origin = new URL(request.url).origin;
+    const recurring = RECURRING_TIERS.has(tier);
+    const params = new URLSearchParams({
+      mode: recurring ? "subscription" : "payment",
+      "line_items[0][price]": priceId,
+      "line_items[0][quantity]": "1",
+      success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/pricing/?checkout=cancelled`,
+      client_reference_id: String(session.user_id),
+      customer_email: session.email || "",
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
+      "metadata[shipsite_tier_id]": tier,
+      "metadata[user_id]": String(session.user_id),
+    });
+    if (recurring) {
+      params.set("subscription_data[metadata][shipsite_project_id]", env.SHIPSITE_PROJECT_ID || "");
+      params.set("subscription_data[metadata][shipsite_tier_id]", tier);
+      params.set("subscription_data[metadata][user_id]", String(session.user_id));
+      // The page's intro offer ($2.50 for Starter's first month) is for
+      // first-time buyers only: the coupon goes on only when this email has
+      // never had a paid invoice here, so a returning customer never sees it.
+      if (tier === "starter" && env.PAYMENT_INTRO_COUPON_ID) {
+        const customers = await stripeGet(paymentKey(), `customers?email=${encodeURIComponent(session.email || "")}&limit=1`);
+        let customer = customers?.data?.[0]?.id || null;
+        const paidBefore = customer ? await stripeGet(paymentKey(), `invoices?customer=${customer}&status=paid&limit=1`) : { data: [] };
+        if (!paidBefore?.data?.length) {
+          if (!customer) {
+            const created = await stripePost(
+              paymentKey(),
+              "customers",
+              new URLSearchParams({ email: session.email || "", "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "" }),
+            );
+            customer = created?.id || null;
+          }
+          if (customer) {
+            params.set("customer", customer);
+            params.delete("customer_email");
+            // Stripe Checkout carries subscription discounts at the session's
+            // top level (subscription_data[discounts] is not a parameter).
+            params.set("discounts[0][coupon]", env.PAYMENT_INTRO_COUPON_ID);
+          }
+        }
+      }
+    }
+    const checkout = await stripePost(paymentKey(), "checkout/sessions", params);
+    if (!checkout?.url) return json({ error: "checkout_failed" }, 502);
+    return browserRedirect(checkout.url);
   }
 
   if (pathname === "/api/pay/return" && method === "GET") {
@@ -292,6 +370,31 @@ export async function handleApi(request, env, ctx) {
     // the pinned payments_not_ready answer, not a redirect it cannot use.
     if (!paymentsReady(env) && !isBrowserCall(request)) {
       return json({ error: "payments_not_ready" }, 503);
+    }
+    if (paymentsReady(env) && (await d1Ready(db))) {
+      // Grant on return: the webhook files the same purchase too, but the
+      // buyer is here now — read the session back from Stripe and record
+      // the order immediately and idempotently, so the plan is live at once.
+      const grantId = url.searchParams.get("session_id") || "";
+      if (/^[A-Za-z0-9_-]{10,200}$/.test(grantId)) {
+        const checkout = await stripeGet(paymentKey(), `checkout/sessions/${grantId}`);
+        const tier = checkout?.metadata?.shipsite_tier_id;
+        const paidOut = checkout?.payment_status === "paid" || checkout?.status === "complete";
+        if (checkout && tier && paidOut && checkout.metadata?.user_id) {
+          try {
+            await db
+              .prepare(
+                `INSERT INTO orders (user_id, stripe_event_id, checkout_session_id, plan, status, period_end) VALUES (?1, ?2, ?3, ?4, 'active', ?5)
+                 ON CONFLICT(stripe_event_id) DO NOTHING`,
+              )
+              .bind(String(checkout.metadata.user_id), `return:${grantId}`, checkout.id, tier, null)
+              .run();
+          } catch {
+            // An unknown user id or a re-run must never break the buyer's
+            // way back into the site; the webhook still files the purchase.
+          }
+        }
+      }
     }
     return browserRedirect(paymentsReady(env) ? "/?payment=return" : "/?payment=unavailable");
   }
@@ -315,8 +418,8 @@ export async function handleApi(request, env, ctx) {
       const tier = object?.metadata?.shipsite_tier_id || object?.metadata?.tier || null;
       if (tier) {
         const email = object?.customer_details?.email || object?.customer_email || null;
-        let userId = null;
-        if (email) {
+        let userId = typeof object?.metadata?.user_id === "string" && object.metadata.user_id ? object.metadata.user_id : null;
+        if (!userId && email) {
           await db.prepare("INSERT OR IGNORE INTO users (google_sub, email) VALUES (?1, ?2)").bind(`stripe:${object.customer || email}`, email).run();
           const row = await db.prepare("SELECT id FROM users WHERE google_sub = ?1").bind(`stripe:${object.customer || email}`).first();
           userId = row?.id ?? null;
@@ -344,8 +447,8 @@ export async function handleApi(request, env, ctx) {
 
   // The tier catalog, straight from the pricing contract: what each tier
   // gives, per tier, so a client (or QA) reads the entitlements directly.
-  // Sales are paused (publicSalesAllowed=false): the catalog is information,
-  // checkout refuses while the pause is on.
+  // Selling is live: checkout charges exactly these tiers, at the page's
+  // prices, the intro offer on Starter monthly included.
   const PLAN_CATALOG = {
     free: { plan: "free", price_usd: 0, scan_allowance: null, scan_window: null, entitlements: ["Full pre-flight checklist on your own device", "No sign-in, nothing leaves the browser"] },
     starter: { plan: "starter", price_usd: 5, intro_price_usd: 2.5, annual_price_usd: 50, scan_allowance: 15, scan_window: "month", entitlements: ["15 cloud scans a month", "A verdict per track: cleared, replace, or the exact evidence to add"] },
@@ -385,13 +488,19 @@ export async function handleApi(request, env, ctx) {
       return browserRedirect(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
     }
     if (!paymentsReady(env)) return json({ error: "payment_not_connected" }, 503);
-    return json({ error: "portal_not_configured" }, 503);
+    const key = paymentKey();
+    const customers = await stripeGet(key, `customers?email=${encodeURIComponent(session.email || "")}&limit=1`);
+    const customer = customers?.data?.[0]?.id;
+    if (!customer) return json({ error: "no_customer" }, 404);
+    const origin = new URL(request.url).origin;
+    const portal = await stripePost(key, "billing_portal/sessions", new URLSearchParams({ customer, return_url: `${origin}/pricing/` }));
+    if (!portal?.url) return json({ error: "portal_failed" }, 502);
+    return browserRedirect(portal.url);
   }
 
   // owner-accounts.md: Shipsite reads this on the live site to see what the
-  // Worker charges with and which products are this site's. Facts only. The
-  // owner has paused sales (publicSalesAllowed=false), so no prices exist:
-  // products stays empty and checkout has nothing to charge with yet.
+  // Worker charges with and which products are this site's. Facts only: the
+  // ids are the ones this deploy pins in wrangler.toml for its environment.
   if (pathname === "/api/pay/status" && method === "GET") {
     const production = env.SHIPSITE_ENVIRONMENT === "production";
     const key = production ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY || env.PAYMENT_SECRET_KEY;
@@ -400,7 +509,14 @@ export async function handleApi(request, env, ctx) {
       keysBound: Boolean(key),
       mode,
       project: env.SHIPSITE_PROJECT_ID || null,
-      products: {},
+      products: {
+        starter: env.PRICE_STARTER || null,
+        "starter-annual": env.PRICE_STARTER_ANNUAL || null,
+        studio: env.PRICE_STUDIO || null,
+        "studio-annual": env.PRICE_STUDIO_ANNUAL || null,
+        "pack-5": env.PRICE_PACK_5 || null,
+        "pack-25": env.PRICE_PACK_25 || null,
+      },
     });
   }
 

@@ -2,16 +2,17 @@
 // the nav (aria-current on the active link); SiteFooter renders the config's
 // link groups and the smallprint. Words come from lib/ui-strings by key; links
 // come from the config prop — a client component never imports lib/site-config.
-// This site launches free first: no sign-in control renders here while Google
-// sign-in and checkout are not connected (free_first_entry_points). When the
-// owner connects accounts, the header's actions slot and the phone menu regain
-// the platform kit's account component (see components/).
+// This site sells and signs in: the header's actions slot carries the
+// platform kit's account component (Sign in with Google, then the avatar and
+// the account menu). The Header kit keeps the actions on the row when the
+// screen is narrow, so no separate phone-menu list is needed here.
 "use client";
 import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Brand, Footer, Header } from "../Layout";
+import { AccountArea } from "../AccountArea";
 
 function norm(path: string): string {
   const trimmed = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
@@ -38,6 +39,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </a>
         ))}
         menuLabel={t.menuLabel}
+        actions={<AccountArea />}
       />
     </>
   );
