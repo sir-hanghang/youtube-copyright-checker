@@ -42,6 +42,14 @@ export default function ContactPage({ route, content, config }: PageProps): Reac
             <Points items={(limits.items ?? []).map((item) => ({ title: item.title, text: item.body }))} />
           </Section>
         ) : null}
+
+        {route.lastModified ? (
+          <div className="ss-container">
+            <p className="ycc-updated">
+              Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
