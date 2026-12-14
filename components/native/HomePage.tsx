@@ -90,6 +90,12 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
           </Section>
         ) : null}
 
+        {route.lastModified ? (
+          <p className="ycc-updated">
+            Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+          </p>
+        ) : null}
+
         {closing ? (
           <Closing
             id={closing.id}

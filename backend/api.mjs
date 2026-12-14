@@ -621,9 +621,12 @@ export async function handleApi(request, env, ctx) {
       .bind(ipHash)
       .first();
     if (Number(recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return json({ error: "rate_limited" }, 429);
+    const id = "msg_" + [...crypto.getRandomValues(new Uint8Array(8))]
+      .map((b) => b.toString(16).padStart(2, "0"))
+      .join("");
     await db
-      .prepare("INSERT INTO shipsite_contact_messages (email, message, ip_hash) VALUES (?1, ?2, ?3)")
-      .bind(email, name ? `${name}: ${message}` : message, ipHash)
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(id, "/contact/", JSON.stringify({ name, email, message }), ipHash, new Date().toISOString())
       .run();
     return json({ ok: true });
   }

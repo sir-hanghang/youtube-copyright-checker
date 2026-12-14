@@ -216,6 +216,7 @@
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires a modern browser",
+        "dateModified": "2026-12-12",
         "description": "A free preflight that classifies a video track as keep, evidence missing or replace from its source and license answers, in the visitor's browser.",
         "offers": [
           {

@@ -60,9 +60,9 @@ CREATE TABLE IF NOT EXISTS scan_history (
 CREATE INDEX IF NOT EXISTS idx_scan_history_user_id ON scan_history(user_id);
 
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  email TEXT NOT NULL,
-  message TEXT NOT NULL,
+  id TEXT PRIMARY KEY,
+  path TEXT NOT NULL DEFAULT '/contact/',
+  payload TEXT NOT NULL,
   ip_hash TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

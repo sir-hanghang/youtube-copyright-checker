@@ -158,6 +158,7 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-example-figure figcaption{font-size:13px;color:var(--text-quiet);line-height:1.5}
 .ycc-example-note{margin:12px 0 0;font-size:15px;line-height:1.6}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
+.ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet)}
 @media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
 /* ---- Contact ---- */
 .ycc-form-card{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
