@@ -36,7 +36,7 @@ input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .ss-footer-columns ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ss-footer-columns a{color:var(--text-quiet);text-decoration:none}
 .ss-footer-columns a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.ss-footer-small{color:var(--text-quiet);font-size:13.5px;line-height:1.6;display:grid;gap:6px;margin-top:30px}
+.ss-footer-small{color:var(--text-quiet);font-size:13.5px;line-height:1.6;display:grid;gap:6px;margin-top:30px;max-width:var(--ss-measure)}
 /* ---- The clearance desk (tool) ---- */
 .ss-tool{background:var(--surface);border-radius:var(--radius);overflow:hidden}
 .ss-tool-body[data-split] .ss-tool-part:last-child{background:var(--surface-alt);padding:var(--space-m)}
