@@ -109,6 +109,16 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
               <Faq items={content.faq} />
             </Section>
           ) : null}
+
+          {/* The rate card carries a date: visitors judge prices against when
+              they were checked, the same marker the home page shows. */}
+          {route.lastModified ? (
+            <div className="ss-container">
+              <p className="ycc-updated">
+                Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+              </p>
+            </div>
+          ) : null}
       </main>
       <SiteFooter config={config} />
     </>
