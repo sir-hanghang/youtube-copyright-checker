@@ -20,7 +20,7 @@ export function LegalDoc({ route, content, config }: PageProps): ReactNode {
         <div className="ss-container">
           <article className="ycc-legal">
           <header className="ycc-legal-head">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             <p className="ycc-legal-lede">{inline(content.heroText)}</p>
             {route.lastModified ? (
               <p className="ycc-updated">

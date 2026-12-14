@@ -15,7 +15,24 @@ export default function AboutPage({ route, config }: NativeRouteProps) {
           </header>
         </div>
         {about.sections.map(({ id, title, body, items }) => (
-          <Section key={id} id={id} title={title}>
+          <Section
+            key={id}
+            id={id}
+            title={title}
+            aside={
+              id === "how-a-match-becomes-a-claim" ? (
+                <figure className="ycc-flow">
+                  <ol>
+                    <li><strong>Upload</strong><span>the video goes live on the channel</span></li>
+                    <li><strong>Reference files</strong><span>copyright owners supply them to YouTube</span></li>
+                    <li><strong>Match</strong><span>Content ID recognises the recording</span></li>
+                    <li><strong>Claim</strong><span>the owner can act on the matched upload</span></li>
+                  </ol>
+                  <figcaption>The match itself doesn’t establish whether the uploader has permission.</figcaption>
+                </figure>
+              ) : undefined
+            }
+          >
             {body && body.split("\n\n").map((paragraph) => {
               const [before, after] = paragraph.split("{{lastUpdated}}");
               return (

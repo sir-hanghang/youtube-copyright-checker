@@ -22,7 +22,7 @@ export default function ContactPage({ route, content, config }: PageProps): Reac
       <main id="main">
         <div className="ss-container">
           <header className="ycc-page-head">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             <p className="lead">{inline(content.heroText)}</p>
           </header>
           <div className="ycc-duo ycc-contact-duo">

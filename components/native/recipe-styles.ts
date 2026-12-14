@@ -5,7 +5,8 @@
 // execute or cover the page are not allowed in it.
 export const recipeStyles: string = `:root{--background:#122A24;--surface:#1B3A32;--surface-alt:#16332B;--text:#EFF4EF;--text-quiet:#A9C3B7;--accent:#F2B33D;--on-accent:#241A05;--danger:#E8836B;--ok:#8FD6A0;--line:#6A8E77;--radius:14px;--radius-small:9px;--font-display:'Hanken Grotesk',system-ui,sans-serif;--font-body:'Hanken Grotesk',system-ui,sans-serif;color-scheme:dark}
 body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}
-h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-0.015em;line-height:1.15}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-0.015em;line-height:1.15;text-wrap:balance}
+p,li{text-wrap:pretty}
 a{color:var(--accent)}
 button.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-small);font-weight:700;min-height:48px;padding:0 28px}
 button.ss-primary:hover{background:#F6C25C}
@@ -82,7 +83,12 @@ main>.ss-container:not(:has(>.ss-lines,>.ss-full,>.ss-band)){inline-size:auto;ma
 .ycc-page-head{padding:44px 0 6px;display:grid;gap:12px}
 .ycc-page-head h1{margin:0;font-size:clamp(30px,4vw,40px)}
 .ycc-page-head h1.text-display{font-size:var(--step-5);line-height:1.15}
-.ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:62ch;margin:0;line-height:1.6}
+.ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:62ch;margin:0;line-height:1.6;text-wrap:balance}
+/* A lead's last line never hangs alone (page-order, 2026-12): the legal pages'
+   lede balances too, and the display scale lifts the flat h1s (A24/A27/A28). */
+.ycc-legal-lede{text-wrap:balance}
+.ss-hero-head h1{font-size:var(--step-5);line-height:1.1}
+.ycc-legal-head h1.text-display{font-size:var(--step-5);line-height:1.15}
 /* Pricing prose measure (design-floor prose-measure, 2026-12): the page-head lead's 62ch,
    the content line's 36em and the section leads' 880px cap set CJK text 34-44 characters
    a line; 54em (content line — the Faq answers carry their frame's 32px padding,
@@ -169,6 +175,20 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-boundary figcaption{grid-column:1 / -1;font-size:13px;color:var(--text-quiet);line-height:1.55;margin-top:10px}
 .ycc-boundary-edge{display:grid;place-items:center;color:var(--line);font-size:22px}
 @media (max-width:640px){.ycc-boundary{grid-template-columns:1fr}.ycc-boundary-edge{padding-block:4px}}
+/* A code-drawn flow figure (page-order visual anchor, 2026-12): the /about/
+   match→claim steps the prose describes, set beside it as the section's aside. */
+.ycc-flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid}
+.ycc-flow ol{list-style:none;margin:0;padding:0;counter-reset:flow}
+.ycc-flow li{counter-increment:flow;position:relative;display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:11px 0}
+.ycc-flow li+li{border-top:1px dashed var(--line)}
+.ycc-flow li::before{content:counter(flow);width:30px;height:30px;border-radius:50%;background:var(--surface-alt);color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:14px}
+.ycc-flow li strong{font-size:14.5px}
+.ycc-flow li span{grid-column:2;font-size:13.5px;color:var(--text-quiet);line-height:1.5}
+.ycc-flow figcaption{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--text-quiet);line-height:1.55}
+/* One measure for reading text (prose-measure, 2026-12): the kit's 80ch root
+   measure runs about 96 characters of this font a line; 70ch lands every
+   page's prose in the 45-90 range without page-local overrides. */
+main{--ss-measure:70ch}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 .ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet)}
 @media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
