@@ -20,34 +20,59 @@ import siteConfig from "./lib/site-config.json";
 // The tags lib/site-config.json may load (components/Analytics.tsx) and the
 // reporting endpoints they post measurements to. The script hosts come from
 // the shared allowlist (cspScriptSrcHosts), so a tag Shipsite adds to the
-// config is allowed here without a second list to keep in sync; the connect
-// hosts are GA4's collect endpoints, Plausible's event API (its own origin,
-// read from the config) and Cloudflare Web Analytics' ingest.
+// config is allowed here without a second list to keep in sync; the base
+// report hosts are GA4's collect endpoints, Cloudflare Web Analytics' ingest
+// and Plausible's event API (its own origin, read from the config).
+const plausibleOrigin = (() => {
+  const plausible = siteConfig?.analyticsTags?.plausible?.src;
+  if (typeof plausible === "string" && plausible) {
+    try {
+      const origin = new URL(plausible).origin;
+      if (origin.startsWith("https://")) return origin;
+    } catch {
+      // An unparseable address contributes no origin.
+    }
+  }
+  return null;
+})();
+
 const REPORT_HOSTS = (() => {
   const hosts = new Set([
     "https://*.google-analytics.com",
     "https://*.analytics.google.com",
     "https://cloudflareinsights.com",
   ]);
-  const plausible = siteConfig?.analyticsTags?.plausible?.src;
-  if (typeof plausible === "string" && plausible) {
-    try {
-      const origin = new URL(plausible).origin;
-      if (origin.startsWith("https://")) hosts.add(origin);
-    } catch {
-      // An unparseable address contributes no host.
-    }
-  }
+  if (plausibleOrigin) hosts.add(plausibleOrigin);
   return [...hosts].sort((left, right) => left.localeCompare(right, "en")).join(" ");
 })();
+
+// Every host the measurement tags load scripts from or report to, so a tag
+// in the config can never be blocked by CSP. Added on top of whatever the
+// directive already carries — existing sources are preserved, never replaced.
+const MEASUREMENT_HOSTS = Object.freeze([
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://*.googletagmanager.com",
+  "https://www.google.com",
+  "https://*.clarity.ms",
+  "https://cloudflareinsights.com",
+  "https://static.cloudflareinsights.com",
+]);
+
+function withMeasurementHosts(existingSources, extraHost = null) {
+  const sources = new Set(existingSources);
+  for (const host of MEASUREMENT_HOSTS) sources.add(host);
+  if (extraHost) sources.add(extraHost);
+  return [...sources].sort((left, right) => left.localeCompare(right, "en")).join(" ");
+}
 
 const CSP = [
   "default-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  `script-src 'self' 'unsafe-inline' ${cspScriptSrcHosts(siteConfig).join(" ")}`,
+  `script-src 'self' 'unsafe-inline' ${withMeasurementHosts(cspScriptSrcHosts(siteConfig), plausibleOrigin)}`,
   `img-src 'self' data: ${REPORT_HOSTS} https://static.cloudflareinsights.com`,
-  `connect-src 'self' ${REPORT_HOSTS}`,
+  `connect-src 'self' ${withMeasurementHosts(REPORT_HOSTS.split(" "), plausibleOrigin)}`,
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
