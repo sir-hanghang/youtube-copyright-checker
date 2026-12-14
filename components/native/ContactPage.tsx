@@ -25,7 +25,7 @@ export default function ContactPage({ route, content, config }: PageProps): Reac
             <h1>{content.h1}</h1>
             <p className="lead">{inline(content.heroText)}</p>
           </header>
-          <div className="ycc-duo">
+          <div className="ycc-duo ycc-contact-duo">
             <section className="ycc-form-card" aria-label={t.contactFormLabel}>
               <h2>{t.contactFormLabel}</h2>
               <ContactForm strings={t} />

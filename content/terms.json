@@ -41,6 +41,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Terms of Use",
+    "dateModified": "2026-12-12",
     "author": {
       "@type": "Organization",
       "name": "Youtube Copyright Checker"

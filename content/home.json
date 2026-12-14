@@ -2,7 +2,7 @@
   "title": "YouTube Copyright Checker – Check Your Music Before Upload",
   "description": "Answer a few questions about your track's licence and get a keep, replace or evidence-missing verdict before you upload. Free, runs in your browser, nothing is uploaded.",
   "h1": "YouTube Copyright Checker",
-  "heroText": "Answer a few questions about where your track came from, what its license terms allow, and how your video will be used. The checker runs in your browser on your own device, so your audio is never uploaded, and no sign-up is needed. You get a verdict — keep, evidence missing or replace — and for anything missing, a link to the source you still need.",
+  "heroText": "Check a track before it meets the upload button: the checker runs in your browser on your own device, so your audio is never uploaded, and no sign-up is needed. You get a verdict — keep, evidence missing or replace — and for anything missing, a link to the source you still need.",
   "ctas": [
     {
       "label": "Check a track now",
@@ -45,7 +45,7 @@
         },
         {
           "title": "Public domain recordings",
-          "body": "A song from the 1800s can still be under copyright as a 2019 recording of it, so your proof has to cover the recording you keep, not only the song. One way a recording enters the public domain is a [CC0 dedication](https://creativecommons.org/publicdomain/) by its rights holder."
+          "body": "A song from the 1800s can still be under copyright as a 2019 recording of it, so your proof has to cover the recording you keep, not only the song. One way a recording enters the public domain is a [CC0 dedication](https://creativecommons.org/publicdomain/) by its rights holder, and the [U.S. Copyright Office's FAQ](https://www.copyright.gov/help/faq/faq-general.html) explains how long a work stays protected."
         },
         {
           "title": "The YouTube Audio Library",

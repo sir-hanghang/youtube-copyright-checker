@@ -157,6 +157,18 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-example-figure img{width:100%;height:auto;border-radius:var(--radius,10px);border:1px solid var(--line)}
 .ycc-example-figure figcaption{font-size:13px;color:var(--text-quiet);line-height:1.5}
 .ycc-example-note{margin:12px 0 0;font-size:15px;line-height:1.6}
+/* The preflight's boundary, drawn (page-order visual anchor, 2026-12):
+   the document check stops where YouTube's own systems begin. */
+.ycc-boundary{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch}
+.ycc-boundary-col{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:10px;align-content:start}
+.ycc-boundary-col[data-edge]{background:transparent;border-style:dashed}
+.ycc-boundary-label{margin:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-quiet)}
+.ycc-boundary ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ycc-boundary li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.55}
+.ycc-boundary li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
+.ycc-boundary figcaption{grid-column:1 / -1;font-size:13px;color:var(--text-quiet);line-height:1.55;margin-top:10px}
+.ycc-boundary-edge{display:grid;place-items:center;color:var(--line);font-size:22px}
+@media (max-width:640px){.ycc-boundary{grid-template-columns:1fr}.ycc-boundary-edge{padding-block:4px}}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 .ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet)}
 @media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
@@ -168,10 +180,16 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-status{font-size:14.5px;margin:0;min-height:1.2em}
 .ycc-status[data-kind="ok"]{color:var(--ok)}
 .ycc-status[data-kind="error"]{color:var(--danger)}
+/* Contact (design-floor prose-measure, 2026-12): the duo's reading column
+   takes a real measure and its points read one to a line, so lines land in
+   the 45-75 characters the design floor sets. */
+.ycc-contact-duo{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+.ycc-contact-duo .ss-points[data-columns]{grid-template-columns:1fr}
 /* ---- Legal pages ---- */
 .ycc-legal-head{padding:44px 0 4px;display:grid;gap:12px;max-width:72ch}
 .ycc-legal-head h1{margin:0;font-size:clamp(28px,3.5vw,36px)}
-.ycc-legal-lede{font-size:17px;color:var(--text-quiet);line-height:1.65;margin:0}
+.ycc-legal-lede{font-size:17px;color:var(--text-quiet);line-height:1.65;margin:0;max-inline-size:62ch}
+.ycc-legal-body{max-inline-size:62ch}
 .ycc-legal-ctas{display:flex;gap:16px;flex-wrap:wrap;padding:10px 0 48px}
 .ycc-legal-list{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--text);font-size:15px;line-height:1.6}
 /* ---- 404 ---- */
@@ -201,6 +219,11 @@ textarea:hover{border-color:var(--accent)}
 /* FAQ hairlines: this design separates with space, not lines. */
 .ss-faq{border-block-start:0;gap:var(--space-xs-s,14px)}
 :where(.ss-faq-item){border-block-end:0}
+/* One measure for reading text and its leads across the page (page-order
+   measure check, 2026-12): section heads and leads join the prose at
+   --ss-measure instead of the leads' own 880px cap. */
+main .ss-head{max-inline-size:var(--ss-measure)}
+main .ss-head .lead{max-width:var(--ss-measure)}
 /* In-text links read as links without relying on colour alone. */
 main a:not([class]){text-decoration:underline;text-underline-offset:3px}
 `;

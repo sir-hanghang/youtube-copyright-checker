@@ -81,19 +81,36 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
         {limits ? (
           <Section id={limits.id} title={limits.title} lead={inline(limits.body)}>
             <Points items={(limits.items ?? []).map((item) => ({ title: item.title, text: inline(item.body) }))} />
+            <figure className="ycc-boundary">
+              <div className="ycc-boundary-col">
+                <p className="ycc-boundary-label">The document check</p>
+                <ul>
+                  <li>Your answers, on file</li>
+                  <li>The verdict with its evidence</li>
+                </ul>
+              </div>
+              <div className="ycc-boundary-edge" aria-hidden="true">→</div>
+              <div className="ycc-boundary-col" data-edge>
+                <p className="ycc-boundary-label">YouTube's own systems</p>
+                <ul>
+                  <li>Content ID's reference database</li>
+                  <li>The claim or strike decision</li>
+                </ul>
+              </div>
+              <figcaption>A document check, not a prediction: the preflight reads the papers; only YouTube's own systems decide.</figcaption>
+            </figure>
           </Section>
         ) : null}
 
         {content.faq?.length ? (
           <Section id="faq">
             <Faq items={content.faq} />
+            {route.lastModified ? (
+              <p className="ycc-updated">
+                Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+              </p>
+            ) : null}
           </Section>
-        ) : null}
-
-        {route.lastModified ? (
-          <p className="ycc-updated">
-            Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
-          </p>
         ) : null}
 
         {closing ? (

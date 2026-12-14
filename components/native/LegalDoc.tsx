@@ -22,6 +22,11 @@ export function LegalDoc({ route, content, config }: PageProps): ReactNode {
           <header className="ycc-legal-head">
             <h1>{content.h1}</h1>
             <p className="ycc-legal-lede">{inline(content.heroText)}</p>
+            {route.lastModified ? (
+              <p className="ycc-updated">
+                Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+              </p>
+            ) : null}
           </header>
           {(content.sections ?? []).map((section) => (
             <Section key={section.id} id={section.id} title={section.title}>
