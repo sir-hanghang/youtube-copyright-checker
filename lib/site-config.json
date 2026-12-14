@@ -1089,8 +1089,10 @@
     }
   ],
   "footerNote": "Youtube Copyright Checker is an independent site run by its owner, with no affiliation to YouTube or Google. Verdicts are a document preflight, not legal advice.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-XL3HTPJJB9",
+    "clarity": "zszrg4lo5d",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "youtubecopyrightchecker.com"
