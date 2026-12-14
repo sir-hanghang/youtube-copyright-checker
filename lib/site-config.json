@@ -1093,6 +1093,7 @@
   "analyticsTags": {
     "ga4": "G-XL3HTPJJB9",
     "clarity": "zszrg4lo5d",
+    "cloudflare": "c154139e7ad546ca993b93a4b3b8737c",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "youtubecopyrightchecker.com"
