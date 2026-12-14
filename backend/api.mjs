@@ -490,7 +490,8 @@ export async function handleApi(request, env, ctx) {
       return json({ status, plan: order.plan, paid: status !== "pending" });
     }
     const session = await currentSession(request, db);
-    if (!session) return json({ signed_in: false, plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null, plans: PLAN_CATALOG });
+    const starterReady = Boolean(paymentKey() && PRICE_FOR_TIER.starter && env.PAYMENT_INTRO_COUPON_ID && env.AUDD_API_TOKEN && db);
+    if (!session) return json({ signed_in: false, plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null, plans: PLAN_CATALOG }, 200, { "X-Starter-Ready": starterReady ? "1" : "0" });
     const plan = await planFor(env, db, session.user_id);
     return json({ signed_in: true, email: session.email, ...plan, plans: PLAN_CATALOG });
   }

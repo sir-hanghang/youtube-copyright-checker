@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { Faq, Plans, PlanCard, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DataTable } from "./DataTable";
-import { LadderColumn } from "./PlanLadder";
+import { LadderColumn, StarterEntry } from "./PlanLadder";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -39,13 +39,10 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
         <div className="ss-container">
           <header className="ycc-page-head">
             <h1 className="text-display">{content.h1}</h1>
-            <p className="lead">{inline(content.heroText)}</p>
-            <p className="ycc-ctas">
-              {/* The free check stays the primary action; the paid CTA
-                  anchors down to the rate card, whose column links check out. */}
-              <a className="button ss-primary" href={freeCta?.href ?? "/"}>{freeCta?.label}</a>
-              <a className="button ss-secondary" href={starterCta?.href ?? "#plans"}>{starterCta?.label}</a>
-            </p>
+            <StarterEntry enabled={config.publicSalesAllowed === true}
+              lead={content.heroText ?? ""} template={t.starterEntry}
+              freeLabel={freeCta?.label} freeHref={freeCta?.href ?? "/"}
+              label={starterCta?.label} />
           </header>
         </div>
 
