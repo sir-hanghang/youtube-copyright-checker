@@ -1,0 +1,48 @@
+{
+  "title": "About YouTube Copyright Checker: Why Music Still Matches",
+  "description": "Learn why licensed music can still match YouTube Content ID, what the free browser check tells you, and what to do with each verdict.",
+  "h1": "About YouTube Copyright Checker",
+  "heroText": "A music license tells you whether you have permission to use a track the way you intend. Audio recognition identifies the recording, not your rights to use it. That’s why licensed music can still match YouTube Content ID.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-the-check-works",
+      "title": "How the check works",
+      "body": "The free check uses your answers about the track, its license, and how you plan to use it to suggest a next step. Your answers are processed in your browser. The checker doesn’t upload or listen to audio, grant permission, or predict a copyright claim. This site is independent of YouTube."
+    },
+    {
+      "id": "credit-and-content-id",
+      "title": "What giving credit does",
+      "body": "Suppose a royalty-free track requires credit. Giving that credit exactly as the license specifies can satisfy that condition. It doesn’t change the recording or stop Content ID from matching it."
+    },
+    {
+      "id": "what-to-do-with-your-verdict",
+      "title": "What to do with your verdict",
+      "body": "",
+      "items": [
+        {
+          "title": "Keep",
+          "body": "Your answers support the intended use. Follow the terms, keep a copy of the license, and include any required credit."
+        },
+        {
+          "title": "Evidence missing",
+          "body": "Find the specific license term or proof the result flags, then run the check again."
+        },
+        {
+          "title": "Replace",
+          "body": "If the terms don’t clearly cover your intended use, confirm it with the licensor before proceeding or choose a track whose terms do cover it. If the license rules out your use, choose another track."
+        }
+      ]
+    },
+    {
+      "id": "how-a-match-becomes-a-claim",
+      "title": "How a match can become a claim",
+      "body": "YouTube Help’s [How Content ID works](https://support.google.com/youtube/answer/2797370) explains that YouTube compares uploads with reference files supplied by copyright owners. A match can trigger a Content ID claim, as [Learn about Content ID claims](https://support.google.com/youtube/answer/6013276) explains. The match itself doesn’t establish whether the uploader has permission."
+    },
+    {
+      "id": "before-you-publish",
+      "title": "Before you publish",
+      "body": "Last updated: {{lastUpdated}}. Review schedule: every 90 days.\n\nFor refund terms, see the [Refund Policy](/refund/).\n\nIf you’ve picked a track for your next video, [run the free checker](/) while there’s still time to verify the terms or swap the music."
+    }
+  ]
+}
