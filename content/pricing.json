@@ -2,7 +2,7 @@
   "title": "Pricing – Youtube Copyright Checker",
   "description": "Simple prices for Youtube Copyright Checker: a free on-device check, Starter and Studio scan plans, and scan packs that never expire. Cancel anytime.",
   "h1": "Pricing",
-  "heroText": "Youtube Copyright Checker pricing is simple: the licence checklist runs free on your own device, and a cloud scan that checks your track against music rights holders' sources is sold on the plans below.",
+  "heroText": "Run the licence checklist for free on your device. No uploads or cloud scans are included.",
   "ctas": [
     {
       "label": "Check a track free",
@@ -11,7 +11,7 @@
     },
     {
       "label": "Get Starter",
-      "href": "#plans",
+      "href": "/api/pay/checkout?plan=starter",
       "primary": true
     }
   ],
@@ -57,7 +57,7 @@
           "Free check",
           "Starter",
           "Studio",
-          "Scan packs"
+          "Scan\u00a0packs"
         ],
         "rows": [
           {

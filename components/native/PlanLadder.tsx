@@ -108,3 +108,39 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
     </article>
   );
 }
+
+// Only promote direct checkout when both billing and cloud scans are connected.
+export function StarterEntry({ enabled, lead, template, freeLabel, freeHref, label }: {
+  enabled: boolean; lead: string; template: string;
+  freeLabel?: string; freeHref: string; label?: string;
+}) {
+  const [terms, setTerms] = useState("");
+  const tier = "starter";
+  useEffect(() => {
+    if (!enabled) return;
+    const controller = new AbortController();
+    fetch("/api/pay/plan", { signal: controller.signal })
+      .then(response => response.ok && response.headers.get("X-Starter-Ready") === "1" ? response.json() : null)
+      .then(data => {
+        const plan = data?.plans?.[tier];
+        if (data?.signed_in !== false || plan?.plan !== tier ||
+            plan.scan_window !== "month" || !(plan.scan_allowance > 0) ||
+            !(plan.intro_price_usd > 0 && plan.price_usd > plan.intro_price_usd)) return;
+        const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2 });
+        setTerms(template.replace("{count}", String(plan.scan_allowance))
+          .replace("{intro}", usd.format(plan.intro_price_usd))
+          .replace("{regular}", usd.format(plan.price_usd).replace(/\.00$/, "")));
+      }).catch(() => { /* Keep the free path available offline. */ });
+    return () => controller.abort();
+  }, [enabled, template]);
+  return <>
+    <p className="lead">{lead}{terms && <> <span data-shipsite-paywall="" data-shipsite-moment="page"
+      data-shipsite-offer={offerId(tier)} data-product={tier}>{terms}</span></>}</p>
+    <p className="ycc-ctas">
+      <a className="button ss-primary" href={freeHref}>{freeLabel}</a>
+      {terms && <a className="button ss-secondary" href={`/api/pay/checkout?plan=${tier}`}
+        data-shipsite-checkout data-product={tier} data-shipsite-cta=""
+        data-shipsite-moment="page" data-shipsite-offer={offerId(tier)}>{label}</a>}
+    </p>
+  </>;
+}

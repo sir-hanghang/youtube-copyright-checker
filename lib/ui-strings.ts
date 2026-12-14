@@ -112,6 +112,7 @@ const primary = {
   colSubscription: "Subscription plans — scans reset each month",
   colPacks: "One-time scan packs — never expire",
   salesPausedNote: "Online sales are not open yet, so there is nothing to buy here. The checklist check runs complete and free meanwhile.",
+  starterEntry: "Starter includes {count} cloud scans/month. New customers pay {intro} for the first month, then {regular}/month.",
   checkoutPlanCta: "Choose this plan",
   checkoutPackCta: "Buy this pack",
   firstMonthNote: "first month for new customers, then the regular price",
