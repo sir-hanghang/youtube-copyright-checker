@@ -11,15 +11,13 @@ export default function NotFound() {
   // This route does not go through PageRenderer, which stamps the site's
   // recipe sheet into <head> — without it the ycc-notfound rules never load
   // and the page's text runs the container's full 1128px (2026-12 repair).
-  // Same contract as PageRenderer: link the cached file when its bytes are
-  // these bytes, else inline the exact text.
+  // The prebuild writes the hashed sheet under public/__shipsite/static/
+  // before next build, so the href always resolves; link it (authored code
+  // never inlines raw HTML — the build check refuses it).
   const recipeStylesHref = staticAssetHref(recipeStyles);
   return (
     <>
-      {recipeStyles ? (recipeStylesHref
-        ? <link rel="stylesheet" href={recipeStylesHref} />
-        : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />)
-        : null}
+      {recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : null}
       <main className="ss-container ycc-notfound">
       <p className="ycc-notfound-code">404</p>
       <h1>{t.notFoundTitle}</h1>

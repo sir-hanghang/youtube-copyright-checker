@@ -44,7 +44,7 @@ input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .ss-fields{display:grid;gap:15px}
 .ss-field-label{display:block;font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
 .ss-field select,.ss-field input{width:100%}
-.ycc-tool-note{font-size:13px;color:var(--text-quiet);margin:12px 0 0;line-height:1.5}
+.ycc-tool-note{font-size:13px;color:var(--text-quiet);margin:12px 0 0;line-height:1.5;max-width:var(--ss-measure)}
 .capability-actions .ss-primary{width:100%}
 .ycc-result-empty{color:var(--text-quiet);font-size:14.5px;line-height:1.65;margin:0}
 .ycc-verdict{animation:verdict-in .45s cubic-bezier(.3,0,.2,1) both;display:grid;gap:14px}
