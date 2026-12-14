@@ -65,7 +65,7 @@ input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .ycc-tool-foot{padding:12px var(--space-m) var(--space-m);border-top:1px solid var(--line);display:grid;gap:2px}
 .ycc-example{background:none;border:0;color:var(--text-quiet);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:24px;cursor:pointer;font-size:13.5px;text-align:left}
 .ycc-example:hover{color:var(--accent)}
-.ycc-example-credit{color:var(--text-quiet);font-size:13px;line-height:1.55;margin:0}
+.ycc-example-credit{color:var(--text-quiet);font-size:13px;line-height:1.55;margin:0;max-width:var(--ss-measure)}
 .ycc-example-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 /* ---- Shared page furniture ---- */
 /* A container that is a direct child of main sits on the page's feature line,
@@ -81,32 +81,33 @@ main>.ss-container:not(:has(>.ss-lines,>.ss-full,>.ss-band)){inline-size:auto;ma
 .ycc-legal .ss-section.ss-lines{display:block}
 .ycc-legal .ss-section>.ss-container{inline-size:100%;margin-inline:0}
 .ycc-page-head{padding:44px 0 6px;display:grid;gap:12px}
-.ycc-page-head h1{margin:0;font-size:clamp(30px,4vw,40px)}
+.ycc-page-head h1{margin:0;font-size:clamp(30px,4vw,40px);max-width:var(--ss-measure)}
 .ycc-page-head h1.text-display{font-size:var(--step-5);line-height:1.15}
-.ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:62ch;margin:0;line-height:1.6;text-wrap:balance}
+.ycc-page-head .lead{font-size:17px;color:var(--text-quiet);max-width:var(--ss-measure);margin:0;line-height:1.6;text-wrap:balance}
 /* A lead's last line never hangs alone (page-order, 2026-12): the legal pages'
    lede balances too, and the display scale lifts the flat h1s (A24/A27/A28). */
 .ycc-legal-lede{text-wrap:balance}
-.ss-hero-head h1{font-size:var(--step-5);line-height:1.1}
+.ss-hero-head h1{font-size:var(--step-5);line-height:1.1;max-width:var(--ss-measure)}
 .ycc-legal-head h1.text-display{font-size:var(--step-5);line-height:1.15}
-/* Pricing prose measure (design-floor prose-measure, 2026-12): the page-head lead's 62ch,
-   the content line's 36em and the section leads' 880px cap set CJK text 34-44 characters
-   a line; 54em (content line — the Faq answers carry their frame's 32px padding,
-   so the column must clear it to leave the text itself 52em) and 1040px (section leads, at their
-   22.5px step-2 size) keep every reading block in the 45-75 range. */
+/* Pricing prose measure (design-floor prose-measure, 2026-12): the page-head lead and
+   the section leads' --ss-lead cap set text wider than the body at the same edge;
+   54rem (content line — the Faq answers carry their frame's 32px padding,
+   so the column must clear it) keeps every reading block on the pricing page
+   at one shared right edge, in the 45-75 character range. rem, never em/ch:
+   those resolve against each element's own font-size (page-order, post-launch). */
 /* frame.css declares --ss-lines at :root, so var(--ss-measure) inside it is substituted
    there and a page-level --ss-measure alone never widens the grid's content track
-   (it stayed the root 80ch). Re-declaring --ss-lines on main lets the page's 54em in. */
-main[data-ycc-pricing]{--ss-measure:54em;--ss-lines:[full-start] minmax(var(--ss-gutter),1fr) [feature-start content-start] min(var(--ss-measure),100% - 2*var(--ss-gutter)) [content-end] minmax(0,calc(var(--ss-feature) - var(--ss-measure))) [feature-end] minmax(var(--ss-gutter),1fr) [full-end]}
-main[data-ycc-pricing] .ycc-page-head .lead{max-width:min(100%,52em)}
-main[data-ycc-pricing] .ss-head{max-inline-size:min(100%,1040px)}
-.ycc-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0}
+   (it stayed the root 80ch). Re-declaring --ss-lines on main lets the page's 54rem in. */
+main[data-ycc-pricing]{--ss-measure:54rem;--ss-lines:[full-start] minmax(var(--ss-gutter),1fr) [feature-start content-start] min(var(--ss-measure),100% - 2*var(--ss-gutter)) [content-end] minmax(0,calc(var(--ss-feature) - var(--ss-measure))) [feature-end] minmax(var(--ss-gutter),1fr) [full-end]}
+main[data-ycc-pricing] .ycc-page-head .lead{max-width:min(100%,54rem)}
+main[data-ycc-pricing] .ss-head{max-inline-size:min(100%,54rem)}
+.ycc-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0;max-width:var(--ss-measure)}
 a.button.ss-primary{display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);font-weight:700;min-height:48px;padding:0 24px;text-decoration:none}
 a.button.ss-primary:hover{background:#F6C25C}
 a.button.ss-primary:active{background:#DFA22C}
 a.button.ss-secondary{display:inline-flex;align-items:center;border:2px solid var(--line);color:var(--text);border-radius:var(--radius-small);min-height:48px;padding:0 22px;text-decoration:none;font-weight:700}
 a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
-.ycc-duo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start;grid-column:feature}
+.ycc-duo{display:grid;grid-template-columns:minmax(0,var(--ss-measure)) minmax(0,1fr);gap:28px;align-items:start;grid-column:feature}
 /* Sections inside the duo read from the duo's own columns: the kit places a
    Section on the page's lines, and inside a column that re-insets its text one
    gutter off the shared page edge. */
@@ -157,7 +158,7 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}
 .ycc-plan-body{margin:0;font-size:16px;color:var(--text-quiet);line-height:1.6}
-.ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet)}
+.ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet);max-width:var(--ss-measure)}
 .ycc-manage a{font-weight:700}
 .ycc-example-figure{margin:0;display:grid;gap:8px}
 .ycc-example-figure img{width:100%;height:auto;border-radius:var(--radius,10px);border:1px solid var(--line)}
@@ -186,11 +187,17 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-flow li span{grid-column:2;font-size:13.5px;color:var(--text-quiet);line-height:1.5}
 .ycc-flow figcaption{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--text-quiet);line-height:1.55}
 /* One measure for reading text (prose-measure, 2026-12): the kit's 80ch root
-   measure runs about 96 characters of this font a line; 70ch lands every
-   page's prose in the 45-90 range without page-local overrides. */
-main{--ss-measure:70ch}
+   measure runs about 96 characters of this font a line; 44rem (= the old 70ch)
+   lands every page's prose in the 45-90 range without page-local overrides.
+   rem, not ch or em: ch and em resolve against each element's own font-size,
+   which set headings, leads and body text to three different right edges
+   (page-order, post-launch). One measure, one edge. */
+main{--ss-measure:44rem}
+/* Headings take the same measure (page-order, post-launch): the kit's
+   --ss-lead (880px) left section headings wider than the text under them. */
+.ss-head{max-inline-size:var(--ss-measure)}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
-.ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet)}
+.ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet);max-width:var(--ss-measure)}
 @media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
 /* ---- Contact ---- */
 .ycc-form-card{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
@@ -206,14 +213,14 @@ main{--ss-measure:70ch}
 .ycc-contact-duo{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
 .ycc-contact-duo .ss-points[data-columns]{grid-template-columns:1fr}
 /* ---- Legal pages ---- */
-.ycc-legal-head{padding:44px 0 4px;display:grid;gap:12px;max-width:72ch}
+.ycc-legal-head{padding:44px 0 4px;display:grid;gap:12px;max-width:var(--ss-measure)}
 .ycc-legal-head h1{margin:0;font-size:clamp(28px,3.5vw,36px)}
-.ycc-legal-lede{font-size:17px;color:var(--text-quiet);line-height:1.65;margin:0;max-inline-size:62ch}
-.ycc-legal-body{max-inline-size:62ch}
-.ycc-legal-ctas{display:flex;gap:16px;flex-wrap:wrap;padding:10px 0 48px}
+.ycc-legal-lede{font-size:17px;color:var(--text-quiet);line-height:1.65;margin:0;max-inline-size:var(--ss-measure)}
+.ycc-legal-body{max-inline-size:var(--ss-measure)}
+.ycc-legal-ctas{display:flex;gap:16px;flex-wrap:wrap;padding:10px 0 48px;max-width:var(--ss-measure)}
 .ycc-legal-list{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--text);font-size:15px;line-height:1.6}
 /* ---- 404 ---- */
-.ycc-notfound{padding:110px 24px;display:grid;gap:14px;justify-items:start;max-width:72ch;margin:0 auto}
+.ycc-notfound{padding:110px 24px;display:grid;gap:14px;justify-items:start;max-width:var(--ss-measure);margin:0 auto}
 .ycc-notfound-code{font-size:56px;font-weight:800;color:var(--accent);margin:0;font-family:var(--font-display)}
 .ycc-notfound h1{margin:0;font-size:30px}
 .ycc-notfound-small{color:var(--text-quiet);font-size:13.5px}
