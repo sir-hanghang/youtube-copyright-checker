@@ -221,6 +221,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-14",
       "canonical": "/about/"
+    },
+    {
+      "path": "/check-music-before-upload/",
+      "contentKey": "check-music-before-upload",
+      "role": "guide",
+      "title": "Check Music Before You Upload to YouTube: Pre-Upload Guide",
+      "description": "A quick pre-upload music copyright check for YouTube: why it matters, how to verify a track's license, and what to do if your music gets claimed.",
+      "index": true,
+      "navLabel": "Pre-Upload Guide",
+      "lastModified": "2026-12-15",
+      "canonical": "/check-music-before-upload/"
     }
   ],
   "nav": [
@@ -1059,6 +1070,10 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "Pre-Upload Guide",
+          "href": "/check-music-before-upload/"
         }
       ]
     },
