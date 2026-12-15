@@ -14,11 +14,11 @@
     {
       "id": "why-check-before-upload",
       "title": "Why check before you upload",
-      "body": "Copyright problems on YouTube surface after publish. A Content ID claim or a copyright strike arrives once the video is live — which is exactly when your music is the most expensive thing to change: re-edit, re-export, re-upload, and the video loses its early momentum. Checking the track while it is still a candidate turns that from a crisis into a five-minute decision.",
+      "body": "Copyright problems on YouTube surface after publish. A Content ID claim or a copyright strike arrives once the video is live — which is exactly when your music is the most expensive thing to change: re-edit, re-export, re-upload, and the video loses its early momentum. Checking the track while it is still a candidate turns that from a crisis into a five-minute decision. To check music before you upload is to make that call while a swap is still cheap; after publish, the only moves left are a dispute or a re-edit.",
       "items": [
         {
           "title": "A claim is not a strike",
-          "body": "A Content ID claim means the system matched your audio to a rights holder's catalog; it usually affects monetization, not your channel. A copyright strike is a legal complaint against your video; repeated strikes can remove your channel. Knowing which one you are preventing changes what you fix — most music swaps are about keeping revenue and avoiding rework, and this guide is about that, not about legal advice."
+          "body": "A [Content ID claim](https://support.google.com/youtube/answer/6013276) means the system matched your audio to a rights holder's catalog; it usually affects monetization, not your channel. A [copyright strike](https://support.google.com/youtube/answer/2814000) is a legal complaint against your video; repeated strikes can remove your channel. Knowing which one you are preventing changes what you fix — most music swaps are about keeping revenue and avoiding rework, and this guide is about that, not about legal advice."
         }
       ]
     },
@@ -35,16 +35,27 @@
           "title": "What it cannot do",
           "body": "It cannot predict how YouTube or Content ID will treat your video — only YouTube's own systems make that call. It also does not replace a proper sync license: if a track needs one, no checker grants it for you. Nothing on this page is legal advice."
         }
-      ]
+      ],
+      "diagram": {
+        "caption": "The check reads the evidence you can produce; the match and the claim stay YouTube's call.",
+        "left": {
+          "label": "What the check settles",
+          "points": ["Where the track came from, on file", "What its license terms cover", "The verdict: keep it, or name the missing proof"]
+        },
+        "right": {
+          "label": "What only YouTube decides",
+          "points": ["Content ID's reference match", "The claim or the strike"]
+        }
+      }
     },
     {
       "id": "pre-upload-licensing-checklist",
       "title": "The pre-upload licensing checklist",
-      "body": "Work through these four steps for every candidate track, before the edit locks. Each one ends at a source you can open and keep.",
+      "body": "Work through these four steps to check music before you upload — for every candidate track, before the edit locks. Each one ends at a source you can open and keep.",
       "items": [
         {
           "title": "1. Find the license terms",
-          "body": "Identify what kind of license the track carries — royalty-free, public domain, Creative Commons, or a stock music license — and locate the actual terms document, not just a marketing page that says “free”. YouTube's copyright help pages and Creative Commons' license summaries are the reference points for what each term means."
+          "body": "Identify what kind of license the track carries — royalty-free, public domain, Creative Commons, or a stock music license — and locate the actual terms document, not just a marketing page that says “free”. YouTube's copyright help pages and [Creative Commons' license summaries](https://creativecommons.org/share-your-work/cclicenses/) are the reference points for what each term means."
         },
         {
           "title": "2. Check the attribution requirement",
@@ -58,12 +69,23 @@
           "title": "4. Note the rights holders",
           "body": "Write down who owns the composition and who owns the recording — a publisher and a label, or the artist directly. These names are what you cite if a claim ever needs answering, and what you hand to a client who asks “is this music cleared?”"
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the common license wordings actually promise",
+        "columns": ["License wording", "What it usually means", "Confirm before you commit"],
+        "rows": [
+          { "cells": ["Royalty-free", "No per-use fee; the written terms still apply", "That your use — monetized, client, commercial — is one the terms name"] },
+          { "cells": ["Public domain", "No rights holder left to clear", "That the status is documented somewhere, not assumed"] },
+          { "cells": ["Creative Commons", "Reuse allowed under the license's conditions", "The exact attribution wording, and where you can place it"] },
+          { "cells": ["Stock music license", "The uses listed in the license document", "That your platform and monetization are on that list"] },
+          { "cells": ["Free to listen", "A listening right, not a video right", "A separate sync license before it scores a video"] }
+        ]
+      }
     },
     {
       "id": "run-the-free-precheck",
       "title": "Run the free precheck",
-      "body": "The checker on the homepage runs this classification for you, in the browser, without uploading your audio. You answer where the track came from and what you will use it for, and it returns a verdict in one of three shapes: keep the track, a named piece of proof that is missing, or where to go confirm. Paste the track and run the precheck instantly.",
+      "body": "The checker on the homepage is the quickest way to check music before you upload: it runs this classification in the browser, without uploading your audio. You answer where the track came from and what you will use it for, and it returns a verdict in one of three shapes: keep the track, a named piece of proof that is missing, or where to go confirm. Paste the track and run the precheck instantly.",
       "items": [
         {
           "title": "What “free” means here",
@@ -86,7 +108,7 @@
         },
         {
           "title": "Where this guide stops",
-          "body": "This page covers claim prevention and proof. Filing disputes or takedown workflows are a different process with a different burden — YouTube's own support pages handle those."
+          "body": "This page covers claim prevention and proof. Filing disputes or takedown workflows are a different process with a different burden — [YouTube's own support pages](https://support.google.com/youtube/answer/2797466) handle those."
         }
       ]
     }
@@ -94,7 +116,7 @@
   "faq": [
     {
       "question": "When should I re-check a track I have already cleared?",
-      "answer": "Every time something on the right side of the equation changes: a new track, a new client, or a new use. A license that covered your own monetized video may not cover work you deliver to a client, so the check travels with the track, not with the video."
+      "answer": "Every time something on the right side of the equation changes: a new track, a new client, or a new use. A license that covered your own monetized video may not cover work you deliver to a client, so the check travels with the track, not with the video. Checking music before you upload only pays off as a habit: re-run it whenever the use changes."
     },
     {
       "question": "I only have the link to a video that is already up — can this check it?",

@@ -2,6 +2,7 @@
 // set in the site's shared sections (the same family as the About page), with the
 // page's call to action at the end of its own section and the FAQ below.
 import { Faq, Points, Section, inline } from "../Layout";
+import { DataTable } from "./DataTable";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import guide from "../../content/check-music-before-upload.json";
 import type { NativeRouteProps } from "./registry";
@@ -22,7 +23,7 @@ export default function CheckMusicGuidePage({ route, config }: NativeRouteProps)
             ) : null}
           </header>
         </div>
-        {guide.sections.map(({ id, title, body, items }) => (
+        {guide.sections.map(({ id, title, body, items, table, diagram }) => (
           <Section key={id} id={id} title={title}>
             {body
               ? body.split("\n\n").map((paragraph) => (
@@ -30,6 +31,29 @@ export default function CheckMusicGuidePage({ route, config }: NativeRouteProps)
                 ))
               : null}
             {items ? <Points items={items.map((item) => ({ title: item.title, text: item.body }))} /> : null}
+            {diagram ? (
+              <figure className="ycc-boundary">
+                <div className="ycc-boundary-col">
+                  <p className="ycc-boundary-label">{diagram.left.label}</p>
+                  <ul>
+                    {diagram.left.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="ycc-boundary-edge" aria-hidden="true">→</div>
+                <div className="ycc-boundary-col" data-edge>
+                  <p className="ycc-boundary-label">{diagram.right.label}</p>
+                  <ul>
+                    {diagram.right.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </div>
+                <figcaption>{diagram.caption}</figcaption>
+              </figure>
+            ) : null}
+            {table ? <DataTable table={table} /> : null}
             {id === "run-the-free-precheck" && guide.ctas?.length ? (
               <p className="ycc-legal-ctas">
                 {guide.ctas.map((cta) => (
