@@ -110,7 +110,6 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-duo .ss-section.ss-lines{display:block}
 .ycc-duo .ss-section>.ss-container{inline-size:100%;margin-inline:0}
 .ycc-sticky{position:sticky;top:84px}
-@media (max-width:960px){.ycc-duo{grid-template-columns:1fr}.ycc-sticky{position:static}}
 .ss-scroll table{width:100%;border-collapse:collapse;font-size:14px}
 .ss-scroll th,.ss-scroll td{padding:10px 12px;text-align:left;vertical-align:top}
 .ss-scroll th{color:var(--text-quiet);font-weight:700;font-size:13px;min-width:8rem}
@@ -176,11 +175,14 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid}
 .ycc-flow ol{list-style:none;margin:0;padding:0;counter-reset:flow}
 .ycc-flow li{counter-increment:flow;position:relative;display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:11px 0}
-.ycc-flow li+li{border-top:1px dashed var(--line)}
+/* Space, not a rule, between the steps (taste, post-launch: hairlines are
+   kept for real tables and form fields only; the 22px padding separates). */
 .ycc-flow li::before{content:counter(flow);width:30px;height:30px;border-radius:50%;background:var(--surface-alt);color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:14px}
 .ycc-flow li strong{font-size:14.5px}
 .ycc-flow li span{grid-column:2;font-size:13.5px;color:var(--text-quiet);line-height:1.5}
-.ycc-flow figcaption{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--text-quiet);line-height:1.55}
+/* Space, not a rule: this design separates with margin alone (taste, post-launch:
+   hairlines are kept for real tables and form fields only). */
+.ycc-flow figcaption{margin:24px 0 0;font-size:13px;color:var(--text-quiet);line-height:1.55}
 /* One measure for reading text (prose-measure, 2026-12): the kit's 80ch root
    measure runs about 96 characters of this font a line; 44rem (= the old 70ch)
    lands every page's prose in the 45-90 range without page-local overrides.
@@ -207,6 +209,7 @@ main{--ss-measure:44rem}
    the 45-75 characters the design floor sets. */
 .ycc-contact-duo{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
 .ycc-contact-duo .ss-points[data-columns]{grid-template-columns:1fr}
+@media (max-width:960px){.ycc-duo,.ycc-contact-duo{grid-template-columns:1fr}.ycc-sticky{position:static}}
 /* ---- Legal pages ---- */
 .ycc-legal-head{padding:44px 0 4px;display:grid;gap:12px;max-width:var(--ss-measure)}
 .ycc-legal-head h1{margin:0;font-size:clamp(28px,3.5vw,36px)}

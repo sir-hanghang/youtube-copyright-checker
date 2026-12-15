@@ -48,10 +48,11 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
     return () => document.removeEventListener("change", onPeriod);
   }, [rows, tier]);
   return (
-    <article className="ycc-plan-col" aria-label={label} data-featured={featured || undefined}>
-      {/* Expose selection changes so the platform watcher rescans CSS-switched prices. */}
-      <div role="radiogroup" aria-label={label} data-state={tier}>
-        {rows.map((row) => {
+    // The column is itself the group (one wrapping layer less, post-launch):
+    // role, label and state sit on the article, the rows are its direct children.
+    <article className="ycc-plan-col" role="radiogroup" aria-label={label} data-state={tier} data-featured={featured || undefined}>
+      {/* data-state exposes selection changes so the platform watcher rescans CSS-switched prices. */}
+      {rows.map((row) => {
           const selected = row.product === tier;
           return (
             <div
@@ -92,7 +93,6 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
             </div>
           );
         })}
-      </div>
       {tail}
       <a
         className="button ss-primary ycc-checkout-cta"
