@@ -1,4 +1,4 @@
-// The pricing page: the rate card. Three columns — the free check, the
+// The pricing page: the rate card. Three columns, the free check, the
 // subscription plans (monthly / yearly toggle), the one-time scan packs —
 // then the comparison table and the billing questions.
 //
@@ -6,7 +6,7 @@
 // checkout link (data-shipsite-checkout) and the selected row
 // (data-shipsite-plan-option) names the tier it charges; the monthly/yearly
 // toggle switches the subscription column between the two sets of rows for
-// real — only the active period's rows are reachable plans, and the column's
+// real, only the active period's rows are reachable plans, and the column's
 // label and checkout link carry that period.
 import type { ReactNode } from "react";
 import { Faq, Plans, PlanCard, Section, inline } from "../Layout";
@@ -116,7 +116,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     ctaLabel={t.checkoutPackCta}
                     defaultTier="pack-5"
                     rows={[
-                      { product: "pack-5", title: "5 scans", priceBig: "$5", priceNote: `one-time — $1.00 ${t.perScanNote}` },
+                      { product: "pack-5", title: "5 scans", priceBig: "$5", priceNote: `one-time: $1.00 ${t.perScanNote}` },
                       { product: "pack-25", title: "25 scans", priceBig: "$20", priceNote: `$0.80 ${t.perScanNote}` },
                     ]}
                     tail={<p className="ycc-plan-body">{packs?.body}</p>}
@@ -134,7 +134,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
               <p className="ycc-manage">
                 Already have a subscription?{" "}
                 <a href="/api/pay/portal" data-shipsite-billing-portal="true">Manage your subscription</a>
-                {" "}— cancel or change your plan any time in the billing portal.
+                {" "}, cancel or change your plan any time in the billing portal.
               </p>
             </Section>
           ) : null}

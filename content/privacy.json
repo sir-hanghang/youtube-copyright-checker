@@ -94,7 +94,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "The checker never asks for a file, so the free check has no upload step: nothing of yours is uploaded, processed on a server or stored anywhere. If a paid cloud scan is introduced, it will send only a short clip of the track's audio, forwarded to the recognition service and discarded once the scan answers — the audio is never written to this site's own storage. This policy is updated before any such feature goes live."
+      "body": "The checker never asks for a file, so the free check has no upload step: nothing of yours is uploaded, processed on a server or stored anywhere. If a paid cloud scan is introduced, it will send only a short clip of the track's audio, forwarded to the recognition service and discarded once the scan answers. The audio is never written to this site's own storage. This policy is updated before any such feature goes live."
     }
   ],
   "schema": {

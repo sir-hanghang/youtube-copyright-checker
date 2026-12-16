@@ -62,7 +62,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
                   <figcaption>The whole job on one desk: the video project, the track, and the licence document on file.</figcaption>
                 </figure>
                 <p className="ycc-example-note">
-                  The verdict names the one missing item — here, the receipt — so the fix is a single errand, not a research project.
+                  The verdict names the one missing item, here the receipt, so the fix is a single errand, not a research project.
                 </p>
               </>
             }

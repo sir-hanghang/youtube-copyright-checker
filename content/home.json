@@ -2,7 +2,7 @@
   "title": "YouTube Copyright Checker – Check Your Music Before Upload",
   "description": "Answer a few questions about your track's licence and get a keep, replace or evidence-missing verdict before you upload. Free, runs in your browser, nothing is uploaded.",
   "h1": "YouTube Copyright Checker",
-  "heroText": "Check a track before it meets the upload button: the checker runs in your browser on your own device, so your audio is never uploaded, and no sign-up is needed. You get a verdict — keep, evidence missing or replace — and for anything missing, a link to the source you still need.",
+  "heroText": "Check a track before it meets the upload button: the checker runs in your browser on your own device, so your audio is never uploaded, and no sign-up is needed. You get a verdict (keep, evidence missing or replace) and for anything missing, a link to the source you still need.",
   "ctas": [
     {
       "label": "Check a track now",
@@ -18,11 +18,11 @@
       "steps": [
         {
           "title": "Answer the source questions",
-          "body": "You answer where the track came from, whether written license terms came with it, and whether the video will be monetized and public — commercial use narrows what many licenses allow."
+          "body": "You answer where the track came from, whether written license terms came with it, and whether the video will be monetized and public, commercial use narrows what many licenses allow."
         },
         {
           "title": "The tool matches your answers to the license terms",
-          "body": "Each kind of source needs different paperwork — a purchase receipt, a written attribution, a signed permission — and the checker compares what you have against what your answers require, item by item."
+          "body": "Each kind of source needs different paperwork (a purchase receipt, a written attribution, a signed permission) and the checker compares what you have against what your answers require, item by item."
         },
         {
           "title": "Get a classified verdict",
@@ -190,7 +190,7 @@
     },
     {
       "question": "Is my audio uploaded when I use the free check?",
-      "answer": "No — and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the [privacy policy](/privacy/)."
+      "answer": "No, and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the [privacy policy](/privacy/)."
     },
     {
       "question": "What does the paid scan do that the preflight cannot?",
@@ -260,7 +260,7 @@
             "name": "Is my audio uploaded when I use the free check?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No — and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the privacy policy."
+              "text": "No, and the free check never asks for your audio in the first place. It works from your answers about the track's source and license, in your browser, so nothing about your track or your answers is sent anywhere. The paid cloud scan is the only step that sends anything to the site's server, because identifying a recording needs a catalogue lookup. Details are in the privacy policy."
             }
           },
           {

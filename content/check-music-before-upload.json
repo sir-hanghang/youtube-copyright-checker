@@ -2,7 +2,7 @@
   "title": "Check Music Before You Upload to YouTube: Pre-Upload Guide",
   "description": "A quick pre-upload music copyright check for YouTube: why it matters, how to verify a track's license, and what to do if your music gets claimed.",
   "h1": "Check Music Before You Upload to YouTube",
-  "heroText": "You already picked the track. This guide shows you how to clear it before it lands in the timeline — so a license question never costs you a finished video.",
+  "heroText": "You already picked the track. This guide shows you how to clear it before it lands in the timeline, so a license question never costs you a finished video.",
   "ctas": [
     {
       "label": "Run the free precheck",
@@ -14,11 +14,11 @@
     {
       "id": "why-check-before-upload",
       "title": "Why check before you upload",
-      "body": "Copyright problems on YouTube surface after publish. A Content ID claim or a copyright strike arrives once the video is live — which is exactly when your music is the most expensive thing to change: re-edit, re-export, re-upload, and the video loses its early momentum. Checking the track while it is still a candidate turns that from a crisis into a five-minute decision. To check music before you upload is to make that call while a swap is still cheap; after publish, the only moves left are a dispute or a re-edit.",
+      "body": "Copyright problems on YouTube surface after publish. A Content ID claim or a copyright strike arrives once the video is live, which is exactly when your music is the most expensive thing to change: re-edit, re-export, re-upload, and the video loses its early momentum. Checking the track while it is still a candidate turns that from a crisis into a five-minute decision. To check music before you upload is to make that call while a swap is still cheap; after publish, the only moves left are a dispute or a re-edit.",
       "items": [
         {
           "title": "A claim is not a strike",
-          "body": "A [Content ID claim](https://support.google.com/youtube/answer/6013276) means the system matched your audio to a rights holder's catalog; it usually affects monetization, not your channel. A [copyright strike](https://support.google.com/youtube/answer/2814000) is a legal complaint against your video; repeated strikes can remove your channel. Knowing which one you are preventing changes what you fix — most music swaps are about keeping revenue and avoiding rework, and this guide is about that, not about legal advice."
+          "body": "A [Content ID claim](https://support.google.com/youtube/answer/6013276) means the system matched your audio to a rights holder's catalog; it usually affects monetization, not your channel. A [copyright strike](https://support.google.com/youtube/answer/2814000) is a legal complaint against your video; repeated strikes can remove your channel. Knowing which one you are preventing changes what you fix: most music swaps are about keeping revenue and avoiding rework, and this guide is about that, not about legal advice."
         }
       ]
     },
@@ -29,11 +29,11 @@
       "items": [
         {
           "title": "What it can do",
-          "body": "Sort your license evidence into a clear verdict — keep the track, or a specific piece of proof that is missing, or a place to go confirm — so you know the next step instead of guessing."
+          "body": "Sort your license evidence into a clear verdict: keep the track, or a specific piece of proof that is missing, or a place to go confirm, so you know the next step instead of guessing."
         },
         {
           "title": "What it cannot do",
-          "body": "It cannot predict how YouTube or Content ID will treat your video — only YouTube's own systems make that call. It also does not replace a proper sync license: if a track needs one, no checker grants it for you. Nothing on this page is legal advice."
+          "body": "It cannot predict how YouTube or Content ID will treat your video. Only YouTube's own systems make that call. It also does not replace a proper sync license: if a track needs one, no checker grants it for you. Nothing on this page is legal advice."
         }
       ],
       "diagram": {
@@ -51,11 +51,11 @@
     {
       "id": "pre-upload-licensing-checklist",
       "title": "The pre-upload licensing checklist",
-      "body": "Work through these four steps to check music before you upload — for every candidate track, before the edit locks. Each one ends at a source you can open and keep.",
+      "body": "Work through these four steps to check music before you upload, for every candidate track, before the edit locks. Each one ends at a source you can open and keep.",
       "items": [
         {
           "title": "1. Find the license terms",
-          "body": "Identify what kind of license the track carries — royalty-free, public domain, Creative Commons, or a stock music license — and locate the actual terms document, not just a marketing page that says “free”. YouTube's copyright help pages and [Creative Commons' license summaries](https://creativecommons.org/share-your-work/cclicenses/) are the reference points for what each term means."
+          "body": "Identify what kind of license the track carries (royalty-free, public domain, Creative Commons, or a stock music license) and locate the actual terms document, not just a marketing page that says “free”. YouTube's copyright help pages and [Creative Commons' license summaries](https://creativecommons.org/share-your-work/cclicenses/) are the reference points for what each term means."
         },
         {
           "title": "2. Check the attribution requirement",
@@ -67,14 +67,14 @@
         },
         {
           "title": "4. Note the rights holders",
-          "body": "Write down who owns the composition and who owns the recording — a publisher and a label, or the artist directly. These names are what you cite if a claim ever needs answering, and what you hand to a client who asks “is this music cleared?”"
+          "body": "Write down who owns the composition and who owns the recording: a publisher and a label, or the artist directly. These names are what you cite if a claim ever needs answering, and what you hand to a client who asks “is this music cleared?”"
         }
       ],
       "table": {
         "caption": "What the common license wordings actually promise",
         "columns": ["License wording", "What it usually means", "Confirm before you commit"],
         "rows": [
-          { "cells": ["Royalty-free", "No per-use fee; the written terms still apply", "That your use — monetized, client, commercial — is one the terms name"] },
+          { "cells": ["Royalty-free", "No per-use fee; the written terms still apply", "That your use (monetized, client, commercial) is one the terms name"] },
           { "cells": ["Public domain", "No rights holder left to clear", "That the status is documented somewhere, not assumed"] },
           { "cells": ["Creative Commons", "Reuse allowed under the license's conditions", "The exact attribution wording, and where you can place it"] },
           { "cells": ["Stock music license", "The uses listed in the license document", "That your platform and monetization are on that list"] },
@@ -89,7 +89,7 @@
       "items": [
         {
           "title": "What “free” means here",
-          "body": "The free precheck is a licensing classification, not song recognition — it does not listen to your audio and identify it. If you need the actual recording identified by name, that is what the paid cloud scan lane is for."
+          "body": "The free precheck is a licensing classification, not song recognition. It does not listen to your audio and identify it. If you need the actual recording identified by name, that is what the paid cloud scan lane is for."
         }
       ],
       "table": {
@@ -103,19 +103,19 @@
     {
       "id": "if-a-track-gets-claimed",
       "title": "If a track still gets claimed",
-      "body": "A claim after publish does not mean the pre-upload work was wasted — it means the decision is now made with more information. You have two moves, and the cheaper one is usually still the music decision.",
+      "body": "A claim after publish does not mean the pre-upload work was wasted. It means the decision is now made with more information. You have two moves, and the cheaper one is usually still the music decision.",
       "items": [
         {
           "title": "Gather your proof",
           "body": "Collect everything step four of the checklist produced: receipts, the license terms, the stock music license, the rights holders. If the claim is a mismatch with a track you genuinely licensed, this file is what makes that visible."
         },
         {
-          "title": "Keep or swap — decide while it is cheap",
+          "title": "Keep or swap: decide while it is cheap",
           "body": "If the claim only affects monetization and the track is core to the edit, keeping it with proper attribution may be the right call. If the claim threatens more than that, swapping the music before the video has accumulated value costs far less than reworking it later."
         },
         {
           "title": "Where this guide stops",
-          "body": "This page covers claim prevention and proof. Filing disputes or takedown workflows are a different process with a different burden — [YouTube's own support pages](https://support.google.com/youtube/answer/2797466) handle those."
+          "body": "This page covers claim prevention and proof. Filing disputes or takedown workflows are a different process with a different burden: [YouTube's own support pages](https://support.google.com/youtube/answer/2797466) handle those."
         }
       ]
     }
@@ -126,15 +126,15 @@
       "answer": "Every time something on the right side of the equation changes: a new track, a new client, or a new use. A license that covered your own monetized video may not cover work you deliver to a client, so the check travels with the track, not with the video. Checking music before you upload only pays off as a habit: re-run it whenever the use changes."
     },
     {
-      "question": "I only have the link to a video that is already up — can this check it?",
+      "question": "I only have the link to a video that is already up: can this check it?",
       "answer": "No. The checker works on tracks before upload, not on published video links. Claims on an already-published video are only visible to its uploader in YouTube Studio."
     },
     {
       "question": "What does the paid cloud scan add over the free precheck?",
-      "answer": "The free precheck classifies your license evidence; the paid scans are real audio recognition — they identify the recording by name and give you a saved report. Scan credits are sold on the pricing page, and if a scan fails on our side we refund or replace it under our [refund policy](/refund/)."
+      "answer": "The free precheck classifies your license evidence; the paid scans are real audio recognition: they identify the recording by name and give you a saved report. Scan credits are sold on the pricing page, and if a scan fails on our side we refund or replace it under our [refund policy](/refund/)."
     },
     {
-      "question": "My edit uses many short tracks — do I check each one?",
+      "question": "My edit uses many short tracks: do I check each one?",
       "answer": "Yes. Content ID matches fragments as well as full songs, so a ten-second sting under your intro needs the same license evidence as the opening theme. Run the precheck once per track while they are still candidates."
     }
   ],

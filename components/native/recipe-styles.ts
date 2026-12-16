@@ -46,14 +46,14 @@ input[type=checkbox]{accent-color:var(--accent);width:20px;height:20px}
 .ss-field select,.ss-field input{width:100%}
 .ycc-tool-note{font-size:13px;color:var(--text-quiet);margin:12px 0 0;line-height:1.5;max-width:var(--ss-measure)}
 .capability-actions .ss-primary{width:100%}
-.ycc-result-empty{color:var(--text-quiet);font-size:14.5px;line-height:1.65;margin:0}
+.ycc-result-empty{color:var(--text-quiet);font-size:16px;line-height:1.65;margin:0}
 .ycc-verdict{animation:verdict-in .45s cubic-bezier(.3,0,.2,1) both;display:grid;gap:14px}
 .ycc-echo{font-size:13px;color:var(--text-quiet);margin:0}
 .ycc-verdict-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ycc-why{margin:0;font-size:15.5px;line-height:1.6}
 .ycc-list-title{font-size:13.5px;font-weight:700;color:var(--text-quiet);margin:0}
 .ycc-lines,.ycc-onfile{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.ycc-lines li{position:relative;padding-left:27px;font-size:14.5px;line-height:1.55}
+.ycc-lines li{position:relative;padding-left:27px;font-size:16px;line-height:1.55}
 .ycc-lines li::before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;border:2px solid var(--line);border-radius:4px}
 .ycc-onfile li{position:relative;padding-left:24px;font-size:13.5px;color:var(--text-quiet);line-height:1.5}
 .ycc-onfile li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
@@ -136,7 +136,7 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-beats strong{display:block;margin-bottom:3px}
 .ss-cards .ycc-card{background:var(--surface);border-radius:var(--radius);padding:22px;display:grid;gap:8px;align-content:start}
 .ycc-card h3{margin:0;font-size:16.5px}
-.ycc-card p{margin:0;color:var(--text-quiet);font-size:14.5px;line-height:1.6}
+.ycc-card p{margin:0;color:var(--text-quiet);font-size:16px;line-height:1.6}
 /* ---- Pricing rate card ---- */
 .ss-plan-periods{display:inline-flex;gap:4px;background:var(--surface-alt);border-radius:var(--radius-small);padding:4px;border:0;margin:0}
 .ss-plan-periods label{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:7px;cursor:pointer;font-weight:700;font-size:14px;color:var(--text-quiet)}
@@ -166,7 +166,7 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}
-.ycc-plan-body{margin:0;font-size:14.5px;color:var(--text-quiet);line-height:1.6}
+.ycc-plan-body{margin:0;font-size:16px;color:var(--text-quiet);line-height:1.6}
 .ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet);max-width:min(var(--ss-measure),76ch)}
 .ycc-manage a{font-weight:700}
 .ycc-example-figure{margin:0;display:grid;gap:8px}
