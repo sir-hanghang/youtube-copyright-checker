@@ -154,7 +154,8 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ss-plans-wrap:has(.ss-plan-periods input[value="year"]:checked) .ycc-plan-row[data-billing="month"]{display:none}
 .ycc-plan-row h3{margin:0;font-size:16.5px}
 .ycc-plan-col [role="radio"]{cursor:pointer;border-radius:8px}
-.ycc-plan-col [role="radio"][data-selected]{border-inline-start:3px solid var(--accent);padding-inline-start:10px;margin-inline-start:-13px}
+.ycc-plan-col [role="radio"][data-selected]{background:var(--surface-alt);box-shadow:inset 0 0 0 2px var(--accent)}
+.ycc-guide{--ss-measure:58ch}
 .ycc-plan-col [role="radio"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ycc-checkout-cta{inline-size:100%;justify-content:center;margin-top:2px}
 .ycc-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}

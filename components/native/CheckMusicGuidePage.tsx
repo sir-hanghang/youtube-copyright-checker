@@ -11,7 +11,7 @@ export default function CheckMusicGuidePage({ route, config }: NativeRouteProps)
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main">
+      <main id="main" className="ycc-guide">
         <div className="ss-container">
           <header className="ycc-page-head">
             <h1 className="text-display">{guide.h1}</h1>
