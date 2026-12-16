@@ -58,19 +58,59 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                   >
                     <p className="ycc-plan-body">{free?.body}</p>
                   </PlanCard>
-                  <LadderColumn
-                    label={t.colSubscription}
+                  <PlanCard
+                    billing="month"
                     featured
-                    ctaLabel={t.checkoutPlanCta}
-                    defaultTier="starter"
-                    rows={[
-                      { product: "starter", billing: "month", title: starterMonth?.title ?? "Starter", priceBig: "$2.50", priceNote: `for your first month, then $0.33 ${t.perScanNote}`, body: starterMonth?.body },
-                      { product: "starter-annual", billing: "year", title: starterYear?.title ?? "Starter yearly", priceBig: "$4.17/mo", priceNote: `$0.28 ${t.perScanNote}`, body: starterYear?.body },
-                      { product: "studio", billing: "month", title: studioMonth?.title ?? "Studio", priceBig: "$15/mo", priceNote: `$0.30 ${t.perScanNote}`, body: studioMonth?.body },
-                      { product: "studio-annual", billing: "year", title: studioYear?.title ?? "Studio yearly", priceBig: "$12.50/mo", priceNote: `$0.25 ${t.perScanNote}`, body: studioYear?.body },
-                    ]}
-                    periodNames={{ month: t.pricingMonthly, year: t.pricingYearly }}
-                  />
+                    name={starterMonth?.title ?? "Starter"}
+                    price="$2.50"
+                    terms={`for your first month, then $0.33 ${t.perScanNote}`}
+                    action={
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=starter" data-shipsite-checkout data-product="starter">
+                        {t.checkoutPlanCta.replace("{tier}", starterMonth?.title ?? "Starter")}
+                      </a>
+                    }
+                  >
+                    <p className="ycc-plan-body">{starterMonth?.body}</p>
+                  </PlanCard>
+                  <PlanCard
+                    billing="year"
+                    name={starterYear?.title ?? "Starter yearly"}
+                    price="$4.17/mo"
+                    terms={`$0.28 ${t.perScanNote}`}
+                    action={
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=starter-annual" data-shipsite-checkout data-product="starter-annual">
+                        {t.checkoutPlanCta.replace("{tier}", starterYear?.title ?? "Starter yearly")}
+                      </a>
+                    }
+                  >
+                    <p className="ycc-plan-body">{starterYear?.body}</p>
+                  </PlanCard>
+                  <PlanCard
+                    billing="month"
+                    name={studioMonth?.title ?? "Studio"}
+                    price="$15/mo"
+                    terms={`$0.30 ${t.perScanNote}`}
+                    action={
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio">
+                        {t.checkoutPlanCta.replace("{tier}", studioMonth?.title ?? "Studio")}
+                      </a>
+                    }
+                  >
+                    <p className="ycc-plan-body">{studioMonth?.body}</p>
+                  </PlanCard>
+                  <PlanCard
+                    billing="year"
+                    name={studioYear?.title ?? "Studio yearly"}
+                    price="$12.50/mo"
+                    terms={`$0.25 ${t.perScanNote}`}
+                    action={
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual">
+                        {t.checkoutPlanCta.replace("{tier}", studioYear?.title ?? "Studio yearly")}
+                      </a>
+                    }
+                  >
+                    <p className="ycc-plan-body">{studioYear?.body}</p>
+                  </PlanCard>
                   <LadderColumn
                     label={t.colPacks}
                     ctaLabel={t.checkoutPackCta}
