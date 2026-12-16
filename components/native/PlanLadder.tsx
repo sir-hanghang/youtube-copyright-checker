@@ -3,8 +3,10 @@
 // ONE checkout link, and it buys the row the visitor picked. Every row is a
 // real radio (roving tab stop, arrow keys, Enter/Space), the column's link
 // moves onto the selected row, and the monthly/yearly toggle moves the
-// subscription column's selection between the two sets of rows — both sets
-// stay in the page's HTML, so every tier for sale is reachable.
+// subscription column between the two sets of rows: the column follows the
+// toggle's period, renders only that period's rows as reachable plans (the
+// other set sits hidden, out of the accessible tree), and its label and
+// checkout link carry the active period and tier.
 import { Fragment, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -22,7 +24,7 @@ export type LadderRow = {
   billing?: "month" | "year";
 };
 
-export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tail }: {
+export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tail, periodNames }: {
   label?: string;
   featured?: boolean;
   rows: LadderRow[];
@@ -30,17 +32,26 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
   /** The column's one call to action; its tier follows the selected row. */
   ctaLabel: string;
   tail?: ReactNode;
+  /** On the subscription ladder: how each period reads, so the column's label
+   * names the period that is showing ("Subscription plans (Yearly)"). */
+  periodNames?: { month: string; year: string };
 }) {
   const [tier, setTier] = useState(defaultTier);
+  // The period is real state, not a CSS trick: the column renders only the
+  // active period's rows as reachable plans and its label and checkout link
+  // carry that period.
+  const [period, setPeriod] = useState<"month" | "year">("month");
   useEffect(() => {
     // The Plans kit's monthly/yearly radios live outside this column; follow
     // them so the selection always sits in the set that is showing.
     const onPeriod = (event: Event) => {
       const input = event.target as HTMLInputElement | null;
       if (!input || input.name !== "ss-billing" || !input.value) return;
+      const nextPeriod = input.value === "year" ? "year" : "month";
+      setPeriod(nextPeriod);
       const current = rows.find((row) => row.product === tier);
-      if (current?.billing && current.billing !== input.value) {
-        const next = rows.filter((row) => row.billing === input.value)[
+      if (current?.billing && current.billing !== nextPeriod) {
+        const next = rows.filter((row) => row.billing === nextPeriod)[
           rows.filter((row) => row.billing === current.billing).indexOf(current)
         ];
         if (next) setTier(next.product);
@@ -49,13 +60,39 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
     document.addEventListener("change", onPeriod);
     return () => document.removeEventListener("change", onPeriod);
   }, [rows, tier]);
+  // The rows the visitor can reach under the active period; the packs column
+  // (no billing on its rows) is period-independent.
+  const activeRows = rows.filter((row) => !row.billing || row.billing === period);
+  const groupLabel = label && periodNames ? `${label} (${periodNames[period]})` : label;
   return (
     // The column is itself the group (one wrapping layer less, post-launch):
     // role, label and state sit on the article, the rows are its direct children.
-    <article className="ycc-plan-col" role="radiogroup" aria-label={label} data-state={tier} data-featured={featured || undefined}>
+    <article className="ycc-plan-col" role="radiogroup" aria-label={groupLabel} data-state={tier} data-period={period} data-featured={featured || undefined}>
       {/* data-state exposes selection changes so the platform watcher rescans CSS-switched prices. */}
       {rows.map((row) => {
           const selected = row.product === tier;
+          const active = !row.billing || row.billing === period;
+          if (!active) {
+            // The other period's rows stay in the HTML (so the pre-hydration
+            // CSS switch has something to show) but are out of the way: not
+            // rendered as a radio, no markers, hidden from every visitor.
+            return (
+              <div key={row.product}
+                className="ycc-plan-row"
+                data-billing={row.billing}
+                hidden
+                aria-hidden="true"
+                tabIndex={-1}
+              >
+                <h3>{row.title}</h3>
+                <p className="ycc-price-line">
+                  <span className="ycc-price-big">{row.priceBig}</span>
+                  {row.priceNote ? <span className="ycc-price-note">{row.priceNote}</span> : null}
+                </p>
+                {row.body ? <p className="ycc-plan-body">{row.body}</p> : null}
+              </div>
+            );
+          }
           return (
             <Fragment key={row.product}>
             <div
@@ -64,6 +101,7 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
               tabIndex={selected ? 0 : -1}
               className="ycc-plan-row"
               data-billing={row.billing}
+              data-billing-active={row.billing ? "" : undefined}
               data-shipsite-plan-option
               data-shipsite-paywall=""
               data-shipsite-moment="page"
@@ -80,9 +118,8 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
                 const direction = ["ArrowDown", "ArrowRight"].includes(event.key) ? 1 : ["ArrowUp", "ArrowLeft"].includes(event.key) ? -1 : 0;
                 if (!direction) return;
                 event.preventDefault();
-                const visible = rows.filter((candidate) => candidate.billing === row.billing);
-                const index = visible.findIndex((candidate) => candidate.product === row.product);
-                const next = visible[(index + direction + visible.length) % visible.length];
+                const index = activeRows.findIndex((candidate) => candidate.product === row.product);
+                const next = activeRows[(index + direction + activeRows.length) % activeRows.length];
                 setTier(next.product);
                 (event.currentTarget.parentElement?.querySelector(`[data-product="${next.product}"]`) as HTMLElement | null)?.focus();
               }}
@@ -107,7 +144,7 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
                 data-shipsite-moment="page"
                 data-shipsite-offer={offerId(tier)}
               >
-                {ctaLabel.replace("{tier}", row.title.replace(/ yearly$/i, ""))}
+                {ctaLabel.replace("{tier}", row.title)}
               </a>
             ) : null}
             </Fragment>

@@ -5,8 +5,9 @@
 // Selling is live: per the credit-ladder rule each paid column has ONE
 // checkout link (data-shipsite-checkout) and the selected row
 // (data-shipsite-plan-option) names the tier it charges; the monthly/yearly
-// toggle only moves the selection between the two sets of rows, both of
-// which stay in the page's HTML.
+// toggle switches the subscription column between the two sets of rows for
+// real — only the active period's rows are reachable plans, and the column's
+// label and checkout link carry that period.
 import type { ReactNode } from "react";
 import { Faq, Plans, PlanCard, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
@@ -68,6 +69,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                       { product: "studio", billing: "month", title: studioMonth?.title ?? "Studio", priceBig: "$15/mo", priceNote: `$0.30 ${t.perScanNote}`, body: studioMonth?.body },
                       { product: "studio-annual", billing: "year", title: studioYear?.title ?? "Studio yearly", priceBig: "$12.50/mo", priceNote: `$0.25 ${t.perScanNote}`, body: studioYear?.body },
                     ]}
+                    periodNames={{ month: t.pricingMonthly, year: t.pricingYearly }}
                   />
                   <LadderColumn
                     label={t.colPacks}
