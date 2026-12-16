@@ -1,3 +1,4 @@
+import { recordEvent, allowEvent } from "./events.mjs";
 // The backend contract's /api routes, served by worker.mjs. D1 (binding DB)
 // holds users, sessions, orders, usage counters, scan history and the
 // contact messages. Every secret is read lazily and treated as absent until
@@ -179,7 +180,7 @@ export async function handleApi(request, env, ctx) {
     if (!(await d1Ready(db))) return json({ results7d: 0 });
     const since = new Date(Date.now() - 7 * 86400000).toISOString();
     const row = await db
-      .prepare(`SELECT COUNT(*) AS n FROM shipsite_e WHERE name = 'task_complete' AND created_at >= ?1`)
+      .prepare(`SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'task_complete' AND COALESCE(json_extract(props, '$.probe'),0)=0 AND occurred_at >= ?1`)
       .bind(since)
       .first();
     return json({ results7d: row?.n ?? 0 });
@@ -451,6 +452,13 @@ export async function handleApi(request, env, ctx) {
             object?.current_period_end ? new Date(object.current_period_end * 1000).toISOString() : null,
           )
           .run();
+        if (type === "checkout.session.completed" && object.payment_status === "paid" && object.currency === "usd" && object.amount_total > 0) {
+          await recordEvent(db, request, "purchase", {
+            plan: tier, tier, amount_usd: object.amount_total / 100, amount: object.amount_total / 100,
+            billing_period: tier.startsWith("pack-") ? "once" : tier.endsWith("-annual") ? "year" : "month",
+            ...(event.livemode === false ? { test: true } : {}),
+          }, "/pricing/", `purchase:${object.id}`);
+        }
       }
     }
     if (type === "customer.subscription.deleted") {
@@ -569,21 +577,12 @@ export async function handleApi(request, env, ctx) {
   // every page view, tool step, export and selling-funnel mark). Flat props,
   // no ids beyond the kit's own anonymous session id.
   if (pathname === "/api/_site/events" && method === "POST") {
-    let body = null;
-    try { body = await request.json(); } catch { body = null; }
-    const name = typeof body?.name === "string" ? body.name : "";
-    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return new Response(null, { status: 204 });
-    if (!(await d1Ready(db))) return new Response(null, { status: 204 });
-    const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
-    const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
-    let props = null;
-    if (body?.props && typeof body.props === "object") {
-      try { props = JSON.stringify(body.props).slice(0, 2000); } catch { props = null; }
-    }
-    await db
-      .prepare(`INSERT INTO shipsite_e (name, path, sid, props, created_at) VALUES (?1, ?2, ?3, ?4, ?5)`)
-      .bind(name, path, sid, props, new Date().toISOString())
-      .run();
+    if (!allowEvent(request)) return json({error: "rate_limited"}, 429);
+    const body = await request.json().catch(() => null);
+    const name = body?.name;
+    if (typeof name !== "string" || !/^[a-z][a-z0-9_]{1,39}$/.test(name) || /^(purchase|refund)$/.test(name)) return json({error: "invalid_event"}, 400);
+    if (!(await d1Ready(db))) return json({error: "database_unavailable"}, 503);
+    await recordEvent(db, request, name, body.props, body.path);
     return new Response(null, { status: 204 });
   }
 

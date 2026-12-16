@@ -13,7 +13,7 @@ import {
   type SourceValue,
   type YesNo,
 } from "./preflight-verdict";
-import { SiteEvents } from "../SiteEvents";
+import { track } from "../../lib/shipsite-events";
 import type { UiStrings } from "../../lib/ui-strings";
 
 export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
@@ -78,7 +78,6 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
       data-operation="evaluate"
       data-state={pending ? "working" : result ? "success" : "idle"}
     >
-      <SiteEvents />
       <div className="ss-tool-body" data-split>
         <div className="ss-tool-part">
           <form className="ycc-desk-form" onSubmit={onCheck} noValidate>
@@ -209,7 +208,7 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
                           {line.href && line.linkKey ? (
                             <>
                               {" "}
-                              <a href={line.href} target="_blank" rel="noreferrer">{t[line.linkKey]}</a>
+                              <a href={line.href} onClick={() => track("evidence_open", { item: line.textKey, url_host: new URL(line.href!, location.origin).hostname })} target="_blank" rel="noreferrer">{t[line.linkKey]}</a>
                             </>
                           ) : null}
                         </li>

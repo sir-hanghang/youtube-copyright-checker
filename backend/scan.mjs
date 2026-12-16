@@ -1,3 +1,4 @@
+import { recordEvent } from "./events.mjs";
 // The paid cloud scan: forward the visitor's <=20s clip to the AudD recognition
 // service with the site owner's key, record the result, count the usage, and
 // clear the raw submission after the retention window. The audio itself is
@@ -37,6 +38,7 @@ export async function evaluateAndRecord(request, env, db, userId, plan, ctx) {
 
   let payload;
   try {
+    await recordEvent(db, request, "scan_start", {}).catch(() => {});
     const auddResponse = await fetch(AUDD_ENDPOINT, { method: "POST", body: forward });
     payload = await auddResponse.json();
   } catch {
@@ -86,6 +88,7 @@ export async function evaluateAndRecord(request, env, db, userId, plan, ctx) {
       ? Math.max(0, plan.scan_allowance - ((plan.scans_used ?? 0) + 1))
       : 0;
 
+  if (payload?.status === "success") await recordEvent(db, request, "scan_complete", { matched: Boolean(result) }).catch(() => {});
   return json({
     matched,
     title,

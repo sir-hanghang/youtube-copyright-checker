@@ -68,13 +68,6 @@ CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
 );
 
 CREATE INDEX IF NOT EXISTS idx_contact_ip_created ON shipsite_contact_messages(ip_hash, created_at);
--- The measurement kit's own record: one row per reported event
--- (page_view, task_start/complete/error, export, paywall_shown, cta_click,
--- price_view). Anonymous counts; the kit strips linking ids outside
--- consented "session" mode, so sid is empty for most visitors.
--- Table name `shipsite_e`: the platform reads its events from this table.
--- (0004 created it as site_events; migration 0006 carried rows over and
--- dropped that name — this idempotent schema reflects the same end state.)
 CREATE TABLE IF NOT EXISTS `shipsite_e` (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -84,3 +77,13 @@ CREATE TABLE IF NOT EXISTS `shipsite_e` (
   created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_shipsite_e_name_time ON `shipsite_e` (name, created_at);
+-- Keep the legacy shipsite_e history intact. New events use the owner's schema.
+CREATE TABLE IF NOT EXISTS shipsite_events (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  path TEXT NOT NULL,
+  props TEXT NOT NULL,
+  occurred_at TEXT NOT NULL,
+  sid TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS idx_shipsite_events_time ON shipsite_events(occurred_at);

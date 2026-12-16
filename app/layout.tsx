@@ -8,6 +8,7 @@
 import "./frame.css";
 import "./globals.css";
 import { Analytics } from "../components/Analytics";
+import { SiteEvents } from "../components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <Analytics />
+      <SiteEvents />
     </>
   );
 }
