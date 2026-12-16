@@ -91,7 +91,14 @@
           "title": "What “free” means here",
           "body": "The free precheck is a licensing classification, not song recognition — it does not listen to your audio and identify it. If you need the actual recording identified by name, that is what the paid cloud scan lane is for."
         }
-      ]
+      ],
+      "table": {
+        "columns": ["Your question", "Which check to use"],
+        "rows": [
+          { "cells": ["What proof do I need for this use?", "Free precheck"] },
+          { "cells": ["Which recording is this?", "Paid cloud scan"] }
+        ]
+      }
     },
     {
       "id": "if-a-track-gets-claimed",
