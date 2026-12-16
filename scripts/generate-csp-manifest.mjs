@@ -123,6 +123,9 @@ async function main() {
   const outFile = join(distRoot, ...CSP_MANIFEST_DIST_PATH.split("/"));
   await mkdir(join(distRoot, "__shipsite"), { recursive: true });
   await writeFile(outFile, `${JSON.stringify(manifest, null, 2)}\n`);
+  // The worker reads the same manifest from lib/, bundled at deploy time, so
+  // its script-src is built from exactly the hashes this build produced.
+  await writeFile(join("lib", "csp-script-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
   const hashCount = Object.values(manifest.routes).reduce((total, hashes) => total + hashes.length, 0);
   console.log(`generate-csp-manifest: ${Object.keys(manifest.routes).length} routes, ${hashCount} inline script hashes, ${manifest.hosts.length} hosts`);
 }

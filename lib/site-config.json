@@ -1,5 +1,5 @@
 {
-  "title": "Youtube Copyright Checker — Free Preflight Before You Upload",
+  "title": "Youtube Copyright Checker: Free Preflight Before You Upload",
   "description": "Run a free browser-based copyright preflight on your video music before you upload: keep the track, see which licence evidence is missing, or know when to replace it. Paid audio scans identify the actual recording.",
   "brandName": "Youtube Copyright Checker",
   "domain": "youtube-copyright-checker.shipsite-preview.dev",
@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "YouTube Copyright Checker – Check Your Music Before Upload",
+      "title": "YouTube Copyright Checker: Check Your Music Before Upload",
       "description": "Answer a few questions about your track's licence and get a keep, replace or evidence-missing verdict before you upload. Free, runs in your browser, nothing is uploaded.",
       "index": true,
       "canonical": "/",
@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – Youtube Copyright Checker",
+      "title": "Pricing: Youtube Copyright Checker",
       "description": "Simple prices for Youtube Copyright Checker: a free on-device check, Starter and Studio scan plans, and scan packs that never expire. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
@@ -104,7 +104,7 @@
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy – Youtube Copyright Checker",
+      "title": "Privacy Policy: Youtube Copyright Checker",
       "description": "What Youtube Copyright Checker collects: your contact-form messages, the track details a cloud scan sends, and payment handling by Stripe. No data sales, no ad tracking.",
       "index": true,
       "canonical": "/privacy/",
@@ -132,7 +132,7 @@
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Use – Youtube Copyright Checker",
+      "title": "Terms of Use: Youtube Copyright Checker",
       "description": "The terms of use for Youtube Copyright Checker: what the checker gives you, what it is not, and the rules for using the site. Independent, not affiliated with YouTube.",
       "index": true,
       "canonical": "/terms/",
@@ -160,11 +160,11 @@
     {
       "path": "/cookies/",
       "contentKey": "cookies",
-      "title": "Cookie Policy – Youtube Copyright Checker",
+      "title": "Cookie Policy: Youtube Copyright Checker",
       "description": "Youtube Copyright Checker sets only the cookies the site needs to run. No advertising cookies, no cross-site tracking, nothing sold to data brokers.",
       "index": true,
       "canonical": "/cookies/",
-      "navLabel": "Cookie Policy – Youtube Copyright Checker",
+      "navLabel": "Cookie Policy: Youtube Copyright Checker",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -187,11 +187,11 @@
     {
       "path": "/refund/",
       "contentKey": "refund",
-      "title": "Refund Policy – Youtube Copyright Checker",
+      "title": "Refund Policy: Youtube Copyright Checker",
       "description": "Refund terms for Youtube Copyright Checker: cancel a plan anytime and keep it to the end of the paid period; pack scans never expire; failed scans are refunded or replaced.",
       "index": true,
       "canonical": "/refund/",
-      "navLabel": "Refund Policy – Youtube Copyright Checker",
+      "navLabel": "Refund Policy: Youtube Copyright Checker",
       "routeArchetype": "legal",
       "indexPolicy": "index",
       "routeCompositionRequired": true,
@@ -323,7 +323,7 @@
     "firstScreenBrief": "",
     "brandVoice": {
       "headline": "Clear the track before the claim.",
-      "lede": "Answer a few questions about your track and get a keep, replace or evidence-missing verdict — free, right in your browser."
+      "lede": "Answer a few questions about your track and get a keep, replace or evidence-missing verdict. Free, right in your browser."
     },
     "signatureObject": "",
     "subjectInventory": []

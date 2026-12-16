@@ -148,8 +148,21 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
    column gap stay tight (pricing page prose-measure, 2026-12). */
 .ycc-rate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1.15fr);gap:14px;align-items:stretch}
 .ycc-rate-wrap .ss-plans{gap:14px}
-.ycc-rate-wrap .ss-plan{padding:14px}
-.ycc-plan-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:12px;align-content:start}
+/* Two real columns (reading-rhythm, post-launch): the kit's auto-fit tracks
+   gave the plan bodies about 27 characters a line; two columns of ~570px put
+   every plan body line in the 45-90 range on the page's shared edge. The free
+   check and the packs ladder stack left, Starter and Studio right. */
+.ycc-rate-wrap .ss-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ycc-rate-wrap .ss-plans > .ss-plan:first-of-type{grid-area:1 / 1}
+.ycc-rate-wrap .ss-plans > .ss-plan:nth-of-type(2){grid-area:1 / 2}
+.ycc-rate-wrap .ss-plans > .ss-plan:nth-of-type(4){grid-area:2 / 2}
+.ycc-rate-wrap .ss-plans > .ycc-plan-col{grid-area:2 / 1}
+/* Surfaces separate by tone, not hairlines (taste, post-launch): the cards
+   keep their fill one step from the page; only the featured column keeps an
+   edge, and nothing floats at rest. */
+.ycc-rate-wrap .ss-plan{padding:14px;border:0}
+.ycc-rate-wrap .ss-plan[data-featured]{border:2px solid var(--accent);box-shadow:none}
+.ycc-plan-col{background:var(--surface);border-radius:var(--radius);padding:14px;display:grid;gap:12px;align-content:start}
 .ycc-plan-col[data-featured]{border:2px solid var(--accent)}
 .ycc-plan-col-label{font-size:13.5px;font-weight:700;color:var(--text-quiet);margin:0}
 .ycc-plan-row{display:grid;gap:7px;padding:10px 0}
@@ -170,30 +183,30 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet);max-width:min(var(--ss-measure),76ch)}
 .ycc-manage a{font-weight:700}
 .ycc-example-figure{margin:0;display:grid;gap:8px}
-.ycc-example-figure img{width:100%;height:auto;border-radius:var(--radius,10px);border:1px solid var(--line)}
+.ycc-example-figure img{width:100%;height:auto;border-radius:var(--radius,10px)}
 .ycc-example-figure figcaption{font-size:13px;color:var(--text-quiet);line-height:1.5}
 .ycc-example-note{margin:12px 0 0;font-size:15px;line-height:1.6}
 /* The preflight's boundary, drawn (page-order visual anchor, 2026-12):
    the document check stops where YouTube's own systems begin. */
 .ycc-boundary{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch}
-.ycc-boundary-col{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:10px;align-content:start}
-.ycc-boundary-col[data-edge]{background:transparent;border-style:dashed}
+.ycc-boundary-col{background:var(--surface);border-radius:var(--radius);padding:20px;display:grid;gap:10px;align-content:start}
+.ycc-boundary-col[data-edge]{background:transparent}
 .ycc-boundary-label{margin:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--text-quiet)}
 .ycc-boundary ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ycc-boundary li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.55}
+.ycc-boundary li{position:relative;padding-left:24px;font-size:16px;line-height:1.55}
 .ycc-boundary li::before{content:"✓";position:absolute;left:0;top:0;color:var(--accent);font-weight:700}
 .ycc-boundary figcaption{grid-column:1 / -1;font-size:13px;color:var(--text-quiet);line-height:1.55;margin-top:10px}
 .ycc-boundary-edge{display:grid;place-items:center;color:var(--line);font-size:22px}
 @media (max-width:640px){.ycc-boundary{grid-template-columns:1fr}.ycc-boundary-edge{padding-block:4px}}
 /* A code-drawn flow figure (page-order visual anchor, 2026-12): the /about/
    match→claim steps the prose describes, set beside it as the section's aside. */
-.ycc-flow{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;display:grid}
+.ycc-flow{margin:0;background:var(--surface);border-radius:var(--radius);padding:18px 20px;display:grid}
 .ycc-flow ol{list-style:none;margin:0;padding:0;counter-reset:flow}
 .ycc-flow li{counter-increment:flow;position:relative;display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:11px 0}
 /* Space, not a rule, between the steps (taste, post-launch: hairlines are
    kept for real tables and form fields only; the 22px padding separates). */
 .ycc-flow li::before{content:counter(flow);width:30px;height:30px;border-radius:50%;background:var(--surface-alt);color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:14px}
-.ycc-flow li strong{font-size:14.5px}
+.ycc-flow li strong{font-size:16px}
 .ycc-flow li span{grid-column:2;font-size:13.5px;color:var(--text-quiet);line-height:1.5}
 /* Space, not a rule: this design separates with margin alone (taste, post-launch:
    hairlines are kept for real tables and form fields only). */
@@ -210,13 +223,13 @@ main{--ss-measure:44rem}
 .ss-head{max-inline-size:var(--ss-measure)}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 .ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet);max-width:var(--ss-measure)}
-@media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}.ycc-rate-wrap .ss-plans > [data-featured]{order:-1}}
+@media (max-width:1000px){.ycc-rate-wrap .ss-plans{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}.ycc-rate-wrap .ss-plans > .ss-plan,.ycc-rate-wrap .ss-plans > .ycc-plan-col{grid-area:auto}.ycc-rate-wrap .ss-plans > [data-featured]{order:-1}}
 /* ---- Contact ---- */
 .ycc-form-card{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
 .ycc-form-card h2{margin:0;font-size:22px}
 .ycc-form-card textarea{width:100%;background:var(--surface-alt);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-small);min-height:150px;padding:12px 14px;font:inherit;resize:vertical}
 .ycc-form-card textarea:hover{border-color:var(--accent)}
-.ycc-status{font-size:14.5px;margin:0;min-height:1.2em}
+.ycc-status{font-size:16px;margin:0;min-height:1.2em}
 .ycc-status[data-kind="ok"]{color:var(--ok)}
 .ycc-status[data-kind="error"]{color:var(--danger)}
 /* Contact (design-floor prose-measure, 2026-12): the duo's reading column

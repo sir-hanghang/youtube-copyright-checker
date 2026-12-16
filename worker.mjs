@@ -16,6 +16,7 @@
 import { handleApi } from "./backend/api.mjs";
 import { cspScriptSrcHosts } from "./scripts/csp-script-hosts.mjs";
 import siteConfig from "./lib/site-config.json";
+import cspManifest from "./lib/csp-script-manifest.json";
 
 // The tags lib/site-config.json may load (components/Analytics.tsx) and the
 // reporting endpoints they post measurements to. The script hosts come from
@@ -66,17 +67,40 @@ function withMeasurementHosts(existingSources, extraHost = null) {
   return [...sources].sort((left, right) => left.localeCompare(right, "en")).join(" ");
 }
 
-const CSP = [
-  "default-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
-  `script-src 'self' 'unsafe-inline' ${withMeasurementHosts(cspScriptSrcHosts(siteConfig), plausibleOrigin)}`,
-  `img-src 'self' data: ${REPORT_HOSTS} https://static.cloudflareinsights.com`,
-  `connect-src 'self' ${withMeasurementHosts(REPORT_HOSTS.split(" "), plausibleOrigin)}`,
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join("; ");
+// The build's postbuild step (scripts/generate-csp-manifest.mjs) hashes every
+// executable inline <script> in the static export, per route, into
+// lib/csp-script-manifest.json. With those hashes script-src needs no
+// 'unsafe-inline' or 'unsafe-eval': a page runs only the scripts its own
+// build shipped. An unknown route (the not-found page served at any path)
+// falls back to the union of every route's hashes; an empty manifest falls
+// open to the previous behavior rather than breaking a served page.
+const SCRIPT_HASHES_BY_ROUTE = cspManifest?.routes ?? {};
+const ALL_SCRIPT_HASHES = [...new Set(Object.values(SCRIPT_HASHES_BY_ROUTE).flat())]
+  .sort((left, right) => left.localeCompare(right, "en"));
+
+function scriptHashesFor(pathname) {
+  let route = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return SCRIPT_HASHES_BY_ROUTE[route] ?? ALL_SCRIPT_HASHES;
+}
+
+function cspFor(pathname) {
+  // Hash-source expressions must be single-quoted: an unquoted `sha256-…`
+  // token parses as a host source and Chromium reports it invalid.
+  const inlineSources = ALL_SCRIPT_HASHES.length
+    ? scriptHashesFor(pathname).map((hash) => `'${hash}'`).join(" ")
+    : "'unsafe-inline' 'unsafe-eval'";
+  return [
+    "default-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    `script-src 'self' ${inlineSources} ${withMeasurementHosts(cspScriptSrcHosts(siteConfig), plausibleOrigin)}`,
+    `img-src 'self' data: ${REPORT_HOSTS} https://static.cloudflareinsights.com`,
+    `connect-src 'self' ${withMeasurementHosts(REPORT_HOSTS.split(" "), plausibleOrigin)}`,
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join("; ");
+}
 
 const HOSTNAME = /^(?:localhost|\d{1,3}(?:\.\d{1,3}){3}|\[[0-9a-f:]+\])$/i;
 
@@ -142,7 +166,7 @@ function finalize(response, url, { production }) {
   const out = new Response(response.body, response);
   out.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
   out.headers.set("X-Content-Type-Options", "nosniff");
-  out.headers.set("Content-Security-Policy", CSP);
+  out.headers.set("Content-Security-Policy", cspFor(url.pathname));
   if (production) out.headers.set("X-Frame-Options", "DENY");
   if (!production) out.headers.set("X-Robots-Tag", "noindex, nofollow");
   const type = out.headers.get("content-type") || "";
