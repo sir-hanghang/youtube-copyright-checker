@@ -5,7 +5,7 @@
 // moves onto the selected row, and the monthly/yearly toggle moves the
 // subscription column's selection between the two sets of rows — both sets
 // stay in the page's HTML, so every tier for sale is reachable.
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 function offerId(product: string) {
@@ -40,7 +40,9 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
       if (!input || input.name !== "ss-billing" || !input.value) return;
       const current = rows.find((row) => row.product === tier);
       if (current?.billing && current.billing !== input.value) {
-        const next = rows.find((row) => row.billing === input.value);
+        const next = rows.filter((row) => row.billing === input.value)[
+          rows.filter((row) => row.billing === current.billing).indexOf(current)
+        ];
         if (next) setTier(next.product);
       }
     };
@@ -55,8 +57,8 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
       {rows.map((row) => {
           const selected = row.product === tier;
           return (
+            <Fragment key={row.product}>
             <div
-              key={row.product}
               role="radio"
               aria-checked={selected}
               tabIndex={selected ? 0 : -1}
@@ -75,11 +77,12 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
                   setTier(row.product);
                   return;
                 }
-                const direction = event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
+                const direction = ["ArrowDown", "ArrowRight"].includes(event.key) ? 1 : ["ArrowUp", "ArrowLeft"].includes(event.key) ? -1 : 0;
                 if (!direction) return;
                 event.preventDefault();
-                const index = rows.findIndex((candidate) => candidate.product === row.product);
-                const next = rows[(index + direction + rows.length) % rows.length];
+                const visible = rows.filter((candidate) => candidate.billing === row.billing);
+                const index = visible.findIndex((candidate) => candidate.product === row.product);
+                const next = visible[(index + direction + visible.length) % visible.length];
                 setTier(next.product);
                 (event.currentTarget.parentElement?.querySelector(`[data-product="${next.product}"]`) as HTMLElement | null)?.focus();
               }}
@@ -91,28 +94,34 @@ export function LadderColumn({ label, featured, rows, defaultTier, ctaLabel, tai
               </p>
               {row.body ? <p className="ycc-plan-body">{row.body}</p> : null}
             </div>
+            {/* The column's ONE checkout link rides the selected row, so it
+                always buys the tier the visitor picked and stays beside the
+                selection (and on the first screen) on every width. */}
+            {selected ? (
+              <a
+                className="button ss-primary ycc-checkout-cta"
+                href={`/api/pay/checkout?plan=${tier}`}
+                data-shipsite-checkout
+                data-product={tier}
+                data-shipsite-cta=""
+                data-shipsite-moment="page"
+                data-shipsite-offer={offerId(tier)}
+              >
+                {ctaLabel.replace("{tier}", row.title.replace(/ yearly$/i, ""))}
+              </a>
+            ) : null}
+            </Fragment>
           );
         })}
       {tail}
-      <a
-        className="button ss-primary ycc-checkout-cta"
-        href={`/api/pay/checkout?plan=${tier}`}
-        data-shipsite-checkout
-        data-product={tier}
-        data-shipsite-cta=""
-        data-shipsite-moment="page"
-        data-shipsite-offer={offerId(tier)}
-      >
-        {ctaLabel}
-      </a>
     </article>
   );
 }
 
 // Only promote direct checkout when both billing and cloud scans are connected.
-export function StarterEntry({ enabled, lead, template, freeLabel, freeHref, label }: {
+export function StarterEntry({ enabled, lead, template, freeLabel, freeHref }: {
   enabled: boolean; lead: string; template: string;
-  freeLabel?: string; freeHref: string; label?: string;
+  freeLabel?: string; freeHref: string;
 }) {
   const [terms, setTerms] = useState("");
   const tier = "starter";
@@ -136,11 +145,11 @@ export function StarterEntry({ enabled, lead, template, freeLabel, freeHref, lab
   return <>
     <p className="lead">{lead}{terms && <> <span data-shipsite-paywall="" data-shipsite-moment="page"
       data-shipsite-offer={offerId(tier)} data-product={tier}>{terms}</span></>}</p>
+    {/* The page's one Starter checkout lives on the subscription ladder below;
+        here the offer terms carry the paywall attribution, the button is the
+        free path. */}
     <p className="ycc-ctas">
       <a className="button ss-primary" href={freeHref}>{freeLabel}</a>
-      {terms && <a className="button ss-secondary" href={`/api/pay/checkout?plan=${tier}`}
-        data-shipsite-checkout data-product={tier} data-shipsite-cta=""
-        data-shipsite-moment="page" data-shipsite-offer={offerId(tier)}>{label}</a>}
     </p>
   </>;
 }

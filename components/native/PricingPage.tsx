@@ -29,7 +29,6 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
   const items = plans?.items ?? [];
   const [free, starterMonth, starterYear, studioMonth, studioYear, packs] = items;
   const freeCta = (content.ctas ?? []).find((cta) => !cta.primary) ?? (content.ctas ?? [])[0];
-  const starterCta = (content.ctas ?? []).find((cta) => cta.primary) ?? (content.ctas ?? [])[0];
 
   return (
     <>
@@ -41,14 +40,12 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
             <h1 className="text-display">{content.h1}</h1>
             <StarterEntry enabled={config.publicSalesAllowed === true}
               lead={content.heroText ?? ""} template={t.starterEntry}
-              freeLabel={freeCta?.label} freeHref={freeCta?.href ?? "/"}
-              label={starterCta?.label} />
+              freeLabel={freeCta?.label} freeHref={freeCta?.href ?? "/"} />
           </header>
         </div>
 
         {plans ? (
-            <Section id="plans" title={plans.title} lead={plans.body}>
-              <WeeklyResults />
+            <Section id="plans" title={plans.title}>
               <div className="ycc-rate-wrap">
                 <Plans periods={{ month: t.pricingMonthly, year: t.pricingYearly }} defaultPeriod="month">
                   <PlanCard
@@ -66,7 +63,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     ctaLabel={t.checkoutPlanCta}
                     defaultTier="starter"
                     rows={[
-                      { product: "starter", billing: "month", title: starterMonth?.title ?? "Starter", priceBig: "$2.50", priceNote: `for your first month, then $5/mo — $0.33 ${t.perScanNote}`, body: starterMonth?.body },
+                      { product: "starter", billing: "month", title: starterMonth?.title ?? "Starter", priceBig: "$2.50", priceNote: `for your first month, then $0.33 ${t.perScanNote}`, body: starterMonth?.body },
                       { product: "starter-annual", billing: "year", title: starterYear?.title ?? "Starter yearly", priceBig: "$4.17/mo", priceNote: `$0.28 ${t.perScanNote}`, body: starterYear?.body },
                       { product: "studio", billing: "month", title: studioMonth?.title ?? "Studio", priceBig: "$15/mo", priceNote: `$0.30 ${t.perScanNote}`, body: studioMonth?.body },
                       { product: "studio-annual", billing: "year", title: studioYear?.title ?? "Studio yearly", priceBig: "$12.50/mo", priceNote: `$0.25 ${t.perScanNote}`, body: studioYear?.body },
@@ -84,6 +81,8 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                   />
                 </Plans>
               </div>
+              {plans.body ? <p className="ycc-manage">{plans.body}</p> : null}
+              <WeeklyResults />
               <p className="ycc-manage">
                 Cancel any time from your account and keep the plan to the end of what you paid for. If a scan
                 ever fails, you claim it through the{" "}

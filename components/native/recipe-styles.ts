@@ -99,8 +99,17 @@ main>.ss-container:not(:has(>.ss-lines,>.ss-full,>.ss-band)){inline-size:auto;ma
    there and a page-level --ss-measure alone never widens the grid's content track
    (it stayed the root 80ch). Re-declaring --ss-lines on main lets the page's 54rem in. */
 main[data-ycc-pricing]{--ss-measure:54rem;--ss-lines:[full-start] minmax(var(--ss-gutter),1fr) [feature-start content-start] min(var(--ss-measure),100% - 2*var(--ss-gutter)) [content-end] minmax(0,calc(var(--ss-feature) - var(--ss-measure))) [feature-end] minmax(var(--ss-gutter),1fr) [full-end]}
-main[data-ycc-pricing] .ycc-page-head .lead{max-width:min(100%,54rem)}
+main[data-ycc-pricing] .ycc-page-head .lead{max-width:min(100%,44rem)}
 main[data-ycc-pricing] .ss-head{max-inline-size:min(100%,54rem)}
+main[data-ycc-pricing] .ss-head p{max-inline-size:min(100%,44rem)}
+/* The rate card clears the fold (starter-visible, 2026-12): the page head and
+   the plans section tighten so the featured column — selected Starter first,
+   its one checkout link — fits the first screen at 1440x900 and 390x844. */
+main[data-ycc-pricing] .ycc-page-head{padding-top:22px}
+main[data-ycc-pricing] .ycc-page-head h1.text-display{font-size:var(--step-4)}
+main[data-ycc-pricing] .ycc-page-head + .ss-section{padding-block-start:24px}
+main[data-ycc-pricing] .ycc-rate-wrap .ss-plans-wrap{gap:10px}
+@media (max-width:640px){main[data-ycc-pricing] .ycc-page-head{padding-top:24px}}
 .ycc-ctas{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 0;max-width:var(--ss-measure)}
 a.button.ss-primary{display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);border-radius:var(--radius-small);font-weight:700;min-height:48px;padding:0 24px;text-decoration:none}
 a.button.ss-primary:hover{background:#F6C25C}
@@ -143,21 +152,21 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-plan-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;gap:12px;align-content:start}
 .ycc-plan-col[data-featured]{border:2px solid var(--accent)}
 .ycc-plan-col-label{font-size:13.5px;font-weight:700;color:var(--text-quiet);margin:0}
-.ycc-plan-row{display:grid;gap:7px;padding:16px 0}
+.ycc-plan-row{display:grid;gap:7px;padding:10px 0}
 /* The billing switch shows only its period's rows: the kit's :has() rule names
    .ss-plan cards, so the rate card's own rows carry the same switch. */
 .ss-plans-wrap:has(.ss-plan-periods input[value="month"]:checked) .ycc-plan-row[data-billing="year"],
 .ss-plans-wrap:has(.ss-plan-periods input[value="year"]:checked) .ycc-plan-row[data-billing="month"]{display:none}
 .ycc-plan-row h3{margin:0;font-size:16.5px}
 .ycc-plan-col [role="radio"]{cursor:pointer;border-radius:8px}
-.ycc-plan-col [role="radio"][data-selected]{background:color-mix(in srgb,var(--accent) 10%,transparent);padding-inline:10px;margin-inline:-10px}
+.ycc-plan-col [role="radio"][data-selected]{border-inline-start:3px solid var(--accent);padding-inline-start:10px;margin-inline-start:-13px}
 .ycc-plan-col [role="radio"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ycc-checkout-cta{margin-top:4px}
+.ycc-checkout-cta{inline-size:100%;justify-content:center;margin-top:2px}
 .ycc-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .ycc-price-big{font-size:32px;font-weight:800;letter-spacing:-.02em;font-family:var(--font-display)}
 .ycc-price-note{font-size:13px;color:var(--text-quiet);line-height:1.55}
-.ycc-plan-body{margin:0;font-size:16px;color:var(--text-quiet);line-height:1.6}
-.ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet);max-width:var(--ss-measure)}
+.ycc-plan-body{margin:0;font-size:14.5px;color:var(--text-quiet);line-height:1.6}
+.ycc-manage{margin:18px 0 0;font-size:15px;color:var(--text-quiet);max-width:min(var(--ss-measure),76ch)}
 .ycc-manage a{font-weight:700}
 .ycc-example-figure{margin:0;display:grid;gap:8px}
 .ycc-example-figure img{width:100%;height:auto;border-radius:var(--radius,10px);border:1px solid var(--line)}
@@ -200,7 +209,7 @@ main{--ss-measure:44rem}
 .ss-head{max-inline-size:var(--ss-measure)}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 .ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet);max-width:var(--ss-measure)}
-@media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}}
+@media (max-width:1000px){.ycc-rate{grid-template-columns:1fr}.ycc-rate-wrap .ss-plans > [data-featured]{order:-1}}
 /* ---- Contact ---- */
 .ycc-form-card{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
 .ycc-form-card h2{margin:0;font-size:22px}
