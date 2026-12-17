@@ -27,7 +27,7 @@ export default function AboutPage({ route, config }: NativeRouteProps) {
                   <li><strong>Match</strong><span>Content ID recognises the recording</span></li>
                   <li><strong>Claim</strong><span>the owner can act on the matched upload</span></li>
                 </ol>
-                <figcaption>The match itself doesn’t establish whether the uploader has permission.</figcaption>
+                <figcaption>These four steps happen on YouTube; whether you have permission is settled by the track’s license before you upload.</figcaption>
               </figure>
             )}
             {body && body.split("\n\n").map((paragraph) => {
