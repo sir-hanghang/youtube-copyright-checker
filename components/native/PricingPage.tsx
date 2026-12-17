@@ -1,6 +1,6 @@
-// The pricing page: the rate card. Three columns, the free check, the
-// subscription plans (monthly / yearly toggle), the one-time scan packs —
-// then the comparison table and the billing questions.
+// The pricing page: the rate card. Starter first (the entry offer), then the
+// free check, the rest of the subscription plans (monthly / yearly toggle),
+// the one-time scan packs — then the comparison table and the billing questions.
 //
 // Selling is live: per the credit-ladder rule each paid column has ONE
 // checkout link (data-shipsite-checkout) and the selected row
@@ -13,6 +13,7 @@ import { Faq, Plans, PlanCard, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DataTable } from "./DataTable";
 import { LadderColumn, StarterEntry } from "./PlanLadder";
+import { PLAN_CATALOG } from "../../backend/catalog.mjs";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -20,6 +21,11 @@ import { PriceViewReporter } from "./PriceViewReporter";
 import { WeeklyResults } from "./WeeklyResults";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
+
+// Card prices render from the one plan record checkout charges
+// (backend/catalog.mjs): the intro price and the regular monthly price on
+// Starter, so the page can never drift from what the Worker bills.
+const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 export default function PricingPage({ route, content, config }: PageProps): ReactNode {
   const t = uiStringsFor(config.language);
@@ -50,20 +56,11 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
               <div className="ycc-rate-wrap">
                 <Plans periods={{ month: t.pricingMonthly, year: t.pricingYearly }} defaultPeriod="month">
                   <PlanCard
-                    name={free?.title ?? "Free"}
-                    price="$0"
-                    action={
-                      <a className="button ss-secondary" href="/">{freeCta?.label}</a>
-                    }
-                  >
-                    <p className="ycc-plan-body">{free?.body}</p>
-                  </PlanCard>
-                  <PlanCard
                     billing="month"
                     featured
                     name={starterMonth?.title ?? "Starter"}
-                    price="$2.50"
-                    terms={`for your first month, then $0.33 ${t.perScanNote}`}
+                    price={usd(PLAN_CATALOG.starter.intro_price_usd)}
+                    terms={`for your first month, then ${usd(PLAN_CATALOG.starter.price_usd)}/month`}
                     action={
                       <a className="button ss-primary" href="/api/pay/checkout?plan=starter" data-shipsite-checkout data-product="starter">
                         {t.checkoutPlanCta.replace("{tier}", starterMonth?.title ?? "Starter")}
@@ -71,6 +68,15 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     }
                   >
                     <p className="ycc-plan-body">{starterMonth?.body}</p>
+                  </PlanCard>
+                  <PlanCard
+                    name={free?.title ?? "Free"}
+                    price="$0"
+                    action={
+                      <a className="button ss-secondary" href="/">{freeCta?.label}</a>
+                    }
+                  >
+                    <p className="ycc-plan-body">{free?.body}</p>
                   </PlanCard>
                   <PlanCard
                     billing="year"

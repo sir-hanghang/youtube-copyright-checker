@@ -145,8 +145,9 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
 .ycc-rate-wrap .ss-plans{gap:14px}
 /* Two real columns (reading-rhythm, post-launch): the kit's auto-fit tracks
    gave the plan bodies about 27 characters a line; two columns of ~570px put
-   every plan body line in the 45-90 range on the page's shared edge. The free
-   check and the packs ladder stack left, Starter and Studio right. */
+   every plan body line in the 45-90 range on the page's shared edge. Starter
+   (the entry offer) leads top-left, the free check top-right, the packs
+   ladder and Studio below. */
 .ycc-rate-wrap .ss-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ycc-rate-wrap .ss-plans > .ss-plan:first-of-type{grid-area:1 / 1}
 .ycc-rate-wrap .ss-plans > .ss-plan:nth-of-type(2){grid-area:1 / 2}
@@ -218,7 +219,7 @@ main{--ss-measure:44rem}
 .ss-head{max-inline-size:var(--ss-measure)}
 .ycc-paused{font-size:13.5px;color:var(--text-quiet);margin:16px 0 0;line-height:1.6}
 .ycc-updated{margin:0;font-size:13.5px;color:var(--text-quiet);max-width:var(--ss-measure)}
-@media (max-width:1000px){.ycc-rate-wrap .ss-plans{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}.ycc-rate-wrap .ss-plans > .ss-plan,.ycc-rate-wrap .ss-plans > .ycc-plan-col{grid-area:auto}.ycc-rate-wrap .ss-plans > [data-featured]{order:-1}}
+@media (max-width:1000px){.ycc-rate-wrap .ss-plans{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}.ycc-rate-wrap .ss-plans > .ss-plan:nth-of-type(n),.ycc-rate-wrap .ss-plans > .ycc-plan-col:nth-of-type(n){grid-area:auto}}
 /* ---- Contact ---- */
 .ycc-form-card{background:var(--surface);border-radius:var(--radius);padding:28px;display:grid;gap:14px}
 .ycc-form-card h2{margin:0;font-size:22px}
