@@ -13,8 +13,10 @@
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
 //     data-shipsite-sign-out — a button that fetches, never a bare link to the API).
 //   - The state is read from GET /api/auth/me on every page load and on pageshow (a page restored by Back), so the page
-//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked only
-//     while the readable shipsite_session_hint cookie says a session is stored: a signed-out visit logs no 401.
+//     the Google sign-in returns to shows the account at once, with no manual refresh. /api/auth/me is asked on every
+//     read — the Google return, each load, each pageshow — whether or not the readable shipsite_session_hint hint
+//     cookie is present: gating on the hint once left "Sign in" showing after a successful sign-in. A 401 only clears
+//     the hint. When the return carries ?sign_in=<reason>, the header shows a retryable failure notice.
 //
 // The Worker's side (read_plan("owner-accounts.md"), sign-in): GET /api/auth/me answers
 // {"signedIn": true, "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free", "subscription": true|false}
@@ -36,10 +38,6 @@ let current: Account = { status: "loading" };
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
-
-function hasSessionHint(): boolean {
-  return typeof document !== "undefined" && document.cookie.split(";").some((part) => part.trim().startsWith(`${HINT_COOKIE}=`));
-}
 
 function clearSessionHint(): void {
   try { document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`; } catch { /* no cookie access */ }
@@ -64,14 +62,18 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 async function readAccount(): Promise<void> {
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
-  if (hasSessionHint()) {
-    try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
-      const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
-      if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
-      if (response.status === 401) clearSessionHint();
-    } catch { /* read as signed out */ }
-  }
+  // The session is verified at /api/auth/me on every read — the return from
+  // Google, each page load, each pageshow — whether or not the readable hint
+  // cookie made it back: cookie settings differ between hosts and a hint
+  // blocked on the way home must not hide a session that exists. The check
+  // always waits for the answer before "signed out" is published, so no
+  // signed-out flash can race the signed-in state.
+  try {
+    const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+    const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
+    if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
+    if (response.status === 401) clearSessionHint();
+  } catch { /* read as signed out */ }
   publish({ status: "signed-out", signInReady: await readiness });
 }
 
@@ -102,7 +104,9 @@ export function useAccount(): Account {
   );
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();
-    const restored = (event: PageTransitionEvent) => { if (event.persisted) void refreshAccount(); };
+    // pageshow fires on the return from Google too (and on bfcache
+    // restores): re-verify then — a restored page may hold a stale account.
+    const restored = () => { void refreshAccount(); };
     window.addEventListener("pageshow", restored);
     return () => window.removeEventListener("pageshow", restored);
   }, []);
@@ -119,11 +123,23 @@ export type AccountAreaLabels = {
   account: string;
   /** The plan line, e.g. (plan) => `Plan: ${plan}`; the plan id is mapped to its name by planName. */
   plan: (planName: string) => string;
+  /** The failure notice when the sign-in returns with ?sign_in=<reason>. */
+  signInFailed: (reason: string) => string;
+  /** The retry link inside that notice. */
+  retry: string;
+};
+
+/** The sign_in reasons the Worker returns to the home page on a failed return. */
+const SIGN_IN_FAILURES: Record<string, string> = {
+  failed: "Google sign-in did not complete",
+  unavailable: "Sign-in is temporarily unavailable",
+  google_auth_not_configured: "Sign-in is not set up on this site yet",
 };
 
 const ENGLISH: AccountAreaLabels = {
   signIn: "Sign in", comingSoon: "Sign-in coming soon", signOut: "Sign out", manage: "Manage subscription", upgrade: "Upgrade",
   account: "Account", plan: (name) => `Plan: ${name}`,
+  signInFailed: (reason) => `${reason}. `, retry: "Try again",
 };
 
 export type AccountAreaProps = {
@@ -143,6 +159,8 @@ const look: Record<string, CSSProperties> = {
   signIn: { display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "8px 16px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap", cursor: "pointer" },
   disabled: { opacity: 0.6, cursor: "not-allowed" },
   trigger: { display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "4px 10px 4px 4px", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "999px", background: "transparent", color: "var(--text, inherit)", font: "inherit", cursor: "pointer", maxWidth: "220px" },
+  notice: { display: "inline-flex", alignItems: "center", flexWrap: "wrap", gap: "2px 6px", fontSize: "0.8125rem", color: "var(--text-muted, inherit)", maxWidth: "280px" },
+  retry: { color: "var(--accent, currentColor)", fontWeight: 600, textDecoration: "underline", whiteSpace: "nowrap" },
   avatar: { flex: "0 0 auto", display: "inline-grid", placeItems: "center", width: "32px", height: "32px", borderRadius: "999px", overflow: "hidden", background: "var(--accent, CanvasText)", color: "var(--on-accent, Canvas)", fontWeight: 700, fontSize: "0.875rem" },
   name: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
@@ -176,9 +194,16 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
+  const [signInFailure, setSignInFailure] = useState<string | null>(null);
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  useEffect(() => {
+    try {
+      const reason = new URLSearchParams(window.location.search).get("sign_in");
+      setSignInFailure(reason && SIGN_IN_FAILURES[reason] ? reason : null);
+    } catch { /* no window */ }
+  }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -191,8 +216,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
 
   if (account.status !== "signed-in") {
     const ready = account.status === "signed-out" && account.signInReady;
+    const failure = account.status === "signed-out" && signInFailure
+      ? words.signInFailed(SIGN_IN_FAILURES[signInFailure] ?? "Sign-in did not complete")
+      : null;
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
+        {failure
+          ? <span style={look.notice}>{failure}<a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} style={look.retry}>{words.retry}</a></span>
+          : null}
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}

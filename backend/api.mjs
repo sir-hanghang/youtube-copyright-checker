@@ -9,6 +9,11 @@ import { evaluateAndRecord } from "./scan.mjs";
 
 const SESSION_COOKIE = "ycc_session";
 const STATE_COOKIE = "ycc_oauth_state";
+// Readable (no HttpOnly) marker the callback sets alongside the session so a
+// client may shortcut; the client no longer gates on it — /api/auth/me is
+// always asked (the hint once went missing on the Google return and the
+// header kept showing "Sign in").
+const HINT_COOKIE = "shipsite_session_hint";
 const SESSION_DAYS = 30;
 // Generous enough that a real visitor, QA's real-use steps and sequential
 // browser runs never meet it (a full verify pass posts fewer than ten from
@@ -21,15 +26,28 @@ const RAW_RETENTION_DAYS = 7;
 const MONTHLY_ALLOWANCE = { "starter-mo": 15, "studio-mo": 50, "starter-yr": 15, "studio-yr": 50 };
 const PACK_ALLOWANCE = { "pack-5": 5, "pack-25": 25 };
 
+// A Headers instance in extraHeaders appends every entry (so several
+// Set-Cookie headers are sent as independent headers, never comma-joined
+// into one — a browser does not reliably parse comma-joined cookies).
+function withExtraHeaders(base, extraHeaders) {
+  const headers = new Headers(base);
+  if (extraHeaders instanceof Headers) {
+    for (const [name, value] of extraHeaders) headers.append(name, value);
+  } else {
+    for (const [name, value] of Object.entries(extraHeaders)) headers.append(name, value);
+  }
+  return headers;
+}
+
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders },
+    headers: withExtraHeaders({ "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }, extraHeaders),
   });
 }
 
 function browserRedirect(location, extraHeaders = {}) {
-  return new Response(null, { status: 302, headers: { Location: location, "cache-control": "no-store", ...extraHeaders } });
+  return new Response(null, { status: 302, headers: withExtraHeaders({ Location: location, "cache-control": "no-store" }, extraHeaders) });
 }
 
 async function sha256Hex(text) {
@@ -45,6 +63,11 @@ function randomHex(bytes = 32) {
 
 function cookieHeader(name, value, maxAge) {
   return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+/** The session hint: readable by the page's own JS, never a credential. */
+function hintCookieHeader(name, value, maxAge) {
+  return `${name}=${value}; Path=/; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
 function readCookie(request, name) {
@@ -63,7 +86,7 @@ async function currentSession(request, db) {
   if (!sessionId) return null;
   const rows = await db
     .prepare(
-      `SELECT s.id AS session_id, s.expires_at, u.id AS user_id, u.google_sub, u.email
+      `SELECT s.id AS session_id, s.expires_at, u.id AS user_id, u.google_sub, u.email, u.display_name, u.picture_url
        FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?1`,
     )
     .bind(sessionId)
@@ -199,6 +222,11 @@ export async function handleApi(request, env, ctx) {
         ? browserRedirect("/?sign_in=google_auth_not_configured")
         : json({ error: "google_auth_not_configured" }, 409);
     }
+    // Where the browser lands after Google returns. The header's links send
+    // returnTo; older links may still say next. Only a same-origin path is
+    // kept — anything else (//host, a scheme, an empty value) falls back to /.
+    const requestedNext = url.searchParams.get("returnTo") ?? url.searchParams.get("next");
+    const safeNext = requestedNext && /^\/(?!\/)/.test(requestedNext) ? requestedNext : "/";
     const state = randomHex(16);
     const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
@@ -206,8 +234,10 @@ export async function handleApi(request, env, ctx) {
     authorize.searchParams.set("response_type", "code");
     authorize.searchParams.set("scope", "openid email profile");
     authorize.searchParams.set("state", state);
-    if (url.searchParams.get("next")) authorize.searchParams.set("next", url.searchParams.get("next"));
-    return browserRedirect(authorize.toString(), { "Set-Cookie": cookieHeader(STATE_COOKIE, state, 600) });
+    // The return path rides inside the state cookie (state|encoded next), so
+    // the callback needs only what the visitor's browser already holds —
+    // Google's redirect is not trusted to carry it.
+    return browserRedirect(authorize.toString(), { "Set-Cookie": cookieHeader(STATE_COOKIE, `${state}|${encodeURIComponent(safeNext)}`, 600) });
   }
 
   if (pathname === "/api/auth/google/callback" && method === "GET") {
@@ -222,7 +252,17 @@ export async function handleApi(request, env, ctx) {
     }
     const code = url.searchParams.get("code");
     const state = url.searchParams.get("state");
-    const expectedState = readCookie(request, STATE_COOKIE);
+    // The state cookie holds "state|encoded return path" (older cookies may
+    // hold the state alone). Only the state part is compared; the path is
+    // re-validated here exactly as at the start.
+    const stored = readCookie(request, STATE_COOKIE) || "";
+    const sep = stored.indexOf("|");
+    const expectedState = sep === -1 ? stored : stored.slice(0, sep);
+    let storedNext = "/";
+    if (sep !== -1) {
+      try { storedNext = decodeURIComponent(stored.slice(sep + 1)) || "/"; } catch { storedNext = "/"; }
+    }
+    if (!/^\/(?!\/)/.test(storedNext)) storedNext = "/";
     if (!code || !state || state !== expectedState) {
       // A browser goes home with the reason; the contract's scripted answer
       // for a state that does not verify is 400 invalid_state.
@@ -232,6 +272,8 @@ export async function handleApi(request, env, ctx) {
     }
     let email = null;
     let sub = null;
+    let name = null;
+    let picture = null;
     try {
       const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
         method: "POST",
@@ -251,31 +293,58 @@ export async function handleApi(request, env, ctx) {
       })).json();
       email = userinfo.email || null;
       sub = userinfo.sub || null;
+      // The Google profile the header shows after sign-in. The name is
+      // trimmed and capped; the picture must be an https URL.
+      name = typeof userinfo.name === "string" && userinfo.name.trim() ? userinfo.name.trim().slice(0, 120) : null;
+      picture = typeof userinfo.picture === "string" && /^https:\/\//.test(userinfo.picture) ? userinfo.picture : null;
     } catch {
       return browserRedirect("/?sign_in=failed");
     }
     if (!email || !sub || !(await d1Ready(db))) return browserRedirect("/?sign_in=failed");
     await db
       .prepare(
-        `INSERT INTO users (google_sub, email) VALUES (?1, ?2)
-         ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email`,
+        `INSERT INTO users (google_sub, email, display_name, picture_url) VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email, display_name = excluded.display_name, picture_url = excluded.picture_url`,
       )
-      .bind(sub, email)
+      .bind(sub, email, name, picture)
       .run();
     const user = await db.prepare("SELECT id FROM users WHERE google_sub = ?1").bind(sub).first();
     const sessionId = await createSession(db, user.id);
-    const next = url.searchParams.get("next");
-    const target = next && next.startsWith("/") ? next : "/";
-    return browserRedirect(target, {
-      "Set-Cookie": `${cookieHeader(SESSION_COOKIE, sessionId, SESSION_DAYS * 86400)}, ${cookieHeader(STATE_COOKIE, "", 0)}`,
-    });
+    // The validated return path from the state cookie, never from Google's
+    // redirect query.
+    const target = /^\/(?!\/)/.test(storedNext) ? storedNext : "/";
+    // Three independent Set-Cookie headers — a comma-joined pair is not
+    // reliably parsed by browsers, which is why the session sometimes never
+    // stuck: the HttpOnly session cookie, a JS-readable hint, and the
+    // cleared state cookie. The session stays HttpOnly, Secure, SameSite=Lax.
+    const cookies = new Headers();
+    cookies.append("Set-Cookie", cookieHeader(SESSION_COOKIE, sessionId, SESSION_DAYS * 86400));
+    cookies.append("Set-Cookie", hintCookieHeader(HINT_COOKIE, "1", SESSION_DAYS * 86400));
+    cookies.append("Set-Cookie", cookieHeader(STATE_COOKIE, "", 0));
+    return browserRedirect(target, cookies);
   }
 
   if (pathname === "/api/auth/me" && method === "GET") {
     const session = await currentSession(request, db);
-    if (!session) return json({ signed_in: false, email: null }, 401);
+    if (!session) return json({ signed_in: false, signedIn: false, email: null, user: null }, 401);
     const plan = await planFor(env, db, session.user_id);
-    return json({ signed_in: true, email: session.email, ...plan });
+    // One unified envelope for every client: user { email, name, picture }
+    // beside the plan fields, which are answered exactly as before. The
+    // display name is null when the profile was never captured; the header
+    // then shows the email's local part. subscription names whether the
+    // account holds a paid plan (a plan other than free).
+    return json({
+      signed_in: true,
+      signedIn: true,
+      email: session.email,
+      user: {
+        email: session.email,
+        name: typeof session.display_name === "string" && session.display_name.trim() ? session.display_name.trim() : null,
+        picture: typeof session.picture_url === "string" && /^https:\/\//.test(session.picture_url) ? session.picture_url : null,
+      },
+      ...plan,
+      subscription: plan.plan !== "free",
+    });
   }
 
   if (pathname === "/api/auth/logout" && method === "POST") {
@@ -283,7 +352,11 @@ export async function handleApi(request, env, ctx) {
     if (sessionId && (await d1Ready(db))) {
       await db.prepare("DELETE FROM sessions WHERE id = ?1").bind(sessionId).run();
     }
-    return json({ ok: true }, 200, { "Set-Cookie": cookieHeader(SESSION_COOKIE, "", 0) });
+    // Both cookies are cleared as independent Set-Cookie headers.
+    const cleared = new Headers();
+    cleared.append("Set-Cookie", cookieHeader(SESSION_COOKIE, "", 0));
+    cleared.append("Set-Cookie", hintCookieHeader(HINT_COOKIE, "", 0));
+    return json({ ok: true }, 200, cleared);
   }
 
   // --- Payments (Stripe) ---------------------------------------------------
