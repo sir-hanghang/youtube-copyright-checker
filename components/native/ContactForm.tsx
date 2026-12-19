@@ -31,7 +31,7 @@ export function ContactForm({ strings: t }: { strings: UiStrings }) {
   }
 
   return (
-    <form data-shipsite-contact onSubmit={onSubmit} noValidate aria-label={t.contactFormLabel}>
+    <form className="ss-contact" data-shipsite-contact onSubmit={onSubmit} noValidate aria-label={t.contactFormLabel}>
       <div className="ss-field">
         <label className="ss-field-label" htmlFor="ycc-cname">{t.contactNameLabel}</label>
         <input
