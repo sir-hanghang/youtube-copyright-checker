@@ -180,11 +180,8 @@ export function StarterEntry({ enabled, lead, template, freeLabel, freeHref }: {
     return () => controller.abort();
   }, [enabled, template]);
   return <>
-    <p className="lead">{lead}{terms && <> <span data-shipsite-paywall="" data-shipsite-moment="page"
-      data-shipsite-offer={offerId(tier)} data-product={tier}>{terms}</span></>}</p>
-    {/* The page's one Starter checkout lives on the subscription ladder below;
-        here the offer terms carry the paywall attribution, the button is the
-        free path. */}
+    <p className="lead">{lead}{terms && <> <span>{terms}</span></>}</p>
+    {/* Only the monthly card tracks Starter, not this period-independent lead. */}
     <p className="ycc-ctas">
       <a className="button ss-primary" href={freeHref}>{freeLabel}</a>
     </p>
