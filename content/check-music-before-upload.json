@@ -2,7 +2,7 @@
   "title": "Check Music Before You Upload to YouTube: Pre-Upload Guide",
   "description": "A quick pre-upload music copyright check for YouTube: why it matters, how to verify a track's license, and what to do if your music gets claimed.",
   "h1": "Check Music Before You Upload to YouTube",
-  "heroText": "You already picked the track. This guide shows you how to clear it before it lands in the timeline, so a license question never costs you a finished video.",
+  "heroText": "Check the music licence before editing. After upload, review Checks in YouTube Studio before making the video public. No match is not permission.",
   "ctas": [
     {
       "label": "Run the free precheck",
@@ -14,17 +14,17 @@
     {
       "id": "why-check-before-upload",
       "title": "Why check before you upload",
-      "body": "Copyright problems on YouTube surface after publish. A Content ID claim or a copyright strike arrives once the video is live, which is exactly when your music is the most expensive thing to change: re-edit, re-export, re-upload, and the video loses its early momentum. Checking the track while it is still a candidate turns that from a crisis into a five-minute decision. To check music before you upload is to make that call while a swap is still cheap; after publish, the only moves left are a dispute or a re-edit.",
+      "body": "Before you cut to the beat, use the free precheck to see what proof you need. If the licence excludes your use, you can still choose another track without rebuilding the edit.\n\nFor the finished upload, use the Checks step in [YouTube Studio](https://support.google.com/youtube/answer/57407) as your YouTube video copyright checker. Keep the video private while checks run and review any restrictions. Claims can appear during upload or later, even if the initial checks found nothing.",
       "items": [
         {
           "title": "A claim is not a strike",
-          "body": "A [Content ID claim](https://support.google.com/youtube/answer/6013276) means the system matched your audio to a rights holder's catalog; it usually affects monetization, not your channel. A [copyright strike](https://support.google.com/youtube/answer/2814000) is a legal complaint against your video; repeated strikes can remove your channel. Knowing which one you are preventing changes what you fix: most music swaps are about keeping revenue and avoiding rework, and this guide is about that, not about legal advice."
+          "body": "A [Content ID claim](https://support.google.com/youtube/answer/6013276) can arise when YouTube matches music in your video to a rights holder’s recording. The holder’s policy may track, monetize or block the video. A claim alone does not give you a strike. YouTube issues a [copyright strike](https://support.google.com/youtube/answer/2814000) when it removes a video following a valid copyright takedown request."
         }
       ]
     },
     {
       "id": "what-a-check-can-tell-you",
-      "title": "What a pre-upload check can and cannot tell you",
+      "title": "What can a video copyright checker tell you?",
       "body": "A pre-upload check works with the evidence you have about a track: where it came from, what its license says, and what your use will be. It can classify that evidence and tell you what is missing. It cannot tell you the future.",
       "items": [
         {
@@ -39,12 +39,12 @@
       "diagram": {
         "caption": "The check reads the evidence you can produce; the match and the claim stay YouTube's call.",
         "left": {
-          "label": "What the check settles",
-          "points": ["Where the track came from, on file", "What its license terms cover", "The verdict: keep it, or name the missing proof"]
+          "label": "What the free precheck uses",
+          "points": ["The track source you select", "Whether you have written terms", "How you plan to use the music"]
         },
         "right": {
-          "label": "What only YouTube decides",
-          "points": ["Content ID's reference match", "The claim or the strike"]
+          "label": "What to review in Studio",
+          "points": ["Content ID matches", "Claims and restrictions"]
         }
       }
     },
@@ -84,8 +84,8 @@
     },
     {
       "id": "run-the-free-precheck",
-      "title": "Run the free precheck",
-      "body": "The checker on the homepage is the quickest way to check music before you upload: it runs this classification in the browser, without uploading your audio. You answer where the track came from and what you will use it for, and it returns a verdict in one of three shapes: keep the track, a named piece of proof that is missing, or where to go confirm. Paste the track and run the precheck instantly.",
+      "title": "Example: a finished video with no copyright alert",
+      "body": "You’ve finished a monetized video with music from a paid library. Studio shows no alert, but you have no written proof for this track. Keep the video private while you check.\n\nOn the homepage, choose “A paid stock or royalty-free library” as the source, “No, not yet” for written terms and “Yes” for monetization. Select “Check this track”.\n\nThe result is “Evidence missing”. Under “Still to clear”, the checker asks you to save the library licence or receipt and confirm that the licence covers monetized YouTube videos.\n\nOpen the library’s download history, find the exact track and download its licence. Verify that it covers your channel and allows monetized use. Save the terms with the project. If either point is unclear, ask the library for written confirmation before publishing.",
       "items": [
         {
           "title": "What “free” means here",
@@ -103,15 +103,15 @@
     {
       "id": "if-a-track-gets-claimed",
       "title": "If a track still gets claimed",
-      "body": "A claim after publish does not mean the pre-upload work was wasted. It means the decision is now made with more information. You have two moves, and the cheaper one is usually still the music decision.",
+      "body": "Open the claim details in YouTube Studio. Check the claimant, matched timestamps and restrictions on visibility or revenue. Compare the flagged audio with the recording you licensed.",
       "items": [
         {
           "title": "Gather your proof",
           "body": "Collect everything step four of the checklist produced: receipts, the license terms, the stock music license, the rights holders. If the claim is a mismatch with a track you genuinely licensed, this file is what makes that visible."
         },
         {
-          "title": "Keep or swap: decide while it is cheap",
-          "body": "If the claim only affects monetization and the track is core to the edit, keeping it with proper attribution may be the right call. If the claim threatens more than that, swapping the music before the video has accumulated value costs far less than reworking it later."
+          "title": "Decide how to respond",
+          "body": "If you accept the restrictions, you can leave the claim in place. Otherwise, check whether Studio offers options to mute, trim or replace the music. If you have the rights and believe the claim is wrong, you can dispute it with your evidence."
         },
         {
           "title": "Where this guide stops",
@@ -126,8 +126,8 @@
       "answer": "Every time something on the right side of the equation changes: a new track, a new client, or a new use. A license that covered your own monetized video may not cover work you deliver to a client, so the check travels with the track, not with the video. Checking music before you upload only pays off as a habit: re-run it whenever the use changes."
     },
     {
-      "question": "I only have the link to a video that is already up: can this check it?",
-      "answer": "No. The checker works on tracks before upload, not on published video links. Claims on an already-published video are only visible to its uploader in YouTube Studio."
+      "question": "Can a copyright video checker verify my licence from a video link?",
+      "answer": "No. A link cannot show what rights the library granted you. Use the written terms to check permission and open YouTube Studio to see claims on an existing upload."
     },
     {
       "question": "What does the paid cloud scan add over the free precheck?",
