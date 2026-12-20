@@ -30,7 +30,18 @@ export default function CheckMusicGuidePage({ route, config }: NativeRouteProps)
                   <p key={paragraph}>{inline(paragraph)}</p>
                 ))
               : null}
-            {items ? <Points items={items.map((item) => ({ title: item.title, text: item.body }))} /> : null}
+            {items ? (
+              <Points items={items.map((item) => ({
+                title: item.title,
+                text: item.body.includes("\n\n") ? (
+                  <span className="ss-flow">
+                    {item.body.split("\n\n").map((paragraph) => (
+                      <span key={paragraph}>{inline(paragraph)}</span>
+                    ))}
+                  </span>
+                ) : item.body,
+              }))} />
+            ) : null}
             {diagram ? (
               <figure className="ycc-boundary">
                 <div className="ycc-boundary-col">
