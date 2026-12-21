@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PreflightChecker } from "./PreflightChecker";
+import { WORKED_EXAMPLE } from "./preflight-verdict";
 import { DataTable } from "./DataTable";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -18,6 +19,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
   const byId = (id: string) => sections.find((section) => section.id === id);
+  const notes = byId("sample-notes");
   const how = byId("how-it-works");
   const checks = byId("what-it-checks");
   const example = byId("worked-example");
@@ -31,6 +33,23 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
       <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <PreflightChecker strings={t} />
+          {notes && (
+            <div className="ss-set" id={notes.id}>
+              <ul className="ss-points" data-columns="3">
+                {[notes, ...(notes.items ?? [])].map((item, index) => (
+                  <li key={item.title}>
+                    <div className="ss-point">
+                      <h2 className="ss-point-title">{item.title}</h2>
+                      <p>{inline(item.body)}</p>
+                      {index === 2 && (
+                        <p>“{WORKED_EXAMPLE.title}” by Kevin MacLeod (incompetech.com). CC BY 4.0: <a href={WORKED_EXAMPLE.creditHref}>{WORKED_EXAMPLE.creditHref}</a></p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </HeroTool>
 
         {how && checks ? (

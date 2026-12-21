@@ -12,6 +12,21 @@
   ],
   "sections": [
     {
+      "id": "sample-notes",
+      "title": "Can I use this track in a monetized video?",
+      "body": "Yes, if your file matches [Kevin MacLeod’s recording](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011) (ISRC USUAN1400011) and you follow its [CC BY 4.0 terms](https://creativecommons.org/licenses/by/4.0/). They allow commercial use. Other free downloads may not.",
+      "items": [
+        {
+          "title": "What the sample result means",
+          "body": "The YouTube music copyright checker says “Keep” because the sample answers confirm written terms covering monetization. It doesn’t scan audio, grant permission or guarantee a claim-free video. [Check the finished upload for matches](https://support.google.com/youtube/answer/57407?hl=en) before making it public."
+        },
+        {
+          "title": "How to credit the track",
+          "body": "Paste this credit into your video description. Add any changes you made, such as trimming the intro or looping a section."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "How the check works",
       "body": "The checker turns your track's paperwork into a decision. You answer, it matches, and it tells you what is still missing instead of leaving you to guess.",

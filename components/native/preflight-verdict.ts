@@ -148,7 +148,7 @@ export const PREFLIGHT_DEFAULTS: PreflightAnswers = {
  * with this credit, so the check lands on Keep with the licence page on file. */
 export const WORKED_EXAMPLE = {
   title: "Monkeys Spinning Monkeys",
-  trackHref: "https://incompetech.com/music/royalty-free/music.html",
+  trackHref: "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400011",
   creditHref: "https://creativecommons.org/licenses/by/4.0/",
   answers: {
     ...PREFLIGHT_DEFAULTS,
