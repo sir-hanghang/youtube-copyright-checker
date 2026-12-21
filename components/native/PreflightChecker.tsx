@@ -235,12 +235,6 @@ export function PreflightChecker({ strings: t }: { strings: UiStrings }) {
       <button type="button" className="ycc-example" data-shipsite-example onClick={onExample}>
         {t.exampleAction}
       </button>
-      <p className="ycc-example-credit" data-shipsite-example-credit>
-        {t.examplePrefix}{" "}
-        <a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a>{" "}
-        {t.exampleCreator},{" "}
-        <a href={WORKED_EXAMPLE.creditHref} target="_blank" rel="noreferrer">{t.exampleLicence}</a>
-      </p>
     </div>
     </>
   );

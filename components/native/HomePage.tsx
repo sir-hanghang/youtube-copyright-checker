@@ -42,7 +42,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
                       <h2 className="ss-point-title">{item.title}</h2>
                       <p>{inline(item.body)}</p>
                       {index === 2 && (
-                        <p>“{WORKED_EXAMPLE.title}” by Kevin MacLeod (incompetech.com). CC BY 4.0: <a href={WORKED_EXAMPLE.creditHref}>{WORKED_EXAMPLE.creditHref}</a></p>
+                        <p data-shipsite-example-credit><a href={WORKED_EXAMPLE.trackHref} target="_blank" rel="noreferrer">“{WORKED_EXAMPLE.title}”</a> by {t.exampleCreator}. {t.exampleLicence}: <a href={WORKED_EXAMPLE.creditHref}>{WORKED_EXAMPLE.creditHref}</a></p>
                       )}
                     </div>
                   </li>
