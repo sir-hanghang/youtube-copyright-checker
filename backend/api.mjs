@@ -544,25 +544,25 @@ export async function handleApi(request, env, ctx) {
   // The tier catalog lives in backend/catalog.mjs, shared with the pricing
   // page so it renders its prices from the same record checkout charges.
   if (pathname === "/api/pay/plan" && method === "GET") {
-    // owner-accounts.md: with a checkout session id the route answers whether
-    // that purchase was ever granted and what became of it — active,
-    // refunded, canceled, or pending when the site never granted it. The
-    // lookup is the site's own order book, keyed by the provider's ids.
+    const session = await currentSession(request, db);
+    const starterReady = Boolean(paymentKey() && PRICE_FOR_TIER.starter && env.PAYMENT_INTRO_COUPON_ID && env.AUDD_API_TOKEN && db);
+    if (!session) return json({
+      signed_in: false, plan: "free", scan_allowance: 0, scans_used: 0,
+      scans_remaining: 0, renews_at: null, plans: PLAN_CATALOG,
+    }, 200, { "X-Starter-Ready": starterReady ? "1" : "0" });
+    // A checkout ID selects an order, but does not authenticate its buyer.
     const grantSession = url.searchParams.get("session_id");
     if (grantSession) {
       if (!/^[\w-]{4,200}$/.test(grantSession)) return json({ error: "invalid_session" }, 400);
       if (!(await d1Ready(db))) return json({ status: "pending", plan: null, paid: false }, 503);
       const order = await db
-        .prepare(`SELECT plan, status FROM orders WHERE checkout_session_id = ?1 OR stripe_event_id = ?1`)
-        .bind(grantSession)
+        .prepare(`SELECT plan, status FROM orders WHERE user_id = ?2 AND (checkout_session_id = ?1 OR stripe_event_id = ?1)`)
+        .bind(grantSession, session.user_id)
         .first();
       if (!order) return json({ status: "pending", plan: null, paid: false });
       const status = ["active", "refunded", "canceled"].includes(order.status) ? order.status : "pending";
       return json({ status, plan: order.plan, paid: status !== "pending" });
     }
-    const session = await currentSession(request, db);
-    const starterReady = Boolean(paymentKey() && PRICE_FOR_TIER.starter && env.PAYMENT_INTRO_COUPON_ID && env.AUDD_API_TOKEN && db);
-    if (!session) return json({ signed_in: false, plan: "free", scan_allowance: null, scans_used: 0, scans_remaining: null, renews_at: null, plans: PLAN_CATALOG }, 200, { "X-Starter-Ready": starterReady ? "1" : "0" });
     const plan = await planFor(env, db, session.user_id);
     return json({ signed_in: true, email: session.email, ...plan, plans: PLAN_CATALOG });
   }
