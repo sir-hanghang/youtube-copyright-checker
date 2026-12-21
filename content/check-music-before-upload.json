@@ -14,7 +14,7 @@
     {
       "id": "why-check-before-upload",
       "title": "Why check before you upload",
-      "body": "Before you cut to the beat, use the free precheck to see what proof you need. If the licence excludes your use, you can still choose another track without rebuilding the edit.\n\nFor the finished upload, use the Checks step in [YouTube Studio](https://support.google.com/youtube/answer/57407) as your YouTube video copyright checker. Keep the video private while checks run and review any restrictions. Claims can appear during upload or later, even if the initial checks found nothing.",
+      "body": "Before you cut to the beat, use the [youtube music copyright checker](/) to see what proof you need. If the licence excludes your use, you can still choose another track without rebuilding the edit.\n\nFor the finished upload, use the Checks step in [YouTube Studio](https://support.google.com/youtube/answer/57407) as your YouTube video copyright checker. Keep the video private while checks run and review any restrictions. Claims can appear during upload or later, even if the initial checks found nothing.",
       "items": [
         {
           "title": "A claim is not a strike",
@@ -40,11 +40,18 @@
         "caption": "The check reads the evidence you can produce; the match and the claim stay YouTube's call.",
         "left": {
           "label": "What the free precheck uses",
-          "points": ["The track source you select", "Whether you have written terms", "How you plan to use the music"]
+          "points": [
+            "The track source you select",
+            "Whether you have written terms",
+            "How you plan to use the music"
+          ]
         },
         "right": {
           "label": "What to review in Studio",
-          "points": ["Content ID matches", "Claims and restrictions"]
+          "points": [
+            "Content ID matches",
+            "Claims and restrictions"
+          ]
         }
       }
     },
@@ -72,13 +79,47 @@
       ],
       "table": {
         "caption": "What the common license wordings actually promise",
-        "columns": ["License wording", "What it usually means", "Confirm before you commit"],
+        "columns": [
+          "License wording",
+          "What it usually means",
+          "Confirm before you commit"
+        ],
         "rows": [
-          { "cells": ["Royalty-free", "No per-use fee; the written terms still apply", "That your use (monetized, client, commercial) is one the terms name"] },
-          { "cells": ["Public domain", "No rights holder left to clear", "That the status is documented somewhere, not assumed"] },
-          { "cells": ["Creative Commons", "Reuse allowed under the license's conditions", "The exact attribution wording, and where you can place it"] },
-          { "cells": ["Stock music license", "The uses listed in the license document", "That your platform and monetization are on that list"] },
-          { "cells": ["Free to listen", "A listening right, not a video right", "A separate sync license before it scores a video"] }
+          {
+            "cells": [
+              "Royalty-free",
+              "No per-use fee; the written terms still apply",
+              "That your use (monetized, client, commercial) is one the terms name"
+            ]
+          },
+          {
+            "cells": [
+              "Public domain",
+              "No rights holder left to clear",
+              "That the status is documented somewhere, not assumed"
+            ]
+          },
+          {
+            "cells": [
+              "Creative Commons",
+              "Reuse allowed under the license's conditions",
+              "The exact attribution wording, and where you can place it"
+            ]
+          },
+          {
+            "cells": [
+              "Stock music license",
+              "The uses listed in the license document",
+              "That your platform and monetization are on that list"
+            ]
+          },
+          {
+            "cells": [
+              "Free to listen",
+              "A listening right, not a video right",
+              "A separate sync license before it scores a video"
+            ]
+          }
         ]
       }
     },
@@ -93,10 +134,23 @@
         }
       ],
       "table": {
-        "columns": ["Your question", "Which check to use"],
+        "columns": [
+          "Your question",
+          "Which check to use"
+        ],
         "rows": [
-          { "cells": ["What proof do I need for this use?", "Free precheck"] },
-          { "cells": ["Which recording is this?", "Paid cloud scan"] }
+          {
+            "cells": [
+              "What proof do I need for this use?",
+              "Free precheck"
+            ]
+          },
+          {
+            "cells": [
+              "Which recording is this?",
+              "Paid cloud scan"
+            ]
+          }
         ]
       }
     },
