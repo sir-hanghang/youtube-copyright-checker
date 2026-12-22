@@ -121,6 +121,9 @@ a.button.ss-secondary:hover{border-color:var(--accent);color:var(--accent)}
    Section on the page's lines, and inside a column that re-insets its text one
    gutter off the shared page edge. */
 .ycc-duo .ss-section{padding-block:0}
+/* Adjacent duos have no section padding; the closing band already supplies its own. */
+.ycc-duo + .ycc-duo{padding-block-start:var(--ss-section)}
+.ycc-duo ~ .ss-section:has(+ .ss-closing){padding-block-end:0}
 .ycc-duo .ss-section.ss-lines{display:block}
 .ycc-duo .ss-section>.ss-container{inline-size:100%;margin-inline:0}
 .ycc-sticky{position:sticky;top:84px}
