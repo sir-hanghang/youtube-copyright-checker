@@ -52,6 +52,22 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
           )}
         </HeroTool>
 
+        <div className="ycc-duo">
+          <Section id="song-purchase" title="Does buying a song let me use it in a video?">
+            <p>No. A music store receipt shows you bought a copy to listen to. It doesn’t show you can pair the song with video or use that particular recording.</p>
+            <p>A stock library receipt can document a video licence. In the <a href="#worked-example">lost receipt example</a>, the editor needs to recover the licence or receipt and check that the terms cover monetized YouTube videos.</p>
+            <p>A copyright song checker can’t grant those rights. Use this YouTube song copyright checker to see which documents you still need.</p>
+          </Section>
+          <Section id="store-receipt" title="What to select if you only have a store receipt">
+            <ol className="ycc-beats">
+              <li><strong>{t.sourceLabel}</strong><span>For a store download with no clear source of video rights, the closest match is “{t.sourceFoundOnline}”. Choose “{t.sourceStock}” only for a library track.</span></li>
+              <li><strong>Written permission</strong><span>Choose “{t.writtenNo}” if the receipt has no video licence.</span></li>
+              <li><strong>{t.monetizeLabel}</strong><span>Choose “{t.answerYes}” if you plan to monetize the video or “{t.answerNo}” if you don’t. Select “{t.checkReady}”.</span></li>
+            </ol>
+            <p>For the store download, either answer gives <strong>Evidence missing</strong>. Identify the track and its rights holders, then get written permission for your planned use before publishing. Otherwise, switch to a cleared library track.</p>
+          </Section>
+        </div>
+
         {how && checks ? (
           <div className="ycc-duo">
             <Section id={how.id} title={how.title}>
