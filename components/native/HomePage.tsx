@@ -56,7 +56,7 @@ export default function HomePage({ route, content, config }: PageProps): ReactNo
           <Section id="song-purchase" title="Does buying a song let me use it in a video?">
             <p>No. A music store receipt shows you bought a copy to listen to. It doesn’t show you can pair the song with video or use that particular recording.</p>
             <p>A stock library receipt can document a video licence. In the <a href="#worked-example">lost receipt example</a>, the editor needs to recover the licence or receipt and check that the terms cover monetized YouTube videos.</p>
-            <p>A copyright song checker can’t grant those rights. Use this YouTube song copyright checker to see which documents you still need.</p>
+            <p>If you only have a receipt for the song, follow the example below to check whether you have permission to use it in your video.</p>
           </Section>
           <Section id="store-receipt" title="What to select if you only have a store receipt">
             <ol className="ycc-beats">
