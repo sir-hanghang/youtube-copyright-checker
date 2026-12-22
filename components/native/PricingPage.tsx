@@ -62,7 +62,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     price={usd(PLAN_CATALOG.starter.intro_price_usd)}
                     terms={<span data-shipsite-paywall="" data-product="starter" data-shipsite-moment="page" data-shipsite-offer="starter-intro">{`for your first month, then ${usd(PLAN_CATALOG.starter.price_usd)}/month`}</span>}
                     action={
-                      <a className="button ss-primary" href="/api/pay/checkout?plan=starter" data-shipsite-checkout data-product="starter" data-shipsite-moment="page" data-shipsite-offer="starter-intro">
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=starter" data-shipsite-checkout data-shipsite-cta="" data-product="starter" data-shipsite-moment="page" data-shipsite-offer="starter-intro">
                         {t.checkoutPlanCta.replace("{tier}", starterMonth?.title ?? "Starter")}
                       </a>
                     }
@@ -84,7 +84,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     price="$4.17/mo"
                     terms={<span data-shipsite-paywall="" data-product="starter-annual" data-shipsite-moment="page" data-shipsite-offer="starter-annual">{`$0.28 ${t.perScanNote}`}</span>}
                     action={
-                      <a className="button ss-primary" href="/api/pay/checkout?plan=starter-annual" data-shipsite-checkout data-product="starter-annual" data-shipsite-moment="page" data-shipsite-offer="starter-annual">
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=starter-annual" data-shipsite-checkout data-shipsite-cta="" data-product="starter-annual" data-shipsite-moment="page" data-shipsite-offer="starter-annual">
                         {t.checkoutPlanCta.replace("{tier}", starterYear?.title ?? "Starter yearly")}
                       </a>
                     }
@@ -97,7 +97,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     price="$15/mo"
                     terms={<span data-shipsite-paywall="" data-product="studio" data-shipsite-moment="page" data-shipsite-offer="studio">{`$0.30 ${t.perScanNote}`}</span>}
                     action={
-                      <a className="button ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-product="studio" data-shipsite-moment="page" data-shipsite-offer="studio">
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=studio" data-shipsite-checkout data-shipsite-cta="" data-product="studio" data-shipsite-moment="page" data-shipsite-offer="studio">
                         {t.checkoutPlanCta.replace("{tier}", studioMonth?.title ?? "Studio")}
                       </a>
                     }
@@ -110,7 +110,7 @@ export default function PricingPage({ route, content, config }: PageProps): Reac
                     price="$12.50/mo"
                     terms={<span data-shipsite-paywall="" data-product="studio-annual" data-shipsite-moment="page" data-shipsite-offer="studio-annual">{`$0.25 ${t.perScanNote}`}</span>}
                     action={
-                      <a className="button ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-product="studio-annual" data-shipsite-moment="page" data-shipsite-offer="studio-annual">
+                      <a className="button ss-primary" href="/api/pay/checkout?plan=studio-annual" data-shipsite-checkout data-shipsite-cta="" data-product="studio-annual" data-shipsite-moment="page" data-shipsite-offer="studio-annual">
                         {t.checkoutPlanCta.replace("{tier}", studioYear?.title ?? "Studio yearly")}
                       </a>
                     }
