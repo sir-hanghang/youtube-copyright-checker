@@ -102,19 +102,32 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Youtube Copyright Checker scan plans",
-        "brand": {
-          "@type": "Brand",
-          "name": "Youtube Copyright Checker"
-        },
+        "@type": "SoftwareApplication",
+        "name": "YouTube Copyright Checker",
+        "description": "A browser-based music licence checklist with optional paid cloud scans.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any operating system with a web browser",
         "offers": [
           {
             "@type": "Offer",
-            "name": "Starter",
+            "name": "Free on-device checklist",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "description": "Run the licence checklist in your browser without uploading a track."
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter monthly introductory price",
+            "price": "2.50",
+            "priceCurrency": "USD",
+            "description": "15 cloud scans a month. New customers only: $2.50 for the first month, then renews at $5 per month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Starter monthly regular and renewal price",
             "price": "5.00",
             "priceCurrency": "USD",
-            "description": "15 cloud scans a month"
+            "description": "15 cloud scans a month at $5 per month. New customers pay this rate from the second month."
           },
           {
             "@type": "Offer",
@@ -125,10 +138,10 @@
           },
           {
             "@type": "Offer",
-            "name": "Studio",
+            "name": "Studio monthly",
             "price": "15.00",
             "priceCurrency": "USD",
-            "description": "50 cloud scans a month"
+            "description": "50 cloud scans a month, billed monthly"
           },
           {
             "@type": "Offer",
