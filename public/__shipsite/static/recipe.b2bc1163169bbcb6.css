@@ -236,6 +236,14 @@ main{--ss-measure:44rem}
    the 45-75 characters the design floor sets. */
 .ycc-contact-duo{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
 .ycc-contact-duo .ss-points[data-columns]{grid-template-columns:1fr}
+/* A points list marked for three columns that drops to two while its container
+   sits between the kit's 36rem and 56rem steps would strand a lone last item on
+   its own row (page-order finding, 2026-12). Give it the row-spanning last item
+   the kit already gives cards (.ss-cards[data-odd]). At three real columns
+   (container ≥56rem) and at one column (below 36rem) nothing changes. */
+@container (min-width:36rem) and (max-width:55.999rem){
+  .ss-points[data-columns="3"]>li:last-child:nth-child(odd){grid-column:1/-1}
+}
 @media (max-width:960px){.ycc-duo,.ycc-contact-duo{grid-template-columns:1fr}.ycc-sticky{position:static}}
 /* ---- Legal pages ---- */
 .ycc-legal-head{padding:44px 0 4px;display:grid;gap:12px;max-width:var(--ss-measure)}
