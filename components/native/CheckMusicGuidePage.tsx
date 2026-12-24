@@ -81,6 +81,15 @@ export default function CheckMusicGuidePage({ route, config }: NativeRouteProps)
             <Faq items={guide.faq} />
           </Section>
         ) : null}
+        <div className="ss-container">
+          <p className="ycc-updated">
+            Next step after the checklist:{" "}
+            <a href="/check-if-a-song-is-copyrighted-on-youtube/">
+              how to check if a song is copyrighted on YouTube
+            </a>{" "}
+            walks the three-way check — license info, claim-risk precheck, purchase receipt — before you edit.
+          </p>
+        </div>
       </main>
       <SiteFooter config={config} />
     </>

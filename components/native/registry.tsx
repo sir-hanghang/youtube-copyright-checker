@@ -12,6 +12,7 @@ import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
+import SongCopyrightedGuidePage from "./SongCopyrightedGuidePage";
 import TermsPage from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -27,6 +28,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
+  "/check-if-a-song-is-copyrighted-on-youtube/": SongCopyrightedGuidePage,
   "/check-music-before-upload/": CheckMusicGuidePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

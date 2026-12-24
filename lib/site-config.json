@@ -232,6 +232,17 @@
       "navLabel": "Pre-Upload Guide",
       "lastModified": "2026-12-21",
       "canonical": "/check-music-before-upload/"
+    },
+    {
+      "path": "/check-if-a-song-is-copyrighted-on-youtube/",
+      "contentKey": "check-if-a-song-is-copyrighted-on-youtube",
+      "role": "guide",
+      "title": "How to Check if a Song Is Copyrighted on YouTube",
+      "description": "Three ways to do a youtube copyright check before you upload: read the song's license info, run a claim-risk precheck, and read a real purchase receipt example.",
+      "index": true,
+      "navLabel": "Is a Song Copyrighted?",
+      "lastModified": "2026-12-24",
+      "canonical": "/check-if-a-song-is-copyrighted-on-youtube/"
     }
   ],
   "nav": [
@@ -1074,6 +1085,10 @@
         {
           "label": "Pre-Upload Guide",
           "href": "/check-music-before-upload/"
+        },
+        {
+          "label": "Is a Song Copyrighted?",
+          "href": "/check-if-a-song-is-copyrighted-on-youtube/"
         }
       ]
     },

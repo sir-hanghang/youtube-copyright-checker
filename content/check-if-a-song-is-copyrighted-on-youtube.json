@@ -1,0 +1,82 @@
+{
+  "title": "How to Check if a Song Is Copyrighted on YouTube",
+  "description": "Three ways to do a youtube copyright check before you upload: read the song's license info, run a claim-risk precheck, and read a real purchase receipt example.",
+  "h1": "How to Check if a Song Is Copyrighted on YouTube",
+  "heroText": "Almost every song you can stream is copyrighted. The real question is whether your use is covered. Check it three ways before you edit: read the song's release and license info, run a claim-risk precheck on this site's homepage checker, and read a real purchase receipt against the license you actually need. The precheck classifies your evidence; it does not predict what YouTube decides, and nothing here is legal permission or legal advice.",
+  "ctas": [
+    {
+      "label": "Run the free precheck",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "three-ways",
+      "title": "Three ways to check, in order",
+      "body": "If you want to know how to know if a song is copyrighted before it goes into your video, work through three checks. Each one answers a different question, and each ends at a document you can keep.\n\nFirst, read the song's release and license information: who owns the composition and the recording, and what the written terms allow. Second, run the [YouTube copyright checker](/) on this site's homepage: answer where the track came from and how you will use it, and it sorts your evidence into keep, evidence missing, or replace. Third, read your purchase receipt the way a rights holder would, and confirm it names the right you need. If you would rather start from why the check matters and what Studio shows after upload, the [pre-upload guide](/check-music-before-upload/) covers that side of the job.",
+      "items": [
+        {
+          "title": "What none of the three can do",
+          "body": "No pre-upload check tells you how YouTube's systems will treat your video, and no checker grants you a license. The precheck classifies the evidence you already have. If the evidence is thin, its answer is what to go find, not a promise that you are safe."
+        }
+      ]
+    },
+    {
+      "id": "step-1-license-info",
+      "title": "Step 1: Read the song's release and license info",
+      "body": "A song usually carries two copyrights, and they can have different owners. The composition is the underlying musical work, normally controlled by a songwriter or publisher. The recording is the specific recorded performance, normally controlled by an artist or label. A video that uses the recording touches both, so your paperwork has to cover both.\n\nFind the actual terms document for the exact track you downloaded — not a marketing page that says \"royalty-free\". Match the title, version and any catalog or recording ID on the receipt or download page to the file on your disk, because the same song often exists in several licensed versions. Then read four things off the terms: what uses the license names, whether it covers monetized videos and client work, whether attribution is required and in what wording, and what the track's status actually is — Creative Commons with conditions, documented public domain, or a standard commercial license.",
+      "items": [
+        {
+          "title": "If you cannot find any terms",
+          "body": "A song with no findable license terms is not automatically safe to use. Go back to the source you got it from and ask for written confirmation, or treat the track as uncleared and choose another one. Silence is not a license."
+        }
+      ]
+    },
+    {
+      "id": "step-2-precheck",
+      "title": "Step 2: Precheck the claim risk with the homepage checker",
+      "body": "Once you know where the track came from, put it through the [homepage checker](/). It runs in your browser, asks a few questions instead of a long questionnaire, and never asks you to upload audio. Answer two things: the track's source (for example, a paid library, a Creative Commons release, or a personal purchase) and your intended use (monetized channel, client work, and so on).\n\nThe result is one of three verdicts. Keep means your stated evidence covers the use you described, with each judgment carrying an openable source so you can verify it. Evidence missing means something specific is absent — usually written terms or a receipt — and the result names exactly what to recover. Replace means the evidence you do have rules out this use, so the cheap fix is a different track before the edit locks. The whole check takes about a minute, which is the point: do it while changing songs is still free.\n\nThe precheck reads your answers, not your audio. If you need the recording itself identified by name, that is what the paid scan lane on the checker page is for.",
+      "items": [
+        {
+          "title": "Worked example: a track you bought as a listener",
+          "body": "Input: source \"a personal purchase from a music store\", written terms \"no, only a receipt\", use \"monetized YouTube video\". Output: \"Evidence missing\". The checker's reasoning: a purchase receipt proves you paid, but unless its terms name video sync use, the checker cannot confirm the license covers scoring a video. The listed next step is to recover the store's written license terms for that track and confirm they cover monetized video before publishing. That is a decision you can act on, not a guess about what YouTube might do."
+        }
+      ]
+    },
+    {
+      "id": "step-3-receipt",
+      "title": "Step 3: Read a purchase receipt like a rights holder",
+      "body": "A receipt is only as good as the rights it names. The two purchases that get confused are the personal purchase and the video license. A personal purchase — a track bought from a store to listen to, or a consumer subscription download — licenses private listening. A video license, usually called a sync license, is the written permission to pair the music with moving images and publish the result. They are different products, often at different prices, from the same store.\n\nRead any receipt line by line against the use you plan. Confirm the license type names video or sync use, not only playback. Confirm the licensed party is you or your client, by name where the store allows it. Confirm the track title and version match the file you edited with. Confirm the channel, platform and monetization situation are among the permitted uses, and note any expiry or channel-count limits. If the receipt says \"personal, non-commercial use only\" — and most consumer purchases do — then for a YouTube video your position is the same as if you had never bought it at all.",
+      "items": [
+        {
+          "title": "What a correct video receipt looks like",
+          "body": "It names the track and version, names a license that includes sync or \"videos and social media\", names the licensee, and states the permitted platforms and monetization. Keep it with the project files. If a client publishes the video, hand them the receipt, the license terms and the date you checked them."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "The mistake that causes most claims",
+      "body": "Buying a song is not the same as clearing a song. The most common route to a Content ID claim is a well-meaning creator who paid for a track, assumed payment covers everything, and published a video scored with a personal-listening license. Personal purchase terms usually do not cover video scoring, and a missing written permission counts as evidence missing in the precheck for a reason: when a claim arrives, the only thing that answers it is a document naming your use.\n\nTwo adjacent mistakes are worth naming. \"Royalty-free\" means no per-use fee, not no terms — the written conditions still bind you. And a claim is not a strike: a matched claim's policy may track, monetize or block the video, while a strike follows a takedown of your video. Knowing that difference keeps a claim from turning into a panic. If a video is already finished or uploaded, the [pre-upload guide](/check-music-before-upload/) walks through what Studio shows and what to do about it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between a Content ID claim and a copyright strike?",
+      "answer": "A Content ID claim happens when YouTube's matching system identifies copyrighted music in your video; the rights holder's policy may track views, monetize the video or block it in some regions. A copyright strike is separate and more serious: YouTube issues one when it removes your video after a valid copyright takedown request. Accumulating strikes can end a channel. A pre-upload check is about avoiding the claim in the first place; neither a claim nor a strike is something a precheck predicts."
+    },
+    {
+      "question": "Are YouTube Audio Library tracks safe to use?",
+      "answer": "Tracks in YouTube's own Audio Library are offered for use in videos under the terms shown next to each track, so they are the safest starting point for most channels. Even there, read the per-track terms: some require attribution, and the terms can differ between tracks in the same library. The check that applies is the same as anywhere else — confirm the written terms cover your specific use."
+    },
+    {
+      "question": "How do I know if a song is copyrighted at all, versus just checking my license?",
+      "answer": "Assume a song is copyrighted unless it is documented as public domain or offered under a license that names your use. Nearly all commercially released music, old and new, has a composition or recording rights holder. That is why the practical question is never \"is this song copyrighted?\" but \"does my evidence cover my use?\" — which is exactly what steps one to three above answer."
+    },
+    {
+      "question": "Does the precheck upload my audio file or scan the song itself?",
+      "answer": "No. The free precheck runs in your browser from your answers about source and use, and nothing is uploaded. It classifies your license evidence into keep, evidence missing, or replace. If you need the recording itself identified — recognizing which track is actually in your file — that is the paid scan lane's job, sold per scan."
+    }
+  ]
+}
